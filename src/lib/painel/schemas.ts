@@ -1,0 +1,88 @@
+import { z } from "zod";
+import { parseValor } from "@/lib/financeiro";
+
+// Campos de formulário vazios viram null
+const opt = (s: z.ZodTypeAny) => z.preprocess((v) => (v === "" || v === undefined ? null : v), s.nullable());
+const txt = (max: number) => opt(z.string().trim().max(max, `Use no máximo ${max} caracteres.`));
+const data = opt(z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "Data inválida."));
+const dinheiro = opt(
+  z.preprocess(
+    (v) => parseValor(v),
+    z.number({ invalid_type_error: "Valor inválido." }).nonnegative("Valor não pode ser negativo.").max(10_000_000),
+  ),
+);
+const url = opt(z.string().trim().url("Use um link completo, com https://").max(300).refine((u) => /^https?:\/\//i.test(u), "Use um link http(s)."));
+
+export const FORMAS = { pix: "Pix", boleto: "Boleto", cartao: "Cartão", transferencia: "Transferência", dinheiro: "Dinheiro" } as const;
+export const TIPOS = { landing: "Landing page", site: "Site", sistema: "Sistema", identidade: "Identidade visual" } as const;
+export const STATUS_PROJETO = {
+  proposta: "Proposta",
+  em_andamento: "Em andamento",
+  entregue: "Entregue",
+  pausado: "Pausado",
+  cancelado: "Cancelado",
+} as const;
+export const TIPOS_EVENTO = { reuniao: "Reunião", entrega: "Entrega", cobranca: "Cobrança", outro: "Outro" } as const;
+export const STATUS_LEAD = { novo: "Novo", em_conversa: "Em conversa", virou_cliente: "Virou cliente", perdido: "Perdido" } as const;
+
+const keys = <T extends Record<string, string>>(o: T) => Object.keys(o) as [keyof T & string, ...(keyof T & string)[]];
+
+export const clienteSchema = z.object({
+  empresa: z.string().trim().min(1, "Escreva o nome da empresa.").max(120),
+  contato_nome: txt(120),
+  whatsapp: txt(20),
+  email: opt(z.string().trim().toLowerCase().email("E-mail inválido.").max(160)),
+  instagram: txt(60),
+  cidade: txt(80),
+  notas: txt(4000),
+});
+
+export const projetoSchema = z.object({
+  client_id: z.string().uuid("Escolha o cliente."),
+  titulo: z.string().trim().min(1, "Escreva o nome do projeto.").max(120),
+  tipo: z.enum(keys(TIPOS), { errorMap: () => ({ message: "Escolha o tipo." }) }),
+  status: z.enum(keys(STATUS_PROJETO)).default("proposta"),
+  valor: dinheiro,
+  data_fechamento: data,
+  data_entrega: data,
+  forma_pagamento: opt(z.enum(keys(FORMAS))),
+  parcelas: opt(z.coerce.number().int().min(1).max(48)),
+  link_site: url,
+  notas: txt(4000),
+  mostrar_no_site: z.preprocess((v) => v === "on" || v === true, z.boolean()),
+  resumo_publico: txt(200),
+  capa_url: opt(z.string().trim().max(300).refine((u) => /^(https:\/\/|\/)/.test(u), "Use um link https:// para a imagem.")),
+});
+
+export const cobrancaSchema = z.object({
+  project_id: z.string().uuid(),
+  descricao: txt(120),
+  vencimento: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "Escolha a data de vencimento."),
+  valor: z.preprocess(
+    (v) => parseValor(v),
+    z.number({ invalid_type_error: "Valor inválido." }).positive("Valor precisa ser maior que zero."),
+  ),
+  forma: opt(z.enum(keys(FORMAS))),
+});
+
+export const eventoSchema = z
+  .object({
+    titulo: z.string().trim().min(1, "Escreva o título.").max(120),
+    tipo: z.enum(keys(TIPOS_EVENTO)).default("reuniao"),
+    dia: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "Escolha o dia."),
+    hora_inicio: z.string().regex(/^\d{2}:\d{2}$/, "Escolha o horário."),
+    hora_fim: opt(z.string().regex(/^\d{2}:\d{2}$/)),
+    client_id: opt(z.string().uuid()),
+    notas: txt(2000),
+  })
+  .refine((e) => !e.hora_fim || e.hora_fim >= e.hora_inicio, { message: "O fim precisa ser depois do início.", path: ["hora_fim"] });
+
+export const conviteSchema = z.object({
+  nome: z.string().trim().min(2, "Escreva o nome.").max(80),
+  email: z.string().trim().toLowerCase().email("E-mail inválido."),
+  papel: z.enum(["admin", "membro"]).default("membro"),
+});
+
+export function primeiroErro(e: z.ZodError) {
+  return e.issues[0]?.message ?? "Confira os campos.";
+}
