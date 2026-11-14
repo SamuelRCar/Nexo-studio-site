@@ -89,6 +89,15 @@ export function Pacotes() {
                 <p className="label">Extra</p>
                 <p className="mt-1 text-xl font-bold tracking-[-0.01em]">{e.nome}</p>
                 <p className="mt-1 text-graphite">{e.texto}</p>
+                {"novidade" in e && (
+                  <div className="mt-4 border-t border-line pt-3">
+                    <p className="flex items-center gap-2 font-semibold">
+                      <span className="bg-cobalt px-1.5 py-0.5 font-mono text-[11px] font-normal text-white">Novidade</span>
+                      {e.novidade.titulo}
+                    </p>
+                    <p className="mt-1 text-[15px] text-graphite">{e.novidade.texto}</p>
+                  </div>
+                )}
               </div>
               <p className="shrink-0 sm:text-right">
                 {e.precos.map((pr) => (

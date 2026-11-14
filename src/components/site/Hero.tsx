@@ -1,5 +1,4 @@
 import { whatsappLink } from "@/lib/site";
-import { menorPrecoPix, formatBRL } from "@/content/pacotes";
 import { Magnetic } from "./HeroMotion";
 import { HeroPhone } from "./HeroPhone";
 
@@ -42,8 +41,8 @@ export function Hero() {
               <span className="enter-line"><span style={d(180)}>WhatsApp.</span></span>
             </h1>
             <p className="enter mt-6 max-w-[540px] text-[17px] leading-relaxed text-graphite sm:text-lg" style={d(260)}>
-              Criamos o site simples que leva o cliente ao seu WhatsApp e o painel que organiza os pedidos. Site a
-              partir de <strong className="font-semibold text-ink">{formatBRL(menorPrecoPix)}</strong> no Pix.
+              Seu cliente toca no link da bio, conhece o seu trabalho e chama no WhatsApp. Por trás, um painel
+              organiza cada pedido, cada cliente e cada cobrança.
             </p>
             <div className="enter mt-8 flex flex-col gap-3 sm:flex-row" style={d(340, { "--rise": "6px" })}>
               <Magnetic>

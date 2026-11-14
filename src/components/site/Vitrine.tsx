@@ -179,15 +179,10 @@ export function Vitrine({ casos }: { casos: Caso[] }) {
           ))}
         </div>
 
-        {/* título da seção */}
-        <div className="pointer-events-none absolute left-4 top-4 z-10 md:left-10 md:top-8">
-          <div className="inline-flex items-center gap-3 bg-paper px-3 py-2 md:px-4">
-            <span className="font-mono text-[12px] text-stone">02 / Portfólio</span>
-            <h2 id="portfolio-titulo" className="text-[14px] font-bold tracking-[-0.01em] md:text-[16px]">
-              Projetos entregues
-            </h2>
-          </div>
-        </div>
+        {/* título da seção: sem selo na tela (o exemplo ocupa tudo), mas continua para leitores de tela e buscadores */}
+        <h2 id="portfolio-titulo" className="sr-only">
+          Projetos entregues
+        </h2>
 
         {/* índice */}
         <ol className="absolute right-2 top-1/2 z-10 -translate-y-1/2 md:right-6" aria-label="Exemplos">
@@ -211,22 +206,23 @@ export function Vitrine({ casos }: { casos: Caso[] }) {
         </ol>
 
         {/* informações do exemplo atual */}
-        <div className="absolute bottom-[88px] left-4 z-10 w-[min(440px,calc(100%-72px))] bg-paper p-4 md:bottom-10 md:left-10 md:p-6">
-          <p className="font-mono text-sm tabular-nums text-cobalt">
+        {/* translúcido, só com contorno: o exemplo continua visível por trás */}
+        <div className="absolute bottom-[88px] left-4 z-10 w-[min(340px,calc(100%-72px))] border border-white/60 bg-ink/30 p-3 text-white backdrop-blur-[6px] md:bottom-10 md:left-10 md:p-4">
+          <p className="font-mono text-[11px] tabular-nums text-white/90 md:text-[12px]">
             {String(ativo + 1).padStart(2, "0")} / {String(n).padStart(2, "0")}
-            <span className="ml-3 text-stone">{atual.tipo}</span>
+            <span className="ml-3 text-white/75">{atual.tipo}</span>
           </p>
           <p
-            className="mt-1 text-[24px] font-bold leading-[1.05] tracking-[-0.025em] md:min-h-[2.1em] md:text-[36px]"
+            className="mt-1 text-[18px] font-bold leading-[1.05] tracking-[-0.02em] md:min-h-[2.1em] md:text-[24px]"
             aria-live="polite"
           >
             <ScrambleText text={atual.titulo} />
           </p>
           {/* altura reservada: trocar de exemplo não empurra o resto. No celular o cartão mostra só contador e nome. */}
-          <div className="mt-2 hidden min-h-[5.25rem] md:block">
+          <div className="mt-1.5 hidden min-h-[3.6rem] md:block">
             <p
               key={ativo}
-              className="enter text-[14px] leading-relaxed text-graphite md:text-[16px]"
+              className="enter text-[13px] leading-relaxed text-white/90"
               style={{ "--dur": "460ms", "--rise": "10px" } as React.CSSProperties}
             >
               {atual.resumo}
@@ -236,7 +232,7 @@ export function Vitrine({ casos }: { casos: Caso[] }) {
 
         <m.p
           style={{ opacity: dica }}
-          className="pointer-events-none absolute bottom-[88px] right-14 z-10 hidden bg-ink/80 px-3 py-2 font-mono text-xs text-paper md:bottom-10 md:right-20 md:block"
+          className="pointer-events-none absolute bottom-[88px] right-14 z-10 hidden border border-white/60 bg-ink/30 px-3 py-2 font-mono text-xs text-white backdrop-blur-[6px] md:bottom-10 md:right-20 md:block"
           aria-hidden="true"
         >
           Role para ver o site inteiro ↓

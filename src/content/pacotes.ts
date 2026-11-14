@@ -49,6 +49,10 @@ export const extras = [
     nome: "Cartão ou chaveiro NFC",
     texto: "Encostou no celular, abre o seu site ou o seu WhatsApp.",
     precos: [{ valor: 25, depois: "cada" }],
+    novidade: {
+      titulo: "Plaquinha de avaliação NFC",
+      texto: "O cliente encosta o celular e deixa a avaliação do seu negócio.",
+    },
   },
   {
     id: "carrossel",

@@ -245,6 +245,60 @@
         ],
         "createdAt": "2026-11-14T08:46:21.393Z",
         "reason": "agent: mockup de site fictício de cliente, só renderizado em imagem (npm run mockups), nunca publicado; estilo do nicho"
+      },
+      {
+        "rule": "kicker-above-heading",
+        "value": "*",
+        "files": [
+          "mockups/brasa-e-sal/index.html"
+        ],
+        "createdAt": "2026-11-14T09:56:49.262Z",
+        "reason": "agent: mockup de site fictício de cliente, só renderizado em imagem (npm run mockups), nunca publicado; etiqueta acima do título é comum nesses nichos"
+      },
+      {
+        "rule": "kicker-above-heading",
+        "value": "*",
+        "files": [
+          "mockups/casa-vero/index.html"
+        ],
+        "createdAt": "2026-11-14T09:56:49.439Z",
+        "reason": "agent: mockup de site fictício de cliente, só renderizado em imagem (npm run mockups), nunca publicado; etiqueta acima do título é comum nesses nichos"
+      },
+      {
+        "rule": "kicker-above-heading",
+        "value": "*",
+        "files": [
+          "mockups/atelier-mare/index.html"
+        ],
+        "createdAt": "2026-11-14T09:56:49.604Z",
+        "reason": "agent: mockup de site fictício de cliente, só renderizado em imagem (npm run mockups), nunca publicado; etiqueta acima do título é comum nesses nichos"
+      },
+      {
+        "rule": "kicker-above-heading",
+        "value": "*",
+        "files": [
+          "mockups/rua-sete/index.html"
+        ],
+        "createdAt": "2026-11-14T09:56:49.774Z",
+        "reason": "agent: mockup de site fictício de cliente, só renderizado em imagem (npm run mockups), nunca publicado; etiqueta acima do título é comum nesses nichos"
+      },
+      {
+        "rule": "kicker-above-heading",
+        "value": "*",
+        "files": [
+          "mockups/ferraz-e-lima/index.html"
+        ],
+        "createdAt": "2026-11-14T09:56:49.940Z",
+        "reason": "agent: mockup de site fictício de cliente, só renderizado em imagem (npm run mockups), nunca publicado; etiqueta acima do título é comum nesses nichos"
+      },
+      {
+        "rule": "kicker-above-heading",
+        "value": "*",
+        "files": [
+          "mockups/helena-assis/index.html"
+        ],
+        "createdAt": "2026-11-14T09:56:50.108Z",
+        "reason": "agent: mockup de site fictício de cliente, só renderizado em imagem (npm run mockups), nunca publicado; etiqueta acima do título é comum nesses nichos"
       }
     ]
   }
