@@ -13,8 +13,8 @@ const dinheiro = opt(
 );
 const url = opt(z.string().trim().url("Use um link completo, com https://").max(300).refine((u) => /^https?:\/\//i.test(u), "Use um link http(s)."));
 
-export const FORMAS = { pix: "Pix", boleto: "Boleto", cartao: "Cartão", transferencia: "Transferência", dinheiro: "Dinheiro" } as const;
-export const TIPOS = { landing: "Landing page", site: "Site", sistema: "Sistema", identidade: "Identidade visual" } as const;
+export const FORMAS = { pix: "Pix", cartao: "Cartão", transferencia: "Transferência", dinheiro: "Dinheiro" } as const;
+export const TIPOS = { landing: "Site simples", site: "Site", sistema: "Sistema", identidade: "Identidade visual" } as const;
 export const STATUS_PROJETO = {
   proposta: "Proposta",
   em_andamento: "Em andamento",

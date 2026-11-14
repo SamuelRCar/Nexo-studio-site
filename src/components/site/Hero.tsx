@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { whatsappLink } from "@/lib/site";
-import { pacotes, formatBRL } from "@/content/pacotes";
+import { menorPrecoPix, formatBRL } from "@/content/pacotes";
+import { Magnetic, Parallax } from "./HeroMotion";
 
 /*
   Entrada (uma vez, CSS):
@@ -10,20 +11,20 @@ import { pacotes, formatBRL } from "@/content/pacotes";
   botões      300ms      500ms  sobe 6px
   navegador   180ms      700ms  sobe 28px
   celular     380ms      700ms  sobe 44px    (chega por último, na frente)
+  Com a tela de carregamento (html.pre-run) tudo isso espera 1250ms: entra enquanto a tela sobe.
+  Depois da entrada, ao rolar, navegador e celular sobem em velocidades diferentes (Parallax).
 */
 
 const d = (ms: number, extra: Record<string, string> = {}) =>
   ({ "--delay": `${ms}ms`, ...extra }) as React.CSSProperties;
 
 export function Hero() {
-  const menorPreco = Math.min(...pacotes.map((p) => p.preco));
-
   return (
     <section id="hero" className="relative flex min-h-[calc(100svh-72px)] flex-col" aria-labelledby="hero-titulo">
       <div className="wrap grid flex-1 grid-cols-12 items-center gap-x-6 gap-y-10 py-12 md:py-16">
         <div className="col-span-12 lg:col-span-6">
           <p className="label enter-fade" style={d(0)}>
-            Estúdio digital em Montes Claros, MG
+            Estúdio digital em Araxá, MG · clientes em todo o Brasil
           </p>
           <h1
             id="hero-titulo"
@@ -36,17 +37,19 @@ export function Hero() {
             className="enter mt-6 max-w-[520px] text-lg leading-relaxed text-graphite"
             style={d(220)}
           >
-            Criamos a landing page que leva o cliente ao seu WhatsApp, o sistema que organiza a operação e
-            a marca que une tudo. Landing pronta a partir de{" "}
-            <strong className="font-semibold text-ink">{formatBRL(menorPreco)}</strong>.
+            Criamos o site simples que leva o cliente ao seu WhatsApp, o sistema que organiza a operação e
+            a marca que une tudo. Site a partir de{" "}
+            <strong className="font-semibold text-ink">{formatBRL(menorPrecoPix)}</strong> no Pix.
           </p>
           <div
             className="enter mt-8 flex flex-col gap-3 sm:flex-row"
             style={d(300, { "--rise": "6px" })}
           >
-            <a href={whatsappLink()} target="_blank" rel="noopener" className="btn btn-primary">
-              Chamar no WhatsApp <span className="btn-arrow" aria-hidden="true">→</span>
-            </a>
+            <Magnetic>
+              <a href={whatsappLink()} target="_blank" rel="noopener" className="btn btn-primary">
+                Chamar no WhatsApp <span className="btn-arrow" aria-hidden="true">→</span>
+              </a>
+            </Magnetic>
             <a href="#contato" className="btn btn-ghost">
               Pedir orçamento
             </a>
@@ -54,6 +57,7 @@ export function Hero() {
         </div>
 
         <div className="relative col-span-12 lg:col-span-6" aria-hidden="true">
+          <Parallax distance={-28}>
           <div
             className="enter overflow-hidden border border-line bg-white shadow-[0_30px_60px_-30px_rgba(17,17,17,0.35)]"
             style={d(180, { "--rise": "28px", "--dur": "700ms" })}
@@ -73,24 +77,26 @@ export function Hero() {
               className="block h-auto w-full"
             />
           </div>
+          </Parallax>
+          <Parallax distance={-86} className="absolute -bottom-8 right-2 w-[30%] min-w-[120px] max-w-[200px] sm:right-6">
           <div
-            className="enter absolute -bottom-8 right-2 w-[30%] min-w-[120px] max-w-[200px] sm:right-6"
+            className="enter"
             style={d(380, { "--rise": "44px", "--dur": "700ms" })}
           >
-            {/* recorte só do aparelho dentro do mockup 1384×2592 (corpo em x 218–1158, y 165–2175) */}
-            <div className="aspect-[940/2010] overflow-hidden rounded-[13%/6%] shadow-[0_24px_40px_-12px_rgba(17,17,17,0.45)]">
+            {/* celular com a captura de um site de exemplo (390×844) */}
+            <div className="aspect-[390/844] overflow-hidden rounded-[22px] border-[5px] border-ink bg-ink shadow-[0_24px_40px_-12px_rgba(17,17,17,0.45)] sm:rounded-[26px]">
               <Image
-                src="/work/mobile.png"
+                src="/exemplos/casa-vero-mobile.webp"
                 alt=""
-                width={1384}
-                height={2592}
-                sizes="300px"
+                width={780}
+                height={1688}
+                sizes="200px"
                 priority
-                className="block h-auto max-w-none"
-                style={{ width: "147.23%", marginLeft: "-23.19%", marginTop: "-17.55%" }}
+                className="block h-full w-full object-cover object-top"
               />
             </div>
           </div>
+          </Parallax>
         </div>
       </div>
     </section>

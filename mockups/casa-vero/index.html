@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Casa Vero · Cozinha de casa</title>
+<link rel="stylesheet" href="../_base.css">
+<style>
+:root{--bg:#f3ecdd;--green:#1f3d2b;--tom:#c8452d;--ink:#26231c;--mute:#6e6757}
+body{background:var(--bg);color:var(--ink);font-family:"DM Sans",Arial,sans-serif;display:flex;flex-direction:column}
+.serif{font-family:"Instrument Serif",Georgia,serif;font-weight:400}
+nav{display:flex;align-items:center;justify-content:space-between;padding:28px 64px}
+.logo{font-size:34px;line-height:1;color:var(--green)}
+.logo i{color:var(--tom)}
+nav ul{display:flex;gap:34px;list-style:none;font-size:15px;color:var(--mute)}
+.btn{background:var(--green);color:#f3ecdd;padding:14px 26px;font-size:15px;font-weight:500;border-radius:999px;display:inline-block}
+.hero{flex:1;display:grid;grid-template-columns:1.2fr .8fr;gap:48px;padding:20px 64px 0;align-items:center;min-height:0}
+.tag{font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--tom);font-weight:500}
+h1{margin-top:18px;font-size:clamp(68px,8.8vw,132px);line-height:.92;letter-spacing:-.02em;color:var(--green)}
+h1 i{color:var(--tom)}
+.lead{margin-top:24px;max-width:460px;font-size:19px;line-height:1.55;color:var(--mute)}
+.cta{margin-top:28px;display:flex;gap:22px;align-items:center;font-size:15px;color:var(--mute)}
+.arch{justify-self:center;width:min(100%,420px);aspect-ratio:3/4;background:var(--green);border-radius:999px 999px 0 0;position:relative;overflow:hidden}
+.arch svg{position:absolute;inset:0;width:100%;height:100%}
+.menu{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid #d9cfb9;margin-top:36px}
+.menu div{padding:22px 64px 26px;border-right:1px solid #d9cfb9}
+.menu div:last-child{border:0}
+.menu h3{font-size:26px;color:var(--green)}
+.menu p{margin-top:8px;font-size:14.5px;line-height:1.6;color:var(--mute)}
+.menu b{color:var(--ink);font-weight:500}
+@media(max-width:700px){
+  nav{padding:20px 22px}nav ul,nav .btn{display:none}
+  .hero{grid-template-columns:minmax(0,1fr);padding:18px 22px 0;gap:22px;align-content:start}
+  h1{font-size:72px}.lead{font-size:17px;margin-top:16px}
+  .cta{margin-top:22px;flex-direction:column;align-items:flex-start;gap:10px}
+  .arch{width:58%;justify-self:start;aspect-ratio:3/3.4}
+  .menu{display:none}
+}
+</style>
+<nav>
+  <div class="logo serif">Casa <i>Vero</i></div>
+  <ul><li>Cardápio</li><li>Adega</li><li>Nossa história</li><li>Contato</li></ul>
+  <a class="btn" href="#">Reservar mesa</a>
+</nav>
+<section class="hero">
+  <div>
+    <p class="tag">Cozinha autoral · Jantar de quarta a domingo</p>
+    <h1 class="serif">Comida de casa, feita <i>devagar.</i></h1>
+    <p class="lead">Massas frescas, ingredientes da estação e uma carta de vinhos pequena e bem escolhida. Mesas para 2 a 12 pessoas.</p>
+    <div class="cta"><a class="btn" href="#">Reservar mesa</a><span>Reservas pelo WhatsApp</span></div>
+  </div>
+  <div class="arch" aria-hidden="true">
+    <svg viewBox="0 0 300 400" preserveAspectRatio="xMidYMax slice">
+      <circle cx="150" cy="140" r="86" fill="#2d5a3f"/>
+      <circle cx="150" cy="140" r="66" fill="#f3ecdd"/>
+      <circle cx="150" cy="140" r="46" fill="#c8452d"/>
+      <path d="M112 140c10-18 26-26 38-26s28 8 38 26c-10 18-26 26-38 26s-28-8-38-26z" fill="#e2704f"/>
+      <g fill="#7fae6a"><ellipse cx="136" cy="128" rx="9" ry="5" transform="rotate(-30 136 128)"/><ellipse cx="166" cy="150" rx="9" ry="5" transform="rotate(30 166 150)"/><ellipse cx="150" cy="140" rx="8" ry="4.5"/></g>
+      <path d="M0 290c60-26 120 26 180 0s90-18 120-6v116H0z" fill="#2d5a3f"/>
+      <path d="M0 330c70-22 130 22 190 0s70-12 110-4v74H0z" fill="#264d35"/>
+    </svg>
+  </div>
+</section>
+<section class="menu">
+  <div><h3 class="serif">Entradas</h3><p><b>Burrata e tomate assado</b> · R$ 42<br>Bruschetta de cogumelos · R$ 34</p></div>
+  <div><h3 class="serif">Massas</h3><p><b>Tagliatelle ao ragù</b> · R$ 68<br>Ravioli de abóbora e sálvia · R$ 64</p></div>
+  <div><h3 class="serif">Sobremesas</h3><p><b>Tiramisù da casa</b> · R$ 28<br>Sorvete de creme com figo · R$ 26</p></div>
+</section>

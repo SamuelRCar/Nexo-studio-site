@@ -147,3 +147,136 @@ input, select, textarea { font-size: 16px; } /* evita zoom no iOS */
 }
 .card-link { transition: transform 220ms var(--ease-out); }
 }
+
+/* ───────────── Movimento: rolagem suave (Lenis) ───────────── */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+.lenis.lenis-stopped { overflow: clip; }
+.lenis.lenis-smooth iframe { pointer-events: none; }
+
+/* ───────────── Revelação ao rolar (só com JS; sem JS tudo aparece) ───────────── */
+html.js [data-reveal] {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 700ms var(--ease-out), transform 800ms var(--ease-out);
+  transition-delay: var(--d, 0ms);
+}
+html.js [data-reveal][data-in] { opacity: 1; transform: none; }
+html.js [data-reveal="mask"] {
+  opacity: 1;
+  transform: none;
+  overflow: hidden;
+  padding-bottom: 0.1em;
+  margin-bottom: -0.1em;
+}
+html.js [data-reveal="mask"] > * {
+  display: block;
+  transform: translateY(108%);
+  transition: transform 900ms var(--ease-out);
+  transition-delay: var(--d, 0ms);
+}
+html.js [data-reveal="mask"][data-in] > * { transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  html.js [data-reveal], html.js [data-reveal="mask"] > * { opacity: 1; transform: none; transition: none; }
+}
+
+/* ───────────── Tela de carregamento (logo montando) ───────────── */
+#preloader { display: none; }
+html.pre-run #preloader {
+  display: block;
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: var(--color-ink);
+  color: var(--color-paper);
+  animation: pre-exit 650ms cubic-bezier(0.76, 0, 0.24, 1) 1100ms both;
+}
+html.pre-done #preloader { display: none; }
+@keyframes pre-exit {
+  from { clip-path: inset(0 0 0 0); visibility: visible; }
+  to { clip-path: inset(0 0 100% 0); visibility: hidden; }
+}
+.pre-logo {
+  position: absolute;
+  left: 50%;
+  top: 46%;
+  width: clamp(96px, 14vw, 140px);
+  height: auto;
+  translate: -50% -50%;
+  overflow: visible;
+}
+.pre-cell {
+  transform-box: fill-box;
+  transform-origin: center;
+  opacity: 0;
+  animation: pre-in 620ms var(--ease-out) both;
+}
+.pre-cell-0 { --fx: -34px; --fy: -34px; animation-delay: 80ms; }
+.pre-cell-1 { --fx: 34px; --fy: -34px; animation-delay: 190ms; }
+.pre-cell-2 { --fx: -34px; --fy: 34px; animation-delay: 300ms; }
+.pre-cell-3 { animation-name: pre-o; animation-delay: 520ms; animation-duration: 520ms; }
+@keyframes pre-in {
+  from { opacity: 0; transform: translate(var(--fx), var(--fy)) scale(0.82); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes pre-o {
+  0% { opacity: 0; transform: scale(1.9); }
+  60% { opacity: 1; transform: scale(0.94); }
+  100% { opacity: 1; transform: none; }
+}
+@property --pre-n { syntax: "<integer>"; initial-value: 0; inherits: false; }
+@keyframes pre-count { from { --pre-n: 0; } to { --pre-n: 100; } }
+@keyframes pre-bar { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.pre-count {
+  position: absolute;
+  left: clamp(16px, 4vw, 48px);
+  bottom: clamp(20px, 4vw, 44px);
+  font: 500 clamp(40px, 7vw, 84px) / 1 var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  counter-reset: pre var(--pre-n);
+  animation: pre-count 1000ms cubic-bezier(0.4, 0, 0.2, 1) 80ms both;
+}
+.pre-count::after { content: counter(pre) "%"; }
+.pre-bar {
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 3px;
+  background: var(--color-cobalt);
+  transform-origin: left;
+  animation: pre-bar 1000ms cubic-bezier(0.4, 0, 0.2, 1) 80ms both;
+}
+/* o hero espera a tela subir para entrar */
+html.pre-run #hero .enter,
+html.pre-run #hero .enter-fade,
+html.pre-run #hero .enter-line > span {
+  animation-delay: calc(var(--delay, 0ms) + 1250ms);
+}
+
+/* ───────────── Faixa em movimento ───────────── */
+.marquee { -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
+.marquee-track { animation: marquee 34s linear infinite; }
+@keyframes marquee { to { transform: translateX(-50%); } }
+.marquee:hover .marquee-track,
+.marquee[data-paused] .marquee-track { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track { animation: none; }
+  .marquee { overflow-x: auto; -webkit-mask-image: none; mask-image: none; }
+}
+
+/* ───────────── Perguntas: abre e fecha com altura suave (navegadores que suportam) ───────────── */
+@supports (interpolate-size: allow-keywords) {
+  details { interpolate-size: allow-keywords; }
+  details::details-content {
+    block-size: 0;
+    overflow: hidden;
+    transition: block-size 380ms var(--ease-out), content-visibility 380ms allow-discrete;
+  }
+  details[open]::details-content { block-size: auto; }
+}
+
+/* ───────────── Cartões ───────────── */
+.hover-lift { transition: transform 220ms var(--ease-out), background-color 220ms; }
+@media (hover: hover) {
+  .hover-lift:hover { transform: translateY(-3px); background-color: #fff; }
+}

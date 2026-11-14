@@ -34,10 +34,20 @@ export const viewport: Viewport = {
   viewportFit: "cover",
 };
 
+// Roda antes da primeira pintura: marca <html> com "js" e decide se a tela de carregamento aparece.
+// pre-run  = primeira visita da sessão e sem movimento reduzido (overlay + atraso do hero)
+// pre-skip = segunda visita, movimento reduzido ou sessionStorage indisponível
+// Sem JavaScript nenhuma das classes existe e o overlay nunca é exibido.
+const ABERTURA = `(function(d){var c=d.documentElement.classList;c.add("js");try{if(sessionStorage.getItem("nx-pre")||matchMedia("(prefers-reduced-motion: reduce)").matches){c.add("pre-skip")}else{c.add("pre-run")}}catch(e){c.add("pre-skip")}})(document)`;
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="pt-BR" className={`${archivo.variable} ${plexMono.variable}`}>
-      <body>{children}</body>
+    // suppressHydrationWarning: o script acima altera as classes de <html> antes da hidratação
+    <html lang="pt-BR" className={`${archivo.variable} ${plexMono.variable}`} suppressHydrationWarning>
+      <body>
+        <script dangerouslySetInnerHTML={{ __html: ABERTURA }} />
+        {children}
+      </body>
     </html>
   );
 }

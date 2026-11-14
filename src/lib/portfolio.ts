@@ -4,7 +4,7 @@ import { portfolioReserva, type Caso } from "@/content/portfolio";
 import { SUPABASE_URL, SUPABASE_ANON_KEY, supabaseConfigurado } from "@/lib/supabase/env";
 
 const TIPO_LABEL: Record<string, string> = {
-  landing: "Landing page",
+  landing: "Site simples",
   site: "Site",
   sistema: "Sistema",
   identidade: "Identidade visual",

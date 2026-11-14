@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Brasa &amp; Sal · Churrascaria</title>
+<link rel="stylesheet" href="../_base.css">
+<style>
+:root{--bg:#15100d;--ember:#ff5a1f;--cream:#f4e9d8;--mute:#b9a99a;--line:#2b211b}
+body{background:var(--bg);color:var(--cream);font-family:"Segoe UI",Arial,sans-serif;display:flex;flex-direction:column}
+.cond{font-family:"Bahnschrift SemiBold Condensed","Bahnschrift","Arial Narrow",sans-serif;font-weight:600;text-transform:uppercase}
+nav{display:flex;align-items:center;justify-content:space-between;padding:26px 64px;border-bottom:1px solid var(--line)}
+.logo{font-size:28px;letter-spacing:.04em;line-height:1}
+.logo b{color:var(--ember)}
+nav ul{display:flex;gap:38px;list-style:none;font-size:15px;color:var(--mute)}
+.btn{background:var(--ember);color:#1a0e08;padding:14px 24px;font-weight:700;font-size:15px;display:inline-block}
+.hero{flex:1;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;padding:36px 64px 28px;align-items:center;min-height:0}
+h1{font-size:clamp(70px,8.4vw,128px);line-height:.88;letter-spacing:-.01em}
+h1 em{color:var(--ember);font-style:normal}
+.lead{margin-top:26px;max-width:470px;font:italic 22px/1.4 Georgia,serif;color:var(--mute)}
+.cta{margin-top:30px;display:flex;gap:22px;align-items:center;font-size:15px;color:var(--mute)}
+.art{justify-self:center;width:min(100%,520px)}
+.art svg{width:100%;height:auto;display:block}
+.strip{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line)}
+.strip div{padding:24px 64px;border-right:1px solid var(--line)}
+.strip div:last-child{border:0}
+.strip small{display:block;color:var(--mute);font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+.strip strong{display:block;margin-top:6px;font-size:36px;line-height:1.05}
+@media(max-width:700px){
+  nav{padding:20px 22px}nav ul,nav .btn{display:none}
+  .logo{font-size:24px}
+  .hero{grid-template-columns:minmax(0,1fr);padding:30px 22px 0;gap:18px;align-content:start}
+  h1{font-size:68px}.lead{font-size:18px;margin-top:18px}
+  .cta{flex-direction:column;align-items:flex-start;gap:12px;margin-top:22px}
+  .art{width:78%;margin-top:6px}
+  .strip{display:none}
+}
+</style>
+<nav>
+  <div class="logo cond">Brasa <b>&amp;</b> Sal</div>
+  <ul><li>Cardápio</li><li>Rodízio</li><li>Eventos</li><li>Como chegar</li></ul>
+  <a class="btn" href="#">Reservar mesa</a>
+</nav>
+<section class="hero">
+  <div>
+    <h1 class="cond">Carne na<br><em>brasa,</em><br>mesa cheia.</h1>
+    <p class="lead">Cortes selecionados, fogo de chão e sobremesa na casa. Almoço e jantar, de terça a domingo.</p>
+    <div class="cta"><a class="btn" href="#">Reservar mesa</a><span>ou chame no WhatsApp</span></div>
+  </div>
+  <div class="art" aria-hidden="true">
+    <svg viewBox="0 0 400 420">
+      <circle cx="200" cy="240" r="170" fill="#221812"/>
+      <g stroke="#352519" stroke-width="9" stroke-linecap="round">
+        <path d="M70 200h260M58 240h284M64 280h272M84 320h232"/>
+      </g>
+      <path d="M200 30c10 52 62 78 66 140 3 46-28 82-66 82s-69-36-66-82c4-60 50-70 58-116 4-20 4-24 8-24z" fill="#ff5a1f"/>
+      <path d="M202 112c6 34 38 52 40 92 2 28-18 48-42 48s-44-20-42-48c2-30 20-38 32-64 6-12 8-20 12-28z" fill="#ffa133"/>
+      <path d="M201 176c3 20 20 30 21 52 1 16-9 26-21 26s-22-10-21-26c1-18 12-22 18-36 3-7 3-12 3-16z" fill="#ffe08a"/>
+      <g fill="#ff7a3a"><circle cx="96" cy="150" r="5"/><circle cx="318" cy="120" r="4"/><circle cx="330" cy="188" r="6"/><circle cx="70" cy="96" r="3"/><circle cx="286" cy="60" r="3"/></g>
+    </svg>
+  </div>
+</section>
+<section class="strip">
+  <div><small>Rodízio completo</small><strong class="cond">R$ 89,90</strong></div>
+  <div><small>Cortes na pedra</small><strong class="cond">A partir de R$ 54</strong></div>
+  <div><small>Reservas</small><strong class="cond">Pelo WhatsApp</strong></div>
+</section>

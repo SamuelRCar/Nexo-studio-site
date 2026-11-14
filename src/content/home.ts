@@ -3,10 +3,10 @@
 export const servicos = [
   {
     n: "01",
-    titulo: "Sites e landing pages",
+    titulo: "Sites simples",
     texto:
-      "Uma página que explica o que você vende e leva o cliente direto ao WhatsApp. Rápida no celular e pronta para o Google.",
-    itens: ["Landing de vendas", "Site institucional", "SEO e Google"],
+      "Um site direto ao ponto: explica o que você vende e leva o cliente ao seu WhatsApp. Rápido no celular e pronto para o Google.",
+    itens: ["Site simples de vendas", "Site institucional", "SEO e Google"],
   },
   {
     n: "02",
@@ -38,7 +38,7 @@ export const faq = [
   },
   {
     q: "Quais são as formas de pagamento?",
-    a: "Pix, cartão de crédito ou boleto. O parcelamento é combinado na proposta.",
+    a: "Pix à vista ou parcelado em 12x. Os valores de cada pacote estão na seção Pacotes e ficam combinados na proposta.",
   },
   {
     q: "Preciso já ter domínio e hospedagem?",
@@ -46,11 +46,11 @@ export const faq = [
   },
   {
     q: "E se eu ainda não tenho logo?",
-    a: "A identidade visual pode entrar como adicional em qualquer pacote, antes do site começar.",
+    a: "A identidade visual é um serviço à parte, com valor sob consulta, e pode ser feita antes do site começar.",
   },
   {
-    q: "Vocês atendem fora de Montes Claros?",
-    a: "Sim. Todo o processo funciona online, por WhatsApp e videochamada, para qualquer cidade do Brasil.",
+    q: "Vocês atendem fora de Araxá?",
+    a: "Sim. Atendemos clientes de todo o Brasil. O processo é online, por WhatsApp e videochamada.",
   },
   {
     q: "Consigo alterar o site depois?",

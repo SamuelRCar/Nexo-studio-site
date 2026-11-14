@@ -1,0 +1,35 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "low-contrast",
+        "value": "*",
+        "files": [
+          "mockups/brasa-e-sal/index.html"
+        ],
+        "createdAt": "2026-11-14T08:20:37.877Z",
+        "reason": "agent: contraste calculado à mão (8:1 e 5.8:1), falso positivo em var(); mockup não publicado"
+      },
+      {
+        "rule": "low-contrast",
+        "value": "*",
+        "files": [
+          "mockups/rua-sete/index.html"
+        ],
+        "createdAt": "2026-11-14T08:21:09.722Z",
+        "reason": "agent: contrastes medidos 6.6 a 18:1, falso positivo em var(); mockup não publicado"
+      },
+      {
+        "rule": "low-contrast",
+        "value": "*",
+        "files": [
+          "mockups/ferraz-e-lima/index.html"
+        ],
+        "createdAt": "2026-11-14T08:21:24.351Z",
+        "reason": "agent: todos os pares medidos entre 5.8 e 14.5:1, falso positivo em var(); mockup não publicado"
+      }
+    ]
+  }
+}

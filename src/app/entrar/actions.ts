@@ -21,7 +21,7 @@ function destinoSeguro(v: FormDataEntryValue | null) {
 }
 
 export async function entrar(_: LoginState, form: FormData): Promise<LoginState> {
-  if (!supabaseConfigurado()) return { erro: "O login ainda não foi configurado (Supabase)." };
+  if (!supabaseConfigurado()) return { erro: "O login ainda não foi configurado. Veja as instruções acima." };
   const p = credenciais.safeParse({ email: form.get("email"), senha: form.get("senha") });
   if (!p.success) return { erro: p.error.issues[0].message };
 
@@ -34,7 +34,7 @@ export async function entrar(_: LoginState, form: FormData): Promise<LoginState>
 }
 
 export async function esqueciSenha(_: LoginState, form: FormData): Promise<LoginState> {
-  if (!supabaseConfigurado()) return { erro: "O login ainda não foi configurado (Supabase)." };
+  if (!supabaseConfigurado()) return { erro: "O login ainda não foi configurado. Veja as instruções acima." };
   const email = z.string().trim().toLowerCase().email().safeParse(form.get("email"));
   if (!email.success) return { erro: "Escreva o e-mail da sua conta para receber o link." };
 

@@ -1,22 +1,7 @@
-import Image from "next/image";
 import { servicos, faq } from "@/content/home";
-import { pacotes, adicional, formatBRL } from "@/content/pacotes";
-import type { Caso } from "@/content/portfolio";
+import { pacotes, extras, sobConsulta, formatBRL } from "@/content/pacotes";
+import { SectionHead } from "./SectionHead";
 import { whatsappLink } from "@/lib/site";
-
-function SectionHead({ n, title, sub, id }: { n: string; title: string; sub?: string; id: string }) {
-  return (
-    <header className="grid grid-cols-12 gap-x-6 gap-y-3 border-t border-ink pt-6">
-      <p className="label col-span-12 md:col-span-3">{n}</p>
-      <div className="col-span-12 md:col-span-9">
-        <h2 id={id} className="text-[34px] font-bold leading-[1.05] tracking-[-0.03em] md:text-[48px]">
-          {title}
-        </h2>
-        {sub && <p className="mt-4 max-w-[560px] text-lg leading-relaxed text-graphite">{sub}</p>}
-      </div>
-    </header>
-  );
-}
 
 export function Servicos() {
   return (
@@ -28,9 +13,9 @@ export function Servicos() {
           title="Três serviços que se completam"
           sub="Você pode contratar um só ou os três juntos. A marca, o site e o sistema saem do mesmo estúdio e falam a mesma língua."
         />
-        <ol className="mt-14 grid gap-px border border-line bg-line md:grid-cols-3">
+        <ol data-reveal style={{ "--d": "160ms" } as React.CSSProperties} className="mt-14 grid gap-px border border-line bg-line md:grid-cols-3">
           {servicos.map((s) => (
-            <li key={s.n} className="flex flex-col bg-paper p-6 md:p-8">
+            <li key={s.n} className="hover-lift flex flex-col bg-paper p-6 md:p-8">
               <span className="font-mono text-sm text-cobalt">{s.n}</span>
               <h3 className="mt-6 text-2xl font-bold tracking-[-0.02em]">{s.titulo}</h3>
               <p className="mt-3 leading-relaxed text-graphite">{s.texto}</p>
@@ -50,57 +35,6 @@ export function Servicos() {
   );
 }
 
-export function Portfolio({ casos }: { casos: Caso[] }) {
-  if (casos.length === 0) return null;
-  return (
-    <section id="portfolio" className="scroll-mt-20 flex flex-col justify-center py-20 md:min-h-svh md:py-24" aria-labelledby="portfolio-titulo">
-      <div className="wrap">
-        <SectionHead
-          n="02 / Portfólio"
-          id="portfolio-titulo"
-          title="Projetos entregues"
-          sub="Sites, sistemas e marcas que já estão no ar, feitos do primeiro rascunho à publicação."
-        />
-        <ul className="mt-14 grid gap-6 md:grid-cols-3">
-          {casos.map((c) => {
-            const inner = (
-              <>
-                <div className="frame aspect-[4/3] border border-line bg-white">
-                  <Image
-                    src={c.imagem}
-                    alt={`Tela do projeto ${c.titulo}`}
-                    width={900}
-                    height={675}
-                    sizes="(min-width: 768px) 400px, 100vw"
-                    unoptimized={c.imagem.startsWith("http")}
-                    className="h-full w-full object-cover object-top"
-                  />
-                </div>
-                <div className="mt-4 flex items-baseline justify-between gap-4">
-                  <h3 className="text-xl font-bold tracking-[-0.02em]">{c.titulo}</h3>
-                  <span className="label shrink-0">{c.tipo}</span>
-                </div>
-                <p className="mt-2 leading-relaxed text-graphite">{c.resumo}</p>
-              </>
-            );
-            return (
-              <li key={c.slug}>
-                {c.link ? (
-                  <a href={c.link} target="_blank" rel="noopener" className="card-link block">
-                    {inner}
-                  </a>
-                ) : (
-                  <div>{inner}</div>
-                )}
-              </li>
-            );
-          })}
-        </ul>
-      </div>
-    </section>
-  );
-}
-
 export function Pacotes() {
   return (
     <section id="pacotes" className="scroll-mt-20 flex flex-col justify-center py-20 md:min-h-svh md:py-24" aria-labelledby="pacotes-titulo">
@@ -109,25 +43,26 @@ export function Pacotes() {
           n="04 / Pacotes"
           id="pacotes-titulo"
           title="Pacotes com preço fechado"
-          sub="O valor fica definido na proposta, antes de começar. Sem surpresa no meio do projeto."
+          sub="Pix à vista ou parcelado em 12x. O valor fica combinado antes de começar, sem surpresa no meio do projeto."
         />
-        <ul className="mt-14 grid gap-4 md:grid-cols-3 lg:gap-6">
+
+        <ul data-reveal style={{ "--d": "160ms" } as React.CSSProperties} className="mt-14 grid gap-4 md:grid-cols-2 lg:gap-6">
           {pacotes.map((p) => (
             <li
               key={p.id}
-              className={`flex flex-col border p-6 md:p-5 lg:p-8 ${p.destaque ? "border-ink bg-ink text-paper" : "border-line bg-white"}`}
+              className={`flex flex-col border p-6 lg:p-8 ${p.destaque ? "border-ink bg-ink text-paper" : "border-line bg-white"}`}
             >
-              <div className="flex items-baseline justify-between gap-3">
-                <h3 className="text-2xl font-bold tracking-[-0.02em]">{p.nome}</h3>
-              </div>
+              <h3 className="text-2xl font-bold tracking-[-0.02em]">{p.nome}</h3>
               <p className={`mt-2 leading-relaxed ${p.destaque ? "text-[#c9d1de]" : "text-graphite"}`}>{p.resumo}</p>
-              <p className="mt-auto pt-8">
-                <span className={`block h-5 font-mono text-sm ${p.destaque ? "text-[#c9d1de]" : "text-stone"}`}>
-                  {p.aPartirDe ? "a partir de" : ""}
+              <p className="mt-8">
+                <span className="block text-[38px] font-bold leading-none tracking-[-0.03em] lg:text-[46px]">
+                  {p.parcelas.n}x de {formatBRL(p.parcelas.valor)}
                 </span>
-                <span className="text-[34px] font-bold tracking-[-0.03em] lg:text-[40px]">{formatBRL(p.preco)}</span>
+                <span className={`mt-2 block font-mono text-sm ${p.destaque ? "text-[#c9d1de]" : "text-graphite"}`}>
+                  ou {formatBRL(p.pix)} no Pix
+                </span>
               </p>
-              <ul className={`mt-6 space-y-3 border-t pt-6 text-[15px] ${p.destaque ? "border-graphite" : "border-line"}`}>
+              <ul className={`mb-8 mt-6 space-y-3 border-t pt-6 text-[15px] ${p.destaque ? "border-graphite" : "border-line"}`}>
                 {p.inclui.map((i) => (
                   <li key={i} className="flex gap-3">
                     <span className={`mt-2 h-1.5 w-1.5 shrink-0 ${p.destaque ? "bg-cobalt" : "bg-ink"}`} aria-hidden="true" />
@@ -139,21 +74,51 @@ export function Pacotes() {
                 href={whatsappLink(`Olá, quero saber mais sobre o pacote ${p.nome}.`)}
                 target="_blank"
                 rel="noopener"
-                className={`btn mt-8 ${p.destaque ? "btn-primary" : "btn-ghost"}`}
+                className={`btn mt-auto ${p.destaque ? "btn-primary" : "btn-ghost"}`}
               >
-                Pedir {p.nome.toLowerCase()}
+                Pedir {p.nome}
               </a>
             </li>
           ))}
         </ul>
-        <div className="mt-6 flex flex-col gap-2 border border-line bg-white p-6 md:flex-row md:items-center md:justify-between md:p-8">
-          <div>
-            <p className="label">Adicional</p>
-            <p className="mt-1 text-xl font-bold">{adicional.nome}</p>
-            <p className="mt-1 text-graphite">{adicional.texto}</p>
-          </div>
-          <p className="text-[32px] font-bold tracking-[-0.03em]">+ {formatBRL(adicional.preco)}</p>
+
+        <div data-reveal className="mt-4 grid gap-4 md:grid-cols-2 lg:mt-6 lg:gap-6">
+          {extras.map((e) => (
+            <div key={e.id} className="flex flex-col justify-between gap-4 border border-line bg-white p-6 sm:flex-row sm:items-center">
+              <div>
+                <p className="label">Extra</p>
+                <p className="mt-1 text-xl font-bold tracking-[-0.01em]">{e.nome}</p>
+                <p className="mt-1 text-graphite">{e.texto}</p>
+              </div>
+              <p className="shrink-0 sm:text-right">
+                {e.precos.map((pr) => (
+                  <span key={pr.valor} className="block">
+                    {"antes" in pr && <span className="font-mono text-sm text-graphite">{pr.antes} </span>}
+                    <strong className="text-[22px] font-bold tracking-[-0.02em]">{formatBRL(pr.valor)}</strong>
+                    {"depois" in pr && <span className="font-mono text-sm text-graphite"> {pr.depois}</span>}
+                  </span>
+                ))}
+              </p>
+            </div>
+          ))}
         </div>
+
+        <ul data-reveal className="mt-4 border-t border-ink lg:mt-6">
+          {sobConsulta.map((c) => (
+            <li key={c.id} className="flex flex-col gap-3 border-b border-line py-5 sm:flex-row sm:items-center sm:justify-between">
+              <div>
+                <p className="text-xl font-bold tracking-[-0.01em]">{c.nome}</p>
+                <p className="mt-1 text-graphite">{c.texto}</p>
+              </div>
+              <div className="flex shrink-0 flex-wrap items-center gap-4">
+                <span className="font-mono text-sm text-graphite">Valor sob consulta</span>
+                <a href={whatsappLink(c.mensagem)} target="_blank" rel="noopener" className="btn btn-ghost min-h-11 px-4 text-[15px]">
+                  Pedir orçamento
+                </a>
+              </div>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );
@@ -165,7 +130,7 @@ export function Perguntas() {
       <div className="wrap">
         <SectionHead n="05 / Perguntas" id="perguntas-titulo" title="Perguntas frequentes" />
         <div className="mt-10 grid grid-cols-12 gap-x-6">
-          <ul className="col-span-12 md:col-span-9 md:col-start-4">
+          <ul data-reveal className="col-span-12 md:col-span-9 md:col-start-4">
             {faq.map((f) => (
               <li key={f.q} className="border-b border-line">
                 <details className="group">

@@ -23,6 +23,7 @@ Sem Supabase o site público funciona (portfólio de reserva, formulário avisa 
 npm run lint && npx tsc --noEmit
 npm test            # regras de lead e de cobrança (vitest)
 npm run test:rls    # migração + políticas RLS num Postgres embutido (PGlite)
+npm run mockups     # gera public/exemplos/* a partir de mockups/* (exemplos de sites do portfólio)
 npm run build
 ```
 
@@ -34,13 +35,15 @@ npm run build
 4. **Authentication → URL Configuration:** Site URL = o endereço do site; em Redirect URLs adicione `https://SEU-DOMINIO/auth/confirm` e `http://localhost:3000/auth/confirm`.
 5. **Authentication → Emails → Invite user** e **Reset password:** troque o link do botão para
    `{{ .SiteURL }}/auth/confirm?token_hash={{ .TokenHash }}&type=invite` (no reset use `type=recovery`).
-6. **Primeiro admin:** em Authentication → Users, use **Invite user** com o seu e-mail. Depois rode no SQL Editor:
-   ```sql
-   insert into team_members (user_id, nome, papel)
-   select id, 'Samuel', 'admin' from auth.users where email = 'SEU-EMAIL';
+6. Copie **URL**, **anon key** e **service role key** (Project Settings → API) para `web/.env.local`. A service role é secreta: só nesse arquivo e na Vercel, nunca em chat.
+7. Confira tudo e crie o seu acesso (no terminal, dentro de `web`):
+   ```bash
+   npm run doctor        # diz o que falta, sem imprimir chaves
+   npm run criar-admin   # pede e-mail, nome e senha (digitada oculta) e cria o administrador
    ```
-   Abra o e-mail, crie a senha. Os próximos membros você convida pelo próprio painel em **Equipe**.
-7. Copie URL, anon key e service role key para `.env.local` e para a Vercel.
+   Reinicie `npm run dev` e entre em `/entrar`. Os próximos membros você convida pelo painel, em **Equipe**.
+
+Se o login não entra: `npm run doctor` aponta a causa (arquivo sem chaves, tabelas não criadas ou nenhum administrador).
 
 ## Publicar na Vercel
 
@@ -52,7 +55,7 @@ npm run build
 ## Aparecer no Google
 
 1. Com o domínio no ar, cadastre em **Google Search Console** (verificação por DNS) e envie `https://SEU-DOMINIO/sitemap.xml`.
-2. Crie o **Perfil da Empresa no Google** (NEXO, Montes Claros, área de atendimento Brasil, link do site e WhatsApp).
+2. Crie o **Perfil da Empresa no Google** (NEXO, Araxá, MG, área de atendimento Brasil, link do site e WhatsApp).
 3. Use o mesmo nome, cidade e WhatsApp em todo lugar (site, Instagram, perfil): o Google cruza esses dados.
 4. Cada projeto entregue marcado "Mostrar no site" vira conteúdo novo no portfólio.
 
@@ -64,7 +67,7 @@ O site já entrega: título e descrição por página, canonical, Open Graph, JS
 |---|---|
 | WhatsApp, cidade, descrição | `src/lib/site.ts` |
 | Serviços, etapas, perguntas | `src/content/home.ts` |
-| **Pacotes e preços (hoje são valores de EXEMPLO)** | `src/content/pacotes.ts` |
+| Pacotes, extras e preços | `src/content/pacotes.ts` |
 | Portfólio de reserva (quando o CRM está vazio) | `src/content/portfolio.ts` |
 
 ## Segurança

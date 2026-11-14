@@ -8,11 +8,15 @@
     "start": "next start",
     "lint": "eslint",
     "test": "vitest run",
-    "test:rls": "node supabase/tests/rls-check.mjs supabase/migrations/0001_crm.sql supabase/seed.sql"
+    "test:rls": "node supabase/tests/rls-check.mjs supabase/migrations/0001_crm.sql supabase/seed.sql",
+    "mockups": "node scripts/render-mockups.mjs",
+    "doctor": "node scripts/doctor.mjs",
+    "criar-admin": "node scripts/criar-admin.mjs"
   },
   "dependencies": {
     "@supabase/ssr": "^0.7.0",
     "@supabase/supabase-js": "^2.57.4",
+    "lenis": "1.3.27",
     "motion": "^12.23.12",
     "next": "^15.5.29",
     "react": "^19.1.10",

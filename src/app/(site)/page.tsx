@@ -1,5 +1,7 @@
 import { Hero } from "@/components/site/Hero";
-import { Servicos, Portfolio, Pacotes, Perguntas } from "@/components/site/Sections";
+import { Marquee } from "@/components/site/Marquee";
+import { Servicos, Pacotes, Perguntas } from "@/components/site/Sections";
+import { Vitrine } from "@/components/site/Vitrine";
 import { Processo } from "@/components/site/Processo";
 import { Contato } from "@/components/site/Contato";
 import { JsonLd } from "@/components/site/JsonLd";
@@ -15,8 +17,9 @@ export default async function Home() {
     <>
       <JsonLd />
       <Hero />
+      <Marquee />
       <Servicos />
-      <Portfolio casos={casos.slice(0, 6)} />
+      <Vitrine casos={casos.slice(0, 6)} />
       <Processo />
       <Pacotes />
       <Perguntas />

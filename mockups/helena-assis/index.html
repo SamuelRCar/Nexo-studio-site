@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dra. Helena Assis · Direito de Família</title>
+<link rel="stylesheet" href="../_base.css">
+<style>
+:root{--sage:#e3eadf;--blush:#f1d9cf;--deep:#2f4a3f;--ink:#25302b;--mute:#4d5c55;--rose:#8f4430}
+body{background:var(--sage);color:var(--ink);font-family:"DM Sans",Arial,sans-serif;display:flex;flex-direction:column}
+.serif{font-family:"Sitka Display","Palatino Linotype",Georgia,serif}
+nav{display:flex;align-items:center;justify-content:space-between;padding:28px 64px}
+.logo{font-size:24px;color:var(--deep)}
+.logo small{display:block;font-family:"DM Sans",Arial,sans-serif;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--mute);margin-top:3px}
+nav ul{display:flex;gap:34px;list-style:none;font-size:15px;color:var(--mute)}
+.btn{background:var(--deep);color:#fff;padding:14px 26px;font-size:15px;font-weight:500;border-radius:999px;display:inline-block}
+.hero{flex:1;display:grid;grid-template-columns:1.15fr .85fr;gap:48px;padding:0 64px;align-items:center;min-height:0}
+.tag{display:inline-block;background:var(--blush);color:var(--rose);font-size:13px;font-weight:700;padding:8px 14px;border-radius:999px}
+h1{margin-top:22px;font-size:clamp(54px,6.2vw,92px);line-height:1.02;font-weight:600;letter-spacing:-.02em;color:var(--deep)}
+h1 i{color:var(--rose)}
+.lead{margin-top:22px;max-width:480px;font-size:18px;line-height:1.6;color:var(--mute)}
+.cta{margin-top:28px;display:flex;gap:20px;align-items:center;font-size:15px;color:var(--mute)}
+.fig{justify-self:center;position:relative;width:min(100%,400px);aspect-ratio:1}
+.fig .a{position:absolute;inset:0;background:var(--blush);border-radius:50%}
+.fig .b{position:absolute;inset:14% 14% 0 14%;background:var(--deep);border-radius:999px 999px 0 0;display:flex;align-items:center;justify-content:center;color:#e3eadf;font-size:96px}
+.fig .c{position:absolute;right:-2%;bottom:10%;background:#fff;border-radius:18px;padding:14px 18px;box-shadow:0 14px 30px -12px rgba(47,74,63,.35);font-size:14px;line-height:1.4}
+.fig .c b{display:block;color:var(--deep);font-size:15px}
+.areas{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;padding:0 64px 34px}
+.areas div{background:#f3f6f1;border-radius:18px;padding:18px 20px;font-size:14px;color:var(--mute)}
+.areas b{display:block;font-size:19px;color:var(--deep);font-weight:600;margin-bottom:4px}
+@media(max-width:700px){
+  nav{padding:20px 22px}nav ul,nav .btn{display:none}.logo{font-size:21px}
+  .hero{grid-template-columns:minmax(0,1fr);padding:18px 22px 0;gap:20px;align-content:start}
+  h1{font-size:48px}.lead{font-size:16px;margin-top:16px}
+  .cta{margin-top:20px;flex-direction:column;align-items:flex-start;gap:10px}
+  .fig{width:66%;justify-self:start;margin-top:4px}.fig .b{font-size:64px}.fig .c{display:none}
+  .areas{display:none}
+}
+</style>
+<nav>
+  <div class="logo serif">Dra. Helena Assis<small>Direito de Família</small></div>
+  <ul><li>Divórcio</li><li>Guarda</li><li>Pensão</li><li>Inventário</li></ul>
+  <a class="btn" href="#">Primeira conversa</a>
+</nav>
+<section class="hero">
+  <div>
+    <span class="tag">Atendimento humano e sigiloso</span>
+    <h1 class="serif">Direito de família com <i>acolhimento</i> e estratégia.</h1>
+    <p class="lead">Divórcio, guarda, pensão e inventário conduzidos com cuidado, sem pressa e sem juridiquês. A primeira conversa é online.</p>
+    <div class="cta"><a class="btn" href="#">Marcar primeira conversa</a><span>Respondo em até 1 dia útil</span></div>
+  </div>
+  <div class="fig" aria-hidden="true">
+    <div class="a"></div>
+    <div class="b serif">HA</div>
+    <div class="c"><b>Primeira conversa</b>30 minutos por vídeo</div>
+  </div>
+</section>
+<section class="areas">
+  <div><b class="serif">Divórcio</b>Consensual e litigioso</div>
+  <div><b class="serif">Guarda</b>Convivência e acordos</div>
+  <div><b class="serif">Pensão</b>Fixação e revisão</div>
+  <div><b class="serif">Inventário</b>Partilha em família</div>
+</section>

@@ -19,12 +19,12 @@ export function Processo() {
     >
       <div className="wrap">
         <header className="grid grid-cols-12 gap-x-6 gap-y-3 border-t border-paper pt-6">
-          <p className="col-span-12 font-mono text-[13px] tracking-[0.04em] text-[#a9b3c4] md:col-span-3">
+          <p data-reveal className="col-span-12 font-mono text-[13px] tracking-[0.04em] text-[#a9b3c4] md:col-span-3">
             03 / Como funciona
           </p>
           <div className="col-span-12 md:col-span-9">
-            <h2 id="processo-titulo" className="text-[34px] font-bold leading-[1.05] tracking-[-0.03em] md:text-[48px]">
-              Do primeiro contato ao site no ar em quatro etapas
+            <h2 id="processo-titulo" data-reveal="mask" className="text-[34px] font-bold leading-[1.05] tracking-[-0.03em] md:text-[48px]">
+              <span>Do primeiro contato ao site no ar em quatro etapas</span>
             </h2>
             <p className="mt-4 max-w-[560px] text-lg leading-relaxed text-[#c9d1de]">
               Você sabe em que etapa o projeto está e o que vem depois, sem precisar perguntar.

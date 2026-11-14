@@ -1,8 +1,8 @@
 import { z } from "zod";
 
 export const TIPOS_PROJETO = {
-  landing: "Landing page",
-  site: "Site completo",
+  landing: "Site simples",
+  site: "Site + CRM + painel",
   sistema: "Sistema sob medida",
   identidade: "Identidade visual",
   nao_sei: "Ainda não sei",

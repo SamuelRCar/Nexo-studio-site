@@ -1,6 +1,6 @@
 import { site } from "@/lib/site";
 import { faq, servicos } from "@/content/home";
-import { pacotes } from "@/content/pacotes";
+import { pacotes, extras } from "@/content/pacotes";
 
 export function JsonLd() {
   const data = {
@@ -28,17 +28,22 @@ export function JsonLd() {
         hasOfferCatalog: {
           "@type": "OfferCatalog",
           name: "Serviços",
-          itemListElement: pacotes.map((p) => ({
-            "@type": "Offer",
-            name: p.nome,
-            description: p.resumo,
-            priceSpecification: {
-              "@type": "PriceSpecification",
-              price: p.preco,
+          itemListElement: [
+            ...pacotes.map((p) => ({
+              "@type": "Offer",
+              name: p.nome,
+              description: p.resumo,
+              price: p.pix,
               priceCurrency: "BRL",
-              ...(p.aPartirDe ? { minPrice: p.preco } : {}),
-            },
-          })),
+            })),
+            ...extras.map((e) => ({
+              "@type": "Offer",
+              name: e.nome,
+              description: e.texto,
+              price: e.precos[0].valor,
+              priceCurrency: "BRL",
+            })),
+          ],
         },
         knowsAbout: servicos.map((s) => s.titulo),
       },

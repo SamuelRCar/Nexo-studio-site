@@ -19,10 +19,10 @@ export function Contato() {
     <section id="contato" className="scroll-mt-20 flex flex-col justify-center py-20 md:min-h-svh md:py-24" aria-labelledby="contato-titulo">
       <div className="wrap">
         <header className="grid grid-cols-12 gap-x-6 gap-y-3 border-t border-ink pt-6">
-          <p className="label col-span-12 md:col-span-3">06 / Contato</p>
+          <p data-reveal className="label col-span-12 md:col-span-3">06 / Contato</p>
           <div className="col-span-12 md:col-span-9">
-            <h2 id="contato-titulo" className="text-[34px] font-bold leading-[1.05] tracking-[-0.03em] md:text-[48px]">
-              Pedido de orçamento
+            <h2 id="contato-titulo" data-reveal="mask" className="text-[34px] font-bold leading-[1.05] tracking-[-0.03em] md:text-[48px]">
+              <span>Pedido de orçamento</span>
             </h2>
             <p className="mt-4 max-w-[560px] text-lg leading-relaxed text-graphite">
               Três campos e pronto. Respondemos pelo WhatsApp com as próximas perguntas.

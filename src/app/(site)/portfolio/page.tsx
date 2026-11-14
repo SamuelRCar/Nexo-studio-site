@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
-import { Portfolio } from "@/components/site/Sections";
+import { Portfolio } from "@/components/site/Portfolio";
 import { getPortfolio } from "@/lib/portfolio";
 
 export const revalidate = 300;
 
 export const metadata: Metadata = {
   title: "Portfólio de sites e sistemas",
-  description: "Sites, landing pages, sistemas sob medida e identidades visuais entregues pela NEXO.",
+  description: "Exemplos de sites para restaurantes, lojas de roupa e advocacia criados pela NEXO.",
   alternates: { canonical: "/portfolio" },
 };
 

@@ -105,7 +105,7 @@ export async function gerarParcelas(_: FormState, f: FormData): Promise<FormStat
     .safeParse(data(f));
   if (!s.success) return { erro: primeiroErro(s.error) };
   const { project_id, total, parcelas, primeiro } = s.data;
-  const forma = ["pix", "boleto", "cartao", "transferencia", "dinheiro"].includes(s.data.forma ?? "") ? s.data.forma : null;
+  const forma = ["pix", "cartao", "transferencia", "dinheiro"].includes(s.data.forma ?? "") ? s.data.forma : null;
   const base = Math.floor((total / parcelas) * 100) / 100;
   const resto = Math.round((total - base * parcelas) * 100) / 100;
   const [y, m, d] = primeiro.split("-").map(Number);

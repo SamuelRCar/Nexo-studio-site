@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ferraz &amp; Lima Advogados</title>
+<link rel="stylesheet" href="../_base.css">
+<style>
+:root{--navy:#0f2038;--gold:#b8955a;--paper:#f5f1e8;--mute:#aab4c4;--line:#24395a}
+body{background:var(--navy);color:var(--paper);font-family:"DM Sans",Arial,sans-serif;display:flex;flex-direction:column}
+.serif{font-family:Garamond,"Book Antiqua",Georgia,serif}
+nav{display:flex;align-items:center;justify-content:space-between;padding:26px 64px;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:14px}
+.mono{width:46px;height:46px;border:1px solid var(--gold);color:var(--gold);display:flex;align-items:center;justify-content:center;font-size:22px;letter-spacing:.02em}
+.name{font-size:24px;line-height:1.05;letter-spacing:.02em}
+.name small{display:block;font-family:"DM Sans",Arial,sans-serif;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);margin-top:3px}
+nav ul{display:flex;gap:34px;list-style:none;font-size:14px;color:var(--mute)}
+.btn{background:var(--gold);color:#0f2038;padding:14px 26px;font-weight:700;font-size:14px;letter-spacing:.06em;display:inline-block}
+.hero{flex:1;display:grid;grid-template-columns:1.25fr .75fr;gap:56px;padding:0 64px;align-items:center;min-height:0}
+.tag{font-size:12px;letter-spacing:.26em;text-transform:uppercase;color:var(--gold)}
+h1{margin-top:20px;font-size:clamp(58px,6.9vw,100px);line-height:1;font-weight:400;letter-spacing:-.01em}
+h1 i{color:var(--gold)}
+.lead{margin-top:24px;max-width:500px;font-size:18px;line-height:1.6;color:var(--mute)}
+.cta{margin-top:30px;display:flex;gap:22px;align-items:center;font-size:15px;color:var(--mute)}
+.card{border:1px solid var(--line);padding:34px;background:#0c1a2e}
+.card h2{font-size:26px;font-weight:400;color:var(--gold)}
+.card ul{list-style:none;margin-top:18px}
+.card li{padding:15px 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;font-size:17px}
+.card li span{color:var(--gold)}
+.areas{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line)}
+.areas div{padding:22px 64px 26px 28px;border-right:1px solid var(--line)}
+.areas div:first-child{padding-left:64px}.areas div:last-child{border:0}
+.areas b{display:block;font-size:22px;font-weight:400;color:var(--paper)}
+.areas span{font-size:14px;color:var(--mute);display:block;margin-top:4px}
+@media(max-width:700px){
+  nav{padding:18px 22px}nav ul,nav .btn{display:none}
+  .mono{width:40px;height:40px;font-size:19px}.name{font-size:20px}
+  .hero{grid-template-columns:minmax(0,1fr);padding:26px 22px 0;gap:26px;align-content:start}
+  h1{font-size:52px}.lead{font-size:16px;margin-top:16px}
+  .cta{margin-top:22px}.cta span{display:none}
+  .card{padding:22px}.card h2{font-size:22px}.card li{padding:12px 0;font-size:16px}
+  .areas{display:none}
+}
+</style>
+<nav>
+  <div class="brand"><div class="mono serif">F&amp;L</div><div class="name serif">Ferraz &amp; Lima<small>Advogados associados</small></div></div>
+  <ul><li>Escritório</li><li>Áreas de atuação</li><li>Equipe</li><li>Contato</li></ul>
+  <a class="btn" href="#">Agendar consulta</a>
+</nav>
+<section class="hero">
+  <div>
+    <p class="tag">Advocacia trabalhista, cível e empresarial</p>
+    <h1 class="serif">Defesa técnica, <i>sem rodeios.</i></h1>
+    <p class="lead">Explicamos o seu caso em linguagem clara, mostramos os caminhos possíveis e acompanhamos cada etapa do processo.</p>
+    <div class="cta"><a class="btn" href="#">Agendar consulta</a><span>Atendimento presencial e online</span></div>
+  </div>
+  <div class="card" aria-hidden="true">
+    <h2 class="serif">Como funciona o primeiro contato</h2>
+    <ul>
+      <li>1. Você conta o caso <span>15 min</span></li>
+      <li>2. Análise dos documentos <span>até 2 dias</span></li>
+      <li>3. Proposta de honorários <span>por escrito</span></li>
+    </ul>
+  </div>
+</section>
+<section class="areas">
+  <div><b class="serif">Trabalhista</b><span>Rescisões, horas extras, vínculo</span></div>
+  <div><b class="serif">Cível</b><span>Contratos, cobranças, indenizações</span></div>
+  <div><b class="serif">Empresarial</b><span>Abertura, contratos, consultivo</span></div>
+  <div><b class="serif">Previdenciário</b><span>Aposentadoria e benefícios</span></div>
+</section>

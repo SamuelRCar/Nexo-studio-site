@@ -2,11 +2,11 @@
 -- Para apagar: delete from clients where notas = 'demo'; delete from events where notas = 'demo';
 with c as (
   insert into clients (empresa, contato_nome, whatsapp, cidade, notas)
-  values ('Padaria Demo', 'Maria (demo)', '5538900000001', 'Montes Claros', 'demo')
+  values ('Padaria Demo', 'Maria (demo)', '5538900000001', 'Araxá', 'demo')
   returning id
 ), p as (
   insert into projects (client_id, titulo, tipo, status, valor, data_fechamento, data_entrega, forma_pagamento, parcelas)
-  select id, 'Landing de encomendas', 'landing'::tipo_projeto, 'em_andamento'::status_projeto, 1497, current_date - 10, current_date + 12, 'pix'::forma_pagamento, 2 from c
+  select id, 'Site de encomendas', 'landing'::tipo_projeto, 'em_andamento'::status_projeto, 1497, current_date - 10, current_date + 12, 'pix'::forma_pagamento, 2 from c
   returning id
 )
 insert into charges (project_id, descricao, vencimento, valor, forma)

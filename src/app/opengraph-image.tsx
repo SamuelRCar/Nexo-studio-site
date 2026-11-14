@@ -17,7 +17,7 @@ export default function OgImage() {
         <div style={{ display: "flex", flexDirection: "column" }}>
           <div style={{ fontSize: 76, fontWeight: 700, color: "#111111", letterSpacing: -3, lineHeight: 1 }}>Sites e sistemas</div>
           <div style={{ fontSize: 76, fontWeight: 700, color: "#111111", letterSpacing: -3, lineHeight: 1 }}>para pequenas empresas</div>
-          <div style={{ marginTop: 28, fontSize: 28, color: "#2F3642", borderTop: "2px solid #111111", paddingTop: 20 }}>NEXO · Montes Claros, MG · atendimento em todo o Brasil</div>
+          <div style={{ marginTop: 28, fontSize: 28, color: "#2F3642", borderTop: "2px solid #111111", paddingTop: 20 }}>NEXO · Araxá, MG · clientes em todo o Brasil</div>
         </div>
       </div>
     ),
