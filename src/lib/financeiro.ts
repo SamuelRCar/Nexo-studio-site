@@ -76,3 +76,68 @@ export function parseValor(v: unknown): number {
   if (/^\d{1,3}(\.\d{3})+$/.test(s)) return Number(s.replace(/\./g, "")); // "1.497"
   return Number(s);
 }
+
+// Mensalidade ---------------------------------------------------------------------
+
+/** Vencimento no mês "AAAA-MM" para o dia escolhido; dia 31 em mês curto cai no último dia. */
+export function vencimentoNoMes(ym: string, dia: number) {
+  const [y, m] = ym.split("-").map(Number);
+  const ultimo = new Date(Date.UTC(y, m, 0)).getUTCDate();
+  return `${ym}-${String(Math.min(Math.max(dia, 1), ultimo)).padStart(2, "0")}`;
+}
+
+/** Próxima data de cobrança da mensalidade, a partir de hoje (inclusive). */
+export function proximaMensalidade(dia: number, hoje: string) {
+  const ym = hoje.slice(0, 7);
+  const neste = vencimentoNoMes(ym, dia);
+  if (neste >= hoje) return neste;
+  return vencimentoNoMes(somaMes(ym, 1), dia);
+}
+
+// Gráficos --------------------------------------------------------------------------
+
+type Linha = { status: string; vencimento: string; valor: number | string; pago_em?: string | null };
+const MESES = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"];
+
+export function somaMes(ym: string, n: number) {
+  const [y, m] = ym.split("-").map(Number);
+  return new Date(Date.UTC(y, m - 1 + n, 1)).toISOString().slice(0, 7);
+}
+export const rotuloMes = (ym: string) => `${MESES[Number(ym.slice(5, 7)) - 1]}/${ym.slice(2, 4)}`;
+
+/** Recebido por mês (passado e atual) e previsto (cobranças pendentes, do mês atual em diante). */
+export function serieMensal(lista: Linha[], hoje: string, passados = 11, futuros = 3) {
+  const atual = hoje.slice(0, 7);
+  const pontos = Array.from({ length: passados + 1 + futuros }, (_, i) => {
+    const mes = somaMes(atual, i - passados);
+    return { mes, rotulo: rotuloMes(mes), recebido: 0, previsto: 0 };
+  });
+  const idx = new Map(pontos.map((p) => [p.mes, p]));
+  for (const c of lista) {
+    const v = Number(c.valor) || 0;
+    if (c.status === "pago" && c.pago_em) {
+      const p = idx.get(c.pago_em.slice(0, 7));
+      if (p) p.recebido += v;
+    } else if (c.status === "pendente") {
+      // atrasadas contam como previstas no mês atual
+      const p = idx.get(c.vencimento < `${atual}-01` ? atual : c.vencimento.slice(0, 7));
+      if (p) p.previsto += v;
+    }
+  }
+  return pontos;
+}
+
+/** Soma por grupo (serviço, cliente…). `recebido` = pagas; `aReceber` = pendentes. */
+export function agrupar<T extends Linha>(lista: T[], chave: (c: T) => string | null | undefined) {
+  const m = new Map<string, { nome: string; recebido: number; aReceber: number }>();
+  for (const c of lista) {
+    if (c.status === "cancelado") continue;
+    const nome = chave(c) || "Sem classificação";
+    const g = m.get(nome) ?? { nome, recebido: 0, aReceber: 0 };
+    const v = Number(c.valor) || 0;
+    if (c.status === "pago") g.recebido += v;
+    else g.aReceber += v;
+    m.set(nome, g);
+  }
+  return [...m.values()].sort((a, b) => b.recebido + b.aReceber - (a.recebido + a.aReceber));
+}

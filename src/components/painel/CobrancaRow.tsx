@@ -8,7 +8,9 @@ import { marcarCobranca, excluirCobranca } from "@/app/painel/actions";
 export type CobrancaLinha = {
   id: string; descricao: string | null; vencimento: string; valor: string | number; status: string;
   forma: string | null; pago_em: string | null;
-  projects?: { id: string; titulo: string; clients: { id: string; empresa: string } | null } | null;
+  mensalidade_ref?: string | null;
+  projects?: { id: string; titulo: string; tipo?: string; clients?: { id: string; empresa: string } | null } | null;
+  clients?: { id: string; empresa: string; contato_nome?: string | null; whatsapp?: string | null; link_site?: string | null } | null;
 };
 
 function Acao({ id, acao, label, tone, confirmar }: { id: string; acao: string; label: string; tone?: "primary" | "danger" | "neutral"; confirmar?: string }) {
@@ -26,13 +28,13 @@ export function CobrancaRow({ c, hoje, mostrarProjeto = false }: { c: CobrancaLi
   return (
     <li className="flex flex-wrap items-center gap-x-4 gap-y-2 border-b border-line py-3">
       <div className="min-w-0 flex-1">
-        {mostrarProjeto && c.projects ? (
+        {mostrarProjeto && (c.clients || c.projects) ? (
           <>
-            <Link href={`/painel/projetos/${c.projects.id}`} className="font-semibold hover:underline">
-              {c.projects.clients?.empresa ?? "Cliente"}
+            <Link href={c.projects ? `/painel/projetos/${c.projects.id}` : `/painel/clientes/${c.clients?.id}`} className="font-semibold hover:underline">
+              {c.clients?.empresa ?? c.projects?.clients?.empresa ?? "Cliente"}
             </Link>
             <p className="truncate text-sm text-graphite">
-              {c.projects.titulo} · {c.descricao ?? "Cobrança"}
+              {c.projects ? `${c.projects.titulo} · ` : ""}{c.descricao ?? "Cobrança"}
             </p>
           </>
         ) : (
@@ -46,7 +48,12 @@ export function CobrancaRow({ c, hoje, mostrarProjeto = false }: { c: CobrancaLi
       </div>
       <span className="w-28 text-right font-mono tabular-nums">{brl(c.valor)}</span>
       <SituacaoBadge s={s} />
-      <div className="flex gap-2">
+      <div className="flex flex-wrap gap-2">
+        {c.status !== "cancelado" && (
+          <Link href={`/painel/financeiro/mensagens?cobranca=${c.id}`} className="inline-flex min-h-9 items-center border border-line px-3 text-sm font-semibold hover:bg-ink hover:text-paper">
+            {c.status === "pendente" ? "Cobrar" : "Agradecer"}
+          </Link>
+        )}
         {c.status === "pendente" && <Acao id={c.id} acao="pagar" label="Recebi" tone="primary" />}
         {c.status !== "pendente" && <Acao id={c.id} acao="reabrir" label="Reabrir" />}
         {c.status === "pendente" && <Acao id={c.id} acao="cancelar" label="Cancelar" confirmar="Cancelar esta cobrança?" />}

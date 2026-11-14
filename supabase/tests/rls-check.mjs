@@ -3,7 +3,9 @@ import { PGlite } from "@electric-sql/pglite";
 
 import { readFileSync } from "node:fs";
 
-const [migration, seed] = process.argv.slice(2);
+const args = process.argv.slice(2);
+const seed = args.pop();
+const migrations = args;
 const db = new PGlite();
 
 await db.exec(`
@@ -16,7 +18,7 @@ await db.exec(`
   grant execute on function auth.uid() to anon, authenticated;
   grant usage on schema public to anon, authenticated, service_role;
 `);
-await db.exec(readFileSync(migration, "utf8").replace(/create extension[^;]*;/, ""));
+for (const m of migrations) await db.exec(readFileSync(m, "utf8").replace(/create extension[^;]*;/, ""));
 // Supabase concede DML ao authenticated por padrão (a RLS filtra)
 await db.exec(`
   grant select, insert, update, delete on all tables in schema public to authenticated, service_role;
@@ -93,6 +95,36 @@ r = await as("service_role", null, "insert into leads (nome, whatsapp, tipo) val
 check("banco rejeita WhatsApp inválido", !r.ok, r);
 r = await as("authenticated", MEMBRO, "update charges set status = 'pago' where status = 'pendente'");
 check("cobrança paga exige data de pagamento", !r.ok, r);
+
+
+// Rodada 4 -------------------------------------------------------------------------
+r = await as("anon", null, "select * from message_templates");
+check("anon não lê modelos de mensagem", !r.ok, r);
+r = await as("authenticated", ESTRANHO, "select * from message_templates");
+check("fora da equipe vê 0 modelos", r.ok && r.rows.length === 0, r);
+r = await as("authenticated", MEMBRO, "select * from message_templates");
+check("membro vê os modelos iniciais", r.ok && r.rows.length >= 8, r);
+r = await as("authenticated", ESTRANHO, "insert into app_settings values ('pix','x')");
+check("fora da equipe não grava configuração", !r.ok, r);
+r = await as("authenticated", MEMBRO, "insert into app_settings values ('pix','chave-teste')");
+check("membro grava configuração", r.ok, r);
+r = await as("authenticated", ESTRANHO, "select * from project_tasks");
+check("fora da equipe vê 0 tarefas", r.ok && r.rows.length === 0, r);
+
+r = await as("authenticated", MEMBRO, "select client_id from charges limit 1");
+check("cobrança antiga ganhou client_id (trigger/backfill)", r.ok && r.rows[0]?.client_id, r);
+await db.exec("reset role;");
+const cli = (await db.query("select id from clients limit 1")).rows[0].id;
+r = await as("authenticated", MEMBRO, `insert into charges (client_id, descricao, vencimento, valor, mensalidade_ref) values ('${cli}','Mensalidade 11/2026', current_date, 80, '2026-11')`);
+check("mensalidade sem projeto é aceita", r.ok, r);
+r = await as("authenticated", MEMBRO, `insert into charges (client_id, descricao, vencimento, valor, mensalidade_ref) values ('${cli}','Mensalidade 11/2026', current_date, 80, '2026-11')`);
+check("mensalidade duplicada no mesmo mês é recusada", !r.ok, r);
+r = await as("authenticated", MEMBRO, `update clients set link_site = 'javascript:alert(1)' where id = '${cli}'`);
+check("link do site só aceita http(s)", !r.ok, r);
+r = await as("authenticated", MEMBRO, `update clients set mensalidade_dia = 32 where id = '${cli}'`);
+check("dia da mensalidade fora de 1–31 é recusado", !r.ok, r);
+r = await as("authenticated", MEMBRO, `update clients set link_site = 'https://exemplo.com.br', link_crm = 'https://crm.exemplo.com.br', mensalidade_valor = 80, mensalidade_dia = 10, mensalidade_ativa = true where id = '${cli}'`);
+check("membro salva site, CRM e mensalidade", r.ok && r.affected === 1, r);
 
 console.log(fails ? `\n${fails} FALHA(S)` : "\nTODOS OS TESTES DE RLS PASSARAM");
 process.exit(fails ? 1 : 0);

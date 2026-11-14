@@ -35,6 +35,35 @@ export const clienteSchema = z.object({
   instagram: txt(60),
   cidade: txt(80),
   notas: txt(4000),
+  link_site: url,
+  link_crm: url,
+  mensalidade_valor: dinheiro,
+  mensalidade_dia: opt(z.coerce.number().int("Use um dia inteiro.").min(1, "O dia vai de 1 a 31.").max(31, "O dia vai de 1 a 31.")),
+  mensalidade_ativa: z.preprocess((v) => v === "on" || v === true, z.boolean()),
+}).refine((c) => !c.mensalidade_ativa || (c.mensalidade_valor != null && c.mensalidade_dia != null), {
+  message: "Para ativar a mensalidade, informe o valor e o dia da cobrança.",
+  path: ["mensalidade_valor"],
+});
+
+export const CATEGORIAS_MODELO = { cobranca: "Cobrança", pagamento: "Pagamento", relacionamento: "Relacionamento", outro: "Outro" } as const;
+export const GATILHOS_MODELO = {
+  em_breve: "Vence em breve",
+  hoje: "Vence hoje",
+  atrasada: "Atrasada (primeiro aviso)",
+  atrasada_firme: "Atrasada (cobrança firme)",
+  paga: "Pagamento recebido",
+} as const;
+
+export const modeloSchema = z.object({
+  titulo: z.string().trim().min(1, "Escreva o título.").max(80),
+  categoria: z.enum(keys(CATEGORIAS_MODELO)).default("outro"),
+  gatilho: opt(z.enum(keys(GATILHOS_MODELO))),
+  texto: z.string().trim().min(1, "Escreva a mensagem.").max(1500, "Use no máximo 1500 caracteres."),
+});
+
+export const tarefaSchema = z.object({
+  project_id: z.string().uuid(),
+  titulo: z.string().trim().min(1, "Escreva a tarefa.").max(120),
 });
 
 export const projetoSchema = z.object({

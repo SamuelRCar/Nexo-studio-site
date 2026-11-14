@@ -1,22 +1,31 @@
+import Link from "next/link";
 import { requireMembro } from "@/lib/painel/auth";
 import { PageHeader, SectionTitle, Empty } from "@/components/painel/ui";
+import { QuickAction } from "@/components/painel/ActionForm";
 import { CobrancaRow, type CobrancaLinha } from "@/components/painel/CobrancaRow";
-import { brl, hojeISO, resumoCobrancas } from "@/lib/financeiro";
+import { GraficoLinha, GraficoRosca, GraficoBarras } from "@/components/painel/charts/Graficos";
+import { FinanceiroAbas } from "@/components/painel/FinanceiroAbas";
+import { lancarMensalidades } from "../actions";
+import { agrupar, brl, hojeISO, resumoCobrancas, serieMensal, somaMes } from "@/lib/financeiro";
+import { TIPOS } from "@/lib/painel/schemas";
 
 export const metadata = { title: "Financeiro" };
 
-export default async function Financeiro() {
+export default async function Financeiro({ searchParams }: { searchParams: Promise<{ barras?: string }> }) {
   const { db } = await requireMembro();
+  const porCliente = (await searchParams).barras === "cliente";
   const hoje = hojeISO();
   const mes = hoje.slice(0, 7);
-  const inicioMes = `${mes}-01`;
+  const inicioJanela = `${somaMes(mes, -11)}-01`;
 
   const { data } = await db
     .from("charges")
-    .select("id, descricao, vencimento, valor, status, forma, pago_em, projects(id, titulo, clients(id, empresa))")
-    .or(`status.eq.pendente,pago_em.gte.${inicioMes}`)
+    .select(
+      "id, descricao, vencimento, valor, status, forma, pago_em, mensalidade_ref, clients(id, empresa, contato_nome, whatsapp, link_site), projects(id, titulo, tipo)",
+    )
+    .or(`status.eq.pendente,pago_em.gte.${inicioJanela}`)
     .order("vencimento")
-    .limit(500)
+    .limit(2000)
     .returns<CobrancaLinha[]>();
 
   const lista = data ?? [];
@@ -24,7 +33,12 @@ export default async function Financeiro() {
   const atrasadas = lista.filter((c) => c.status === "pendente" && c.vencimento < hoje);
   const doMes = lista.filter((c) => c.status === "pendente" && c.vencimento >= hoje && c.vencimento.startsWith(mes));
   const proximas = lista.filter((c) => c.status === "pendente" && c.vencimento > `${mes}-31`);
-  const pagasMes = lista.filter((c) => c.status === "pago");
+  const pagasMes = lista.filter((c) => c.status === "pago" && c.pago_em?.startsWith(mes));
+
+  const serie = serieMensal(lista, hoje);
+  const barras = agrupar(lista, (c) =>
+    porCliente ? c.clients?.empresa : c.mensalidade_ref ? "Mensalidades" : c.projects?.tipo ? TIPOS[c.projects.tipo as keyof typeof TIPOS] : "Cobranças avulsas",
+  );
 
   const grupos = [
     { t: "Atrasadas", itens: atrasadas, vazio: "Nenhuma cobrança atrasada." },
@@ -33,9 +47,17 @@ export default async function Financeiro() {
     { t: "Recebidas neste mês", itens: pagasMes, vazio: "Nenhum pagamento registrado neste mês ainda." },
   ];
 
+  const caixa = "border border-line bg-white p-4 md:p-5";
+
   return (
     <div className="space-y-8">
-      <PageHeader title="Financeiro" sub="Cobranças de todos os projetos. Marque “Recebi” quando o pagamento cair." />
+      <PageHeader title="Financeiro" sub="Cobranças de todos os projetos e mensalidades. Marque “Recebi” quando o pagamento cair.">
+        <form action={lancarMensalidades}>
+          <QuickAction label="Lançar mensalidades do mês" tone="primary" />
+        </form>
+      </PageHeader>
+      <FinanceiroAbas ativa="geral" />
+
       <dl className="grid grid-cols-1 border-y border-line sm:grid-cols-3">
         {[
           ["Atrasado", r.atrasado, r.atrasado > 0 ? "text-alert" : ""],
@@ -48,6 +70,41 @@ export default async function Financeiro() {
           </div>
         ))}
       </dl>
+
+      <section aria-label="Gráficos" className="grid gap-4 lg:grid-cols-2 lg:gap-6">
+        <div className={`${caixa} lg:col-span-2`}>
+          <h2 className="text-lg font-bold tracking-[-0.01em]">Quanto entrou por mês</h2>
+          <p className="mb-3 text-sm text-graphite">Últimos 12 meses e a previsão dos próximos, pelas cobranças ainda pendentes.</p>
+          <GraficoLinha pontos={serie} mesAtual={mes} />
+        </div>
+        <div className={caixa}>
+          <h2 className="text-lg font-bold tracking-[-0.01em]">Como está este mês</h2>
+          <p className="mb-3 text-sm text-graphite">Recebido, a receber e atrasado.</p>
+          <GraficoRosca recebido={r.recebidoMes} aReceber={r.aReceberMes} atrasado={r.atrasado} />
+        </div>
+        <div className={caixa}>
+          <div className="flex flex-wrap items-start justify-between gap-2">
+            <div>
+              <h2 className="text-lg font-bold tracking-[-0.01em]">{porCliente ? "Receita por cliente" : "Receita por serviço"}</h2>
+              <p className="mb-3 text-sm text-graphite">Últimos 12 meses, sem cobranças canceladas.</p>
+            </div>
+            <nav className="flex gap-1" aria-label="Agrupar por">
+              {[["servico", "Serviço"], ["cliente", "Cliente"]].map(([k, l]) => (
+                <Link
+                  key={k}
+                  href={`/painel/financeiro${k === "cliente" ? "?barras=cliente" : ""}`}
+                  aria-current={(k === "cliente") === porCliente ? "page" : undefined}
+                  className={`inline-flex min-h-9 items-center border px-3 text-sm font-semibold ${(k === "cliente") === porCliente ? "border-ink bg-ink text-paper" : "border-line hover:border-ink"}`}
+                >
+                  {l}
+                </Link>
+              ))}
+            </nav>
+          </div>
+          <GraficoBarras dados={barras} />
+        </div>
+      </section>
+
       {grupos.map((g) => (
         <section key={g.t}>
           <SectionTitle>

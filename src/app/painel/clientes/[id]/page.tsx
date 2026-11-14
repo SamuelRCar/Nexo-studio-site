@@ -4,8 +4,8 @@ import { requireMembro } from "@/lib/painel/auth";
 import { PageHeader, Drawer, SectionTitle, Empty, Tag, zapLink } from "@/components/painel/ui";
 import { ActionForm, QuickAction } from "@/components/painel/ActionForm";
 import { ClienteFields, ProjetoFields } from "@/components/painel/forms";
-import { salvarCliente, salvarProjeto, excluirCliente } from "../../actions";
-import { brl, dataBR } from "@/lib/financeiro";
+import { salvarCliente, salvarProjeto, excluirCliente, lancarMensalidades } from "../../actions";
+import { brl, dataBR, hojeISO, proximaMensalidade } from "@/lib/financeiro";
 import { TIPOS, STATUS_PROJETO } from "@/lib/painel/schemas";
 
 export const metadata = { title: "Cliente" };
@@ -26,6 +26,9 @@ export default async function Cliente({ params }: { params: Promise<{ id: string
     data_fechamento: string | null; data_entrega: string | null; link_site: string | null;
   }[];
   const zap = zapLink(c.whatsapp);
+  const hoje = hojeISO();
+  const { data: jaLancada } = await db.from("charges").select("id").eq("client_id", id).eq("mensalidade_ref", hoje.slice(0, 7)).maybeSingle();
+  const mensal = c.mensalidade_ativa && c.mensalidade_dia ? { valor: c.mensalidade_valor, dia: c.mensalidade_dia as number, proxima: proximaMensalidade(c.mensalidade_dia as number, hoje) } : null;
 
   return (
     <div className="space-y-8">
@@ -35,6 +38,12 @@ export default async function Cliente({ params }: { params: Promise<{ id: string
         {c.empresa}
       </p>
       <PageHeader title={c.empresa} sub={[c.contato_nome, c.cidade].filter(Boolean).join(" · ") || undefined}>
+        {c.link_site && (
+          <a href={c.link_site} target="_blank" rel="noopener" className="btn btn-ghost min-h-11 px-5 text-[15px]">Abrir site</a>
+        )}
+        {c.link_crm && (
+          <a href={c.link_crm} target="_blank" rel="noopener" className="btn btn-ghost min-h-11 px-5 text-[15px]">Abrir CRM</a>
+        )}
         {zap && (
           <a href={zap} target="_blank" rel="noopener" className="btn btn-primary min-h-11 px-5 text-[15px]">
             Chamar no WhatsApp
@@ -47,6 +56,8 @@ export default async function Cliente({ params }: { params: Promise<{ id: string
           ["WhatsApp", c.whatsapp],
           ["E-mail", c.email],
           ["Instagram", c.instagram],
+          ["Site", c.link_site],
+          ["CRM", c.link_crm],
           ["Cliente desde", dataBR(c.created_at)],
         ].map(([k, v]) => (
           <div key={k} className="border-b border-line pb-2">
@@ -55,6 +66,27 @@ export default async function Cliente({ params }: { params: Promise<{ id: string
           </div>
         ))}
       </dl>
+      <section className="border border-line bg-white p-4 md:p-5">
+        <p className="label">Mensalidade</p>
+        {mensal ? (
+          <div className="mt-2 flex flex-wrap items-center justify-between gap-4">
+            <p className="text-lg">
+              <strong className="font-mono font-medium">{brl(mensal.valor)}</strong> todo dia {mensal.dia}
+              <span className="text-graphite"> · próxima cobrança em {dataBR(mensal.proxima)}</span>
+            </p>
+            {jaLancada ? (
+              <Tag tone="green">Mensalidade de {hoje.slice(5, 7)}/{hoje.slice(0, 4)} já lançada</Tag>
+            ) : (
+              <form action={lancarMensalidades}>
+                <input type="hidden" name="client_id" value={c.id} />
+                <QuickAction label="Lançar mensalidade do mês" tone="primary" />
+              </form>
+            )}
+          </div>
+        ) : (
+          <p className="mt-2 text-graphite">Sem mensalidade. Ative em &ldquo;Editar dados&rdquo; informando valor e dia da cobrança.</p>
+        )}
+      </section>
       {c.notas && <p className="max-w-[720px] whitespace-pre-line text-graphite">{c.notas}</p>}
 
       <section>

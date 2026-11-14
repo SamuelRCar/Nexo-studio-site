@@ -2,7 +2,9 @@
 import { Field, Select, TextArea } from "./ui";
 import { FORMAS, TIPOS, STATUS_PROJETO } from "@/lib/painel/schemas";
 
-type Cliente = Partial<Record<"empresa" | "contato_nome" | "whatsapp" | "email" | "instagram" | "cidade" | "notas", string | null>>;
+type Cliente = Partial<Record<"empresa" | "contato_nome" | "whatsapp" | "email" | "instagram" | "cidade" | "notas" | "link_site" | "link_crm", string | null>> & {
+  mensalidade_valor?: string | number | null; mensalidade_dia?: number | null; mensalidade_ativa?: boolean;
+};
 
 export function ClienteFields({ c = {} }: { c?: Cliente }) {
   return (
@@ -13,6 +15,19 @@ export function ClienteFields({ c = {} }: { c?: Cliente }) {
       <Field label="E-mail" name="email" type="email" defaultValue={c.email} />
       <Field label="Instagram" name="instagram" defaultValue={c.instagram} placeholder="@empresa" />
       <Field label="Cidade" name="cidade" defaultValue={c.cidade} />
+      <fieldset className="border border-line p-4 md:col-span-2">
+        <legend className="px-1 text-sm font-semibold">Site, CRM e mensalidade</legend>
+        <div className="grid gap-4 md:grid-cols-2">
+          <Field label="Link do site do cliente" name="link_site" type="url" defaultValue={c.link_site} placeholder="https://" />
+          <Field label="Link do CRM / painel do cliente" name="link_crm" type="url" defaultValue={c.link_crm} placeholder="https://" />
+          <Field label="Valor da mensalidade (R$)" name="mensalidade_valor" inputMode="decimal" defaultValue={c.mensalidade_valor != null ? String(c.mensalidade_valor).replace(".", ",") : ""} placeholder="80,00" />
+          <Field label="Dia da cobrança (1 a 31)" name="mensalidade_dia" type="number" inputMode="numeric" defaultValue={c.mensalidade_dia} placeholder="10" hint="Em meses mais curtos, cobra no último dia do mês." />
+        </div>
+        <label className="mt-3 flex min-h-11 items-center gap-3">
+          <input type="checkbox" name="mensalidade_ativa" defaultChecked={c.mensalidade_ativa} className="h-5 w-5 accent-[#2F5FE3]" />
+          <span>Cobrar mensalidade deste cliente</span>
+        </label>
+      </fieldset>
       <TextArea label="Notas" name="notas" defaultValue={c.notas} className="md:col-span-2" />
     </div>
   );

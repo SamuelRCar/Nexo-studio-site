@@ -64,3 +64,65 @@ describe("parseValor", () => {
     expect(parseValor("abc")).toBeNaN();
   });
 });
+
+import { vencimentoNoMes, proximaMensalidade, serieMensal, agrupar, somaMes } from "./financeiro";
+
+describe("mensalidade", () => {
+  it("dia 31 cai no último dia de mês curto", () => {
+    expect(vencimentoNoMes("2026-02", 31)).toBe("2026-02-28");
+    expect(vencimentoNoMes("2026-11", 31)).toBe("2026-11-30");
+    expect(vencimentoNoMes("2028-02", 30)).toBe("2028-02-29");
+  });
+  it("próxima data é este mês se ainda não passou, senão o próximo", () => {
+    expect(proximaMensalidade(20, "2026-11-09")).toBe("2026-11-20");
+    expect(proximaMensalidade(9, "2026-11-09")).toBe("2026-11-09");
+    expect(proximaMensalidade(5, "2026-11-09")).toBe("2026-12-05");
+    expect(proximaMensalidade(31, "2026-12-31")).toBe("2026-12-31");
+    expect(proximaMensalidade(15, "2026-12-20")).toBe("2027-01-15");
+  });
+});
+
+describe("serieMensal", () => {
+  const lista = [
+    { status: "pago", vencimento: "2026-09-10", valor: 200, pago_em: "2026-09-12" },
+    { status: "pago", vencimento: "2026-11-01", valor: "300", pago_em: "2026-11-02" },
+    { status: "pendente", vencimento: "2026-10-05", valor: 100 },
+    { status: "pendente", vencimento: "2026-12-10", valor: 50 },
+    { status: "cancelado", vencimento: "2026-12-10", valor: 999 },
+    { status: "pago", vencimento: "2024-01-01", valor: 7, pago_em: "2024-01-02" },
+  ];
+  const s = serieMensal(lista, "2026-11-09");
+  it("tem 11 meses passados, o atual e 3 futuros", () => {
+    expect(s).toHaveLength(15);
+    expect(s[0].mes).toBe("2025-12");
+    expect(s[11].mes).toBe("2026-11");
+    expect(s[14].mes).toBe("2027-02");
+  });
+  it("soma recebido pelo mês do pagamento e previsto pelo vencimento (atrasada vai para o mês atual)", () => {
+    const por = Object.fromEntries(s.map((p) => [p.mes, p]));
+    expect(por["2026-09"].recebido).toBe(200);
+    expect(por["2026-11"].recebido).toBe(300);
+    expect(por["2026-11"].previsto).toBe(100);
+    expect(por["2026-12"].previsto).toBe(50);
+    expect(s.reduce((t, p) => t + p.recebido + p.previsto, 0)).toBe(650);
+  });
+  it("somaMes atravessa o ano", () => {
+    expect(somaMes("2026-11", 3)).toBe("2027-02");
+    expect(somaMes("2026-01", -1)).toBe("2025-12");
+  });
+});
+
+describe("agrupar", () => {
+  it("separa recebido e a receber e ordena pelo total", () => {
+    const l = [
+      { status: "pago", vencimento: "x", valor: 100, t: "Site" },
+      { status: "pendente", vencimento: "x", valor: 50, t: "Site" },
+      { status: "pendente", vencimento: "x", valor: 400, t: "Sistema" },
+      { status: "cancelado", vencimento: "x", valor: 900, t: "Site" },
+    ];
+    expect(agrupar(l, (c) => c.t)).toEqual([
+      { nome: "Sistema", recebido: 0, aReceber: 400 },
+      { nome: "Site", recebido: 100, aReceber: 50 },
+    ]);
+  });
+});

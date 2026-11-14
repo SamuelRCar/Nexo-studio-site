@@ -5,6 +5,7 @@ import { PageHeader, Drawer, SectionTitle, Empty, Field, Select, Tag } from "@/c
 import { ActionForm, QuickAction } from "@/components/painel/ActionForm";
 import { ProjetoFields } from "@/components/painel/forms";
 import { CobrancaRow, type CobrancaLinha } from "@/components/painel/CobrancaRow";
+import { Checklist } from "@/components/painel/Checklist";
 import { salvarProjeto, excluirProjeto, criarCobranca, gerarParcelas } from "../../actions";
 import { brl, dataBR, hojeISO } from "@/lib/financeiro";
 import { FORMAS, TIPOS, STATUS_PROJETO } from "@/lib/painel/schemas";
@@ -15,7 +16,8 @@ export default async function Projeto({ params }: { params: Promise<{ id: string
   const { id } = await params;
   if (!/^[0-9a-f-]{36}$/i.test(id)) notFound();
   const { db } = await requireMembro();
-  const { data: p } = await db.from("projects").select("*, clients(id, empresa)").eq("id", id).maybeSingle();
+  const { data: p } = await db.from("projects").select("*, clients(id, empresa, link_site, link_crm)").eq("id", id).maybeSingle();
+  const { data: tarefas } = await db.from("project_tasks").select("id, titulo, feito").eq("project_id", id).order("ordem").order("created_at");
   if (!p) notFound();
   const { data: cobs } = await db
     .from("charges")
@@ -28,7 +30,7 @@ export default async function Projeto({ params }: { params: Promise<{ id: string
   const lista = cobs ?? [];
   const recebido = lista.filter((c) => c.status === "pago").reduce((s, c) => s + Number(c.valor), 0);
   const emAberto = lista.filter((c) => c.status === "pendente").reduce((s, c) => s + Number(c.valor), 0);
-  const cli = p.clients as { id: string; empresa: string };
+  const cli = p.clients as { id: string; empresa: string; link_site: string | null; link_crm: string | null };
   const semCobranca = Number(p.valor || 0) - recebido - emAberto;
 
   return (
@@ -42,9 +44,14 @@ export default async function Projeto({ params }: { params: Promise<{ id: string
       </p>
       <PageHeader title={p.titulo} sub={`${TIPOS[p.tipo as keyof typeof TIPOS]} para ${cli.empresa}`}>
         <Tag tone={p.status === "entregue" ? "green" : "neutral"}>{STATUS_PROJETO[p.status as keyof typeof STATUS_PROJETO]}</Tag>
-        {p.link_site && (
-          <a href={p.link_site} target="_blank" rel="noopener" className="btn btn-ghost min-h-11 px-5 text-[15px]">
+        {(p.link_site || cli.link_site) && (
+          <a href={(p.link_site || cli.link_site)!} target="_blank" rel="noopener" className="btn btn-ghost min-h-11 px-5 text-[15px]">
             Abrir site entregue
+          </a>
+        )}
+        {cli.link_crm && (
+          <a href={cli.link_crm} target="_blank" rel="noopener" className="btn btn-ghost min-h-11 px-5 text-[15px]">
+            Abrir CRM
           </a>
         )}
       </PageHeader>
@@ -64,6 +71,11 @@ export default async function Projeto({ params }: { params: Promise<{ id: string
       </dl>
 
       <section>
+        <SectionTitle>Checklist de entrega</SectionTitle>
+        <Checklist projectId={p.id} tarefas={tarefas ?? []} />
+      </section>
+
+      <section>
         <SectionTitle>Cobranças</SectionTitle>
         <p className="mb-4 text-graphite">
           Recebido <strong className="font-mono font-medium text-ok">{brl(recebido)}</strong> · em aberto{" "}
@@ -74,6 +86,11 @@ export default async function Projeto({ params }: { params: Promise<{ id: string
             </>
           )}
         </p>
+        {Number(p.valor) > 0 && (
+          <div className="mb-4 h-2 bg-line" role="progressbar" aria-label="Quanto do contrato já foi recebido" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.min(100, Math.round((recebido / Number(p.valor)) * 100))}>
+            <div className="h-full bg-ok" style={{ width: `${Math.min(100, (recebido / Number(p.valor)) * 100)}%` }} />
+          </div>
+        )}
         {lista.length === 0 ? (
           <Empty title="Nenhuma cobrança lançada">Gere as parcelas do contrato de uma vez ou lance uma cobrança avulsa.</Empty>
         ) : (

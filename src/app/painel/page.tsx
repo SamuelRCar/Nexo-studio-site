@@ -9,7 +9,8 @@ import { TIPOS_PROJETO } from "@/lib/leads";
 
 type Cob = {
   id: string; vencimento: string; valor: string; status: string; pago_em: string | null; descricao: string | null;
-  projects: { id: string; titulo: string; clients: { empresa: string } | null } | null;
+  projects: { id: string; titulo: string } | null;
+  clients: { id: string; empresa: string } | null;
 };
 
 export default async function Inicio() {
@@ -22,7 +23,7 @@ export default async function Inicio() {
   const [cobs, eventos, leads, entregas] = await Promise.all([
     db
       .from("charges")
-      .select("id, vencimento, valor, status, pago_em, descricao, projects(id, titulo, clients(empresa))")
+      .select("id, vencimento, valor, status, pago_em, descricao, projects(id, titulo), clients(id, empresa)")
       .or(`status.eq.pendente,and(status.eq.pago,pago_em.gte.${mes}-01)`)
       .order("vencimento")
       .returns<Cob[]>(),
@@ -91,11 +92,11 @@ export default async function Inicio() {
               {pendentesFoco.map((c) => (
                 <li key={c.id} className="flex flex-wrap items-center gap-x-4 gap-y-2 border-b border-line py-3">
                   <div className="min-w-0 flex-1">
-                    <Link href={`/painel/projetos/${c.projects?.id}`} className="font-semibold hover:underline">
-                      {c.projects?.clients?.empresa ?? "Cliente"}
+                    <Link href={c.projects ? `/painel/projetos/${c.projects.id}` : `/painel/clientes/${c.clients?.id}`} className="font-semibold hover:underline">
+                      {c.clients?.empresa ?? "Cliente"}
                     </Link>
                     <p className="truncate text-sm text-graphite">
-                      {c.projects?.titulo} · {c.descricao ?? "Cobrança"} · {dataBR(c.vencimento)}
+                      {c.projects ? `${c.projects.titulo} · ` : ""}{c.descricao ?? "Cobrança"} · {dataBR(c.vencimento)}
                     </p>
                   </div>
                   <span className="font-mono tabular-nums">{brl(c.valor)}</span>

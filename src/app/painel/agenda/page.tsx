@@ -10,7 +10,7 @@ export const metadata = { title: "Agenda" };
 
 type Item =
   | { kind: "evento"; id: string; dia: string; hora: string; titulo: string; tipo: string; sub?: string }
-  | { kind: "cobranca"; id: string; dia: string; titulo: string; valor: string; projetoId: string }
+  | { kind: "cobranca"; id: string; dia: string; titulo: string; valor: string; projetoId?: string; clienteId?: string }
   | { kind: "entrega"; id: string; dia: string; titulo: string; sub?: string };
 
 const tz = "America/Sao_Paulo";
@@ -23,7 +23,7 @@ export default async function Agenda() {
 
   const [ev, cob, ent, cli] = await Promise.all([
     db.from("events").select("id, titulo, tipo, inicio, fim, clients(empresa)").gte("inicio", `${hoje}T00:00:00-03:00`).lte("inicio", `${ate}T23:59:59-03:00`).order("inicio"),
-    db.from("charges").select("id, descricao, vencimento, valor, projects(id, titulo, clients(empresa))").eq("status", "pendente").gte("vencimento", hoje).lte("vencimento", ate),
+    db.from("charges").select("id, descricao, vencimento, valor, projects(id, titulo), clients(id, empresa)").eq("status", "pendente").gte("vencimento", hoje).lte("vencimento", ate),
     db.from("projects").select("id, titulo, data_entrega, clients(empresa)").in("status", ["proposta", "em_andamento"]).gte("data_entrega", hoje).lte("data_entrega", ate),
     db.from("clients").select("id, empresa").order("empresa"),
   ]);
@@ -39,8 +39,9 @@ export default async function Agenda() {
       sub: (e.clients as unknown as { empresa: string } | null)?.empresa,
     })),
     ...(cob.data ?? []).map((c) => {
-      const pj = c.projects as unknown as { id: string; titulo: string; clients: { empresa: string } | null };
-      return { kind: "cobranca" as const, id: c.id, dia: c.vencimento, titulo: `${pj.clients?.empresa ?? ""} · ${c.descricao ?? pj.titulo}`, valor: c.valor, projetoId: pj.id };
+      const pj = c.projects as unknown as { id: string; titulo: string } | null;
+      const cl = c.clients as unknown as { id: string; empresa: string } | null;
+      return { kind: "cobranca" as const, id: c.id, dia: c.vencimento, titulo: `${cl?.empresa ?? ""} · ${c.descricao ?? pj?.titulo ?? "Cobrança"}`, valor: c.valor, projetoId: pj?.id, clienteId: cl?.id };
     }),
     ...(ent.data ?? []).map((p) => ({
       kind: "entrega" as const,
@@ -90,7 +91,7 @@ export default async function Agenda() {
                       <span className="w-12 font-mono text-sm tabular-nums text-graphite">{i.kind === "evento" ? i.hora : "—"}</span>
                       <div className="min-w-0 flex-1">
                         {i.kind === "cobranca" ? (
-                          <Link href={`/painel/projetos/${i.projetoId}`} className="font-semibold hover:underline">{i.titulo}</Link>
+                          <Link href={i.projetoId ? `/painel/projetos/${i.projetoId}` : `/painel/clientes/${i.clienteId}`} className="font-semibold hover:underline">{i.titulo}</Link>
                         ) : i.kind === "entrega" ? (
                           <Link href={`/painel/projetos/${i.id}`} className="font-semibold hover:underline">Entrega: {i.titulo}</Link>
                         ) : (

@@ -97,13 +97,13 @@ export function Select({
   );
 }
 
-export function TextArea({ label, name, defaultValue, rows = 3, className }: { label: string; name: string; defaultValue?: string | null; rows?: number; className?: string }) {
+export function TextArea({ label, name, defaultValue, rows = 3, className, required }: { label: string; name: string; defaultValue?: string | null; rows?: number; className?: string; required?: boolean }) {
   return (
     <div className={className}>
       <label htmlFor={`f-${name}`} className="text-sm font-semibold">
-        {label} <span className="font-normal text-stone">(opcional)</span>
+        {label}{!required && <span className="font-normal text-stone"> (opcional)</span>}
       </label>
-      <textarea id={`f-${name}`} name={name} rows={rows} defaultValue={defaultValue ?? ""} className={`${inputCls} py-2`} />
+      <textarea id={`f-${name}`} name={name} rows={rows} required={required} defaultValue={defaultValue ?? ""} className={`${inputCls} py-2`} />
     </div>
   );
 }
