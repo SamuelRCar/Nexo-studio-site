@@ -5,65 +5,92 @@
 <title>Atelier Maré · Moda feminina</title>
 <link rel="stylesheet" href="../_base.css">
 <style>
-:root{--bg:#efe6dc;--terra:#b5532f;--ink:#2a211c;--mute:#7a6b60;--line:#d8c9ba}
-body{background:var(--bg);color:var(--ink);font-family:"Familjen Grotesk","DM Sans",Arial,sans-serif;display:flex;flex-direction:column}
+:root{--bg:#efe6dc;--bg2:#e6d9c9;--terra:#9a4425;--ink:#2a211c;--mute:#5c4f46;--line:#d8c9ba}
+body{background:var(--bg);color:var(--ink);font-family:"Familjen Grotesk","DM Sans",Arial,sans-serif}
 .serif{font-family:"Instrument Serif",Georgia,serif;font-weight:400}
-nav{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:26px 64px;border-bottom:1px solid var(--line)}
-nav ul{display:flex;gap:30px;list-style:none;font-size:14px;letter-spacing:.1em;text-transform:uppercase}
-nav .r{justify-self:end;font-size:14px;letter-spacing:.1em;text-transform:uppercase}
-.logo{font-size:42px;line-height:1;letter-spacing:-.01em}
-.hero{flex:1;display:grid;grid-template-columns:.9fr 1.1fr;min-height:0}
-.copy{padding:56px 40px 0 64px;display:flex;flex-direction:column;justify-content:center}
-.tag{font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--terra);font-weight:700}
-h1{margin-top:16px;font-size:clamp(66px,8vw,118px);line-height:.92;letter-spacing:-.02em}
+.up{text-transform:uppercase;letter-spacing:.14em;font-size:13px}
+nav{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:26px 56px;border-bottom:1px solid var(--line)}
+nav ul{display:flex;gap:30px}nav .r{justify-self:end}
+.logo{font-size:44px;line-height:1}
+.hero{display:grid;grid-template-columns:.8fr 1.2fr;min-height:880px}
+.hero .copy{padding:80px 56px 60px;display:flex;flex-direction:column;justify-content:space-between}
+h1{font-size:clamp(84px,10vw,168px);line-height:.84;letter-spacing:-.03em;margin-top:20px}
 h1 i{color:var(--terra)}
-.lead{margin-top:22px;max-width:420px;font-size:18px;line-height:1.55;color:var(--mute)}
-.btn{margin-top:28px;align-self:flex-start;background:var(--ink);color:var(--bg);padding:15px 28px;font-size:14px;letter-spacing:.1em;text-transform:uppercase;font-weight:700}
-.panels{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;padding:40px 64px 0 0}
-.p{position:relative;border-radius:999px 999px 0 0;overflow:hidden;display:flex;align-items:flex-end;justify-content:center}
-.p svg{width:78%;display:block}
-.p:nth-child(1){background:#c9704b;margin-top:60px}
-.p:nth-child(2){background:#2a211c}
-.p:nth-child(3){background:#d9b99a;margin-top:110px}
-.items{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line)}
-.items div{padding:18px 64px 20px 28px;border-right:1px solid var(--line);font-size:15px}
-.items div:first-child{padding-left:64px}
-.items div:last-child{border:0}
-.items b{display:block;font-size:17px}
-.items span{color:var(--mute)}
-@media(max-width:700px){
-  nav{grid-template-columns:1fr auto;padding:18px 22px}nav ul,nav .r{display:none}
-  .logo{font-size:36px}
-  .hero{grid-template-columns:minmax(0,1fr);align-content:start}
-  .copy{padding:22px 22px 0}
-  h1{font-size:68px}.lead{font-size:16px;margin-top:14px}
-  .btn{margin-top:20px}
-  .panels{padding:26px 22px 0;gap:10px}
-  .p:nth-child(1){margin-top:34px}.p:nth-child(3){margin-top:62px}
-  .items{display:none}
+.hero p.l{font-size:18px;line-height:1.6;color:var(--mute);max-width:380px}
+.btn{display:inline-block;background:var(--ink);color:var(--bg);padding:16px 30px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;margin-top:26px}
+.btn.o{background:none;color:var(--ink);border:1px solid var(--ink)}
+.imgs{position:relative;display:grid;grid-template-columns:1fr 1.2fr;gap:14px;padding:30px 56px 30px 0}
+.imgs .a{margin-top:90px;overflow:hidden}.imgs .b{overflow:hidden}
+.imgs img{width:100%;height:100%;object-fit:cover}
+.badge{position:absolute;left:-60px;bottom:90px;width:130px;height:130px;border-radius:50%;background:var(--terra);color:var(--bg);display:grid;place-items:center;text-align:center;font-size:13px;letter-spacing:.1em;text-transform:uppercase;line-height:1.3}
+.look{padding:110px 56px}
+.look header{display:flex;justify-content:space-between;align-items:end;margin-bottom:48px}
+h2{font-size:clamp(54px,6vw,92px);line-height:.94;letter-spacing:-.02em}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.cols .it:nth-child(2){margin-top:70px}
+.it .ph{aspect-ratio:3/4;overflow:hidden;position:relative}.it .ph img{width:100%;height:100%;object-fit:cover}
+.it .n{position:absolute;top:14px;left:16px;font-size:13px;letter-spacing:.14em;color:#fff;mix-blend-mode:difference}
+.it h3{font-size:32px;margin-top:16px}
+.it .row{display:flex;justify-content:space-between;align-items:center;margin-top:6px;color:var(--mute);font-size:15px}
+.sw{display:flex;gap:6px}.sw i{width:16px;height:16px;border-radius:50%;display:block;border:1px solid rgba(0,0,0,.15)}
+.banner{position:relative;height:620px;overflow:hidden;color:#fff}
+.banner img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.banner:after{content:"";position:absolute;inset:0;background:rgba(42,33,28,.42)}
+.banner .in{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;justify-content:center;padding:0 56px;max-width:760px}
+.banner h2{color:#fff}.banner p{margin-top:18px;font-size:19px;line-height:1.6;max-width:460px}
+.banner .btn{background:#fff;color:var(--ink);align-self:flex-start}
+.prod{padding:110px 56px;background:var(--bg2)}
+.prod header{display:flex;justify-content:space-between;align-items:end;margin-bottom:44px}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.p .ph{aspect-ratio:4/5;overflow:hidden}.p .ph img{width:100%;height:100%;object-fit:cover}
+.p h4{font-size:26px;margin-top:14px;font-family:"Instrument Serif",serif;font-weight:400}
+.p .row{display:flex;justify-content:space-between;margin-top:6px;font-size:15px;color:var(--mute)}
+.p .add{margin-top:12px;border:1px solid var(--ink);padding:11px;text-align:center;font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+.news{background:var(--terra);color:var(--bg);padding:90px 56px;display:grid;grid-template-columns:1.1fr .9fr;gap:60px;align-items:center}
+.news h2{color:var(--bg)}
+.news .f{display:flex;gap:10px}.news .in{flex:1;height:56px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.5);display:flex;align-items:center;padding:0 18px;font-size:16px;color:#f8e6dc}
+.news .btn{margin:0;background:var(--bg);color:var(--ink)}
+footer{padding:40px 56px;display:flex;justify-content:space-between;color:var(--mute);font-size:14px}
+@media(max-width:760px){
+  nav{grid-template-columns:1fr;justify-items:center;padding:20px 22px}nav ul,nav .r{display:none}.logo{font-size:38px}
+  .hero{grid-template-columns:1fr;min-height:0}.hero .copy{padding:34px 22px 10px}
+  h1{font-size:86px}.hero p.l{font-size:16px;margin-top:20px}
+  .imgs{padding:20px 22px 40px;gap:10px}.imgs .a{margin-top:50px}.badge{left:auto;right:30px;bottom:54px;width:96px;height:96px;font-size:10px}
+  .look{padding:70px 22px}.look header{display:block}h2{font-size:56px}.look header .btn{display:none}
+  .cols{grid-template-columns:1fr 1fr;gap:12px}.cols .it:nth-child(2){margin-top:0}.cols .it:nth-child(3){grid-column:1/3}.cols .it:nth-child(3) .ph{aspect-ratio:4/3}
+  .it h3{font-size:24px}
+  .banner{height:480px}.banner .in{padding:0 22px}
+  .prod{padding:70px 22px}.prod header{display:block}.prod header .btn{display:none}.g4{grid-template-columns:1fr 1fr;gap:12px}
+  .news{grid-template-columns:1fr;padding:60px 22px;gap:28px}.news .f{flex-direction:column}
+  footer{flex-direction:column;gap:8px;padding:30px 22px}
 }
 </style>
-<nav>
-  <ul><li>Coleções</li><li>Vestidos</li><li>Linho</li></ul>
-  <div class="logo serif">Atelier Maré</div>
-  <div class="r">Sacola (0)</div>
-</nav>
+<nav><ul class="up"><li>Coleções</li><li>Vestidos</li><li>Linho</li></ul><div class="logo serif">Atelier Maré</div><div class="r up">Sacola (0)</div></nav>
 <section class="hero">
   <div class="copy">
-    <p class="tag">Nova coleção · Linho e algodão</p>
-    <h1 class="serif">Roupa leve para <i>dias longos.</i></h1>
-    <p class="lead">Peças atemporais em tecidos naturais, cortadas com calma e vendidas em tiragem pequena. Frete para todo o Brasil.</p>
-    <a class="btn" href="#">Ver coleção</a>
+    <div><p class="up" style="color:var(--terra);font-weight:700">Nova coleção · Linho e algodão</p>
+    <h1 class="serif">Roupa leve para <i>dias longos.</i></h1></div>
+    <div><p class="l">Peças atemporais em tecidos naturais, cortadas com calma e vendidas em tiragem pequena. Frete para todo o Brasil.</p><a class="btn" href="#">Ver coleção</a></div>
   </div>
-  <div class="panels" aria-hidden="true">
-    <div class="p"><svg viewBox="0 0 120 260"><path d="M44 0h32l6 52-10 12 22 190H26l22-190-10-12z" fill="#f3ecdd"/><path d="M50 0l10 22L70 0z" fill="#b5532f"/></svg></div>
-    <div class="p"><svg viewBox="0 0 120 300"><path d="M36 0h48l8 70-12 14 20 216H20l20-216-12-14z" fill="#d9b99a"/><path d="M52 0l8 18 8-18z" fill="#efe6dc"/></svg></div>
-    <div class="p"><svg viewBox="0 0 120 220"><path d="M40 0h40l4 40-8 10 18 170H26l18-170-8-10z" fill="#b5532f"/><path d="M54 0l6 16 6-16z" fill="#f3ecdd"/></svg></div>
+  <div class="imgs"><div class="a"><img src="../_photos/mare/13816064.webp" alt=""></div><div class="b"><img src="../_photos/mare/31649570.webp" alt=""></div><div class="badge">Tiragem<br>limitada</div></div>
+</section>
+<section class="look">
+  <header><div><p class="up" style="color:var(--terra);font-weight:700">Lookbook</p><h2 class="serif">Três jeitos de usar o verão</h2></div><a class="btn o" href="#" style="margin:0">Ver todos os looks</a></header>
+  <div class="cols">
+    <div class="it"><div class="ph"><img src="../_photos/mare/18173600.webp" alt=""><span class="n">01</span></div><h3 class="serif">Conjunto Areia</h3><div class="row"><span>Blazer e calça · linho</span><span class="sw"><i style="background:#d9b99a"></i><i style="background:#f1e9dc"></i><i style="background:#2a211c"></i></span></div></div>
+    <div class="it"><div class="ph"><img src="../_photos/mare/6976789.webp" alt=""><span class="n">02</span></div><h3 class="serif">Vestido Brisa</h3><div class="row"><span>Longo · viscose</span><span class="sw"><i style="background:#efe0cf"></i><i style="background:#b5532f"></i></span></div></div>
+    <div class="it"><div class="ph"><img src="../_photos/mare/8190290.webp" alt=""><span class="n">03</span></div><h3 class="serif">Vestido Maré</h3><div class="row"><span>Linho com faixa</span><span class="sw"><i style="background:#d8cbb4"></i><i style="background:#8a6b4f"></i></span></div></div>
   </div>
 </section>
-<section class="items">
-  <div><b>Vestido Maré</b><span>Linho · R$ 289</span></div>
-  <div><b>Camisa Areia</b><span>Algodão · R$ 189</span></div>
-  <div><b>Calça Brisa</b><span>Linho · R$ 249</span></div>
-  <div><b>Saia Dunas</b><span>Viscose · R$ 169</span></div>
+<section class="banner"><img src="../_photos/mare/4857762.webp" alt=""><div class="in"><p class="up" style="font-weight:700">Feito para durar</p><h2 class="serif">Linho que respira, costura que fica</h2><p>Cada peça é cortada em lotes de até 40 unidades. Quando acaba, acaba.</p><a class="btn" href="#">Conhecer o linho</a></div></section>
+<section class="prod">
+  <header><div><p class="up" style="color:var(--terra);font-weight:700">Mais vendidas</p><h2 class="serif">Para levar hoje</h2></div><a class="btn o" href="#" style="margin:0">Ver tudo</a></header>
+  <div class="g4">
+    <div class="p"><div class="ph"><img src="../_photos/mare/6461512.webp" alt=""></div><h4>Camisa Areia</h4><div class="row"><span>Linho rosé</span><span>R$ 189</span></div><div class="add">Adicionar à sacola</div></div>
+    <div class="p"><div class="ph"><img src="../_photos/mare/4256573.webp" alt=""></div><h4>Blusa Renda</h4><div class="row"><span>Algodão bordado</span><span>R$ 159</span></div><div class="add">Adicionar à sacola</div></div>
+    <div class="p"><div class="ph"><img src="../_photos/mare/7956307.webp" alt=""></div><h4>Regata Sol</h4><div class="row"><span>Seda lavada</span><span>R$ 129</span></div><div class="add">Adicionar à sacola</div></div>
+    <div class="p"><div class="ph"><img src="../_photos/mare/13816064.webp" alt=""></div><h4>Vestido Nuvem</h4><div class="row"><span>Linho natural</span><span>R$ 289</span></div><div class="add">Adicionar à sacola</div></div>
+  </div>
 </section>
+<section class="news"><div><h2 class="serif">Entre na lista das novidades</h2></div><div><div class="f"><div class="in">Seu melhor e-mail</div><a class="btn">Quero receber</a></div><p style="margin-top:14px;font-size:14px;color:#f8e6dc">Lançamentos antes de todo mundo e 10% na primeira compra.</p></div></section>
+<footer><span class="serif" style="font-size:26px;color:var(--ink)">Atelier Maré</span><span>Frete grátis acima de R$ 299</span><span>Troca em até 30 dias</span></footer>

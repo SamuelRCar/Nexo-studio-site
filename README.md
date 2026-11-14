@@ -23,7 +23,7 @@ Sem Supabase o site público funciona (portfólio de reserva, formulário avisa 
 npm run lint && npx tsc --noEmit
 npm test            # regras de lead e de cobrança (vitest)
 npm run test:rls    # migração + políticas RLS num Postgres embutido (PGlite)
-npm run mockups     # gera public/exemplos/* a partir de mockups/* (exemplos de sites do portfólio)
+npm run mockups     # gera public/exemplos/* (página inteira, desktop e celular) a partir de mockups/*
 npm run build
 ```
 
@@ -68,7 +68,7 @@ O site já entrega: título e descrição por página, canonical, Open Graph, JS
 | WhatsApp, cidade, descrição | `src/lib/site.ts` |
 | Serviços, etapas, perguntas | `src/content/home.ts` |
 | Pacotes, extras e preços | `src/content/pacotes.ts` |
-| Portfólio de reserva (quando o CRM está vazio) | `src/content/portfolio.ts` |
+| Exemplos do portfólio (quando o CRM está vazio) | `src/content/portfolio.ts` + `mockups/*` |
 
 ## Segurança
 
@@ -78,3 +78,10 @@ O site já entrega: título e descrição por página, canonical, Open Graph, JS
 - Login: mensagem única para erro (não revela se o e-mail existe), redirecionamento só para rotas internas do painel.
 
 Pendências conhecidas (`npm audit`): `postcss` interno do Next (só afeta CSS processado no build, sai no Next 16) e `zod` 3 (afeta validação de listas grandes, que o app não faz; sai no zod 4).
+
+## Exemplos de sites (vitrine do portfólio)
+
+Os 6 exemplos são sites fictícios feitos em HTML/CSS em `mockups/<nome>/index.html` (Brasa & Sal, Casa Vero, Atelier Maré, Rua Sete, Ferraz & Lima, Dra. Helena Assis). O comando `npm run mockups` abre o Edge/Chrome instalado, captura a **página inteira** em desktop (1440 px) e celular (390 px) e grava `public/exemplos/*.webp` mais `src/content/exemplos.generated.json` (tamanho real de cada imagem, usado para a página rolar por dentro na vitrine). Também gera `hero-phone.webp`, o site que roda no celular do hero.
+
+- Fotos: Pexels (licença gratuita, uso comercial, sem atribuição). Lista com origem em `mockups/_photos/CREDITOS.md`. Para usar uma foto real de cliente, troque o arquivo e rode `npm run mockups`.
+- Quando o CRM tiver projetos marcados "Mostrar no site" (status Entregue), eles substituem os exemplos automaticamente.

@@ -5,66 +5,97 @@
 <title>Ferraz &amp; Lima Advogados</title>
 <link rel="stylesheet" href="../_base.css">
 <style>
-:root{--navy:#0f2038;--gold:#b8955a;--paper:#f5f1e8;--mute:#aab4c4;--line:#24395a}
-body{background:var(--navy);color:var(--paper);font-family:"DM Sans",Arial,sans-serif;display:flex;flex-direction:column}
+:root{--navy:#0f2038;--navy2:#0c1a2e;--gold:#b8955a;--gd:#7d5f26;--paper:#f5f1e8;--mute:#b3c1da;--mp:#55607a;--line:#24395a;--lp:#d9d2c0}
+body{background:var(--paper);color:var(--navy);font-family:"DM Sans",Arial,sans-serif}
 .serif{font-family:Garamond,"Book Antiqua",Georgia,serif}
-nav{display:flex;align-items:center;justify-content:space-between;padding:26px 64px;border-bottom:1px solid var(--line)}
+.btn{display:inline-block;background:var(--gold);color:var(--navy);padding:16px 28px;font-weight:700;font-size:14px;letter-spacing:.06em}
+.btn.o{background:none;color:var(--paper);border:1px solid var(--gold)}
+.dark{background:var(--navy);color:var(--paper)}
+nav{display:flex;align-items:center;justify-content:space-between;padding:24px 64px;border-bottom:1px solid var(--line)}
 .brand{display:flex;align-items:center;gap:14px}
-.mono{width:46px;height:46px;border:1px solid var(--gold);color:var(--gold);display:flex;align-items:center;justify-content:center;font-size:22px;letter-spacing:.02em}
-.name{font-size:24px;line-height:1.05;letter-spacing:.02em}
-.name small{display:block;font-family:"DM Sans",Arial,sans-serif;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);margin-top:3px}
-nav ul{display:flex;gap:34px;list-style:none;font-size:14px;color:var(--mute)}
-.btn{background:var(--gold);color:#0f2038;padding:14px 26px;font-weight:700;font-size:14px;letter-spacing:.06em;display:inline-block}
-.hero{flex:1;display:grid;grid-template-columns:1.25fr .75fr;gap:56px;padding:0 64px;align-items:center;min-height:0}
+.mono{width:48px;height:48px;border:1px solid var(--gold);color:var(--gold);display:flex;align-items:center;justify-content:center;font-size:23px}
+.name{font-size:26px;line-height:1.05}.name small{display:block;font-family:"DM Sans",Arial,sans-serif;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);margin-top:3px}
+nav ul{display:flex;gap:34px;font-size:14px;color:var(--mute)}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;min-height:780px}
+.hero .l{padding:90px 64px;display:flex;flex-direction:column;justify-content:center}
 .tag{font-size:12px;letter-spacing:.26em;text-transform:uppercase;color:var(--gold)}
-h1{margin-top:20px;font-size:clamp(58px,6.9vw,100px);line-height:1;font-weight:400;letter-spacing:-.01em}
+h1{margin-top:22px;font-size:clamp(60px,6.4vw,100px);line-height:1;font-weight:400;letter-spacing:-.01em}
 h1 i{color:var(--gold)}
-.lead{margin-top:24px;max-width:500px;font-size:18px;line-height:1.6;color:var(--mute)}
-.cta{margin-top:30px;display:flex;gap:22px;align-items:center;font-size:15px;color:var(--mute)}
-.card{border:1px solid var(--line);padding:34px;background:#0c1a2e}
-.card h2{font-size:26px;font-weight:400;color:var(--gold)}
-.card ul{list-style:none;margin-top:18px}
-.card li{padding:15px 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;font-size:17px}
-.card li span{color:var(--gold)}
-.areas{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line)}
-.areas div{padding:22px 64px 26px 28px;border-right:1px solid var(--line)}
-.areas div:first-child{padding-left:64px}.areas div:last-child{border:0}
-.areas b{display:block;font-size:22px;font-weight:400;color:var(--paper)}
-.areas span{font-size:14px;color:var(--mute);display:block;margin-top:4px}
-@media(max-width:700px){
-  nav{padding:18px 22px}nav ul,nav .btn{display:none}
-  .mono{width:40px;height:40px;font-size:19px}.name{font-size:20px}
-  .hero{grid-template-columns:minmax(0,1fr);padding:26px 22px 0;gap:26px;align-content:start}
-  h1{font-size:52px}.lead{font-size:16px;margin-top:16px}
-  .cta{margin-top:22px}.cta span{display:none}
-  .card{padding:22px}.card h2{font-size:22px}.card li{padding:12px 0;font-size:16px}
-  .areas{display:none}
+.hero p.s{margin-top:24px;max-width:520px;font-size:19px;line-height:1.65;color:var(--mute)}
+.hero .cta{margin-top:34px;display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.hero .r{position:relative}.hero .r img{width:100%;height:100%;object-fit:cover}
+.hero .r:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--navy) 0%,rgba(15,32,56,0) 30%)}
+.card{position:absolute;z-index:2;left:-50px;bottom:56px;background:var(--paper);color:var(--navy);padding:24px 28px;width:310px;box-shadow:0 30px 50px -24px rgba(0,0,0,.6)}
+.card b{font-size:22px;display:block;margin-bottom:12px}.card li{display:flex;justify-content:space-between;padding:9px 0;border-top:1px solid var(--lp);font-size:15px}.card li span{color:var(--gd)}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);background:var(--navy2);color:var(--paper);border-block:1px solid var(--line)}
+.facts div{padding:30px 64px 30px 36px;border-right:1px solid var(--line)}.facts div:first-child{padding-left:64px}.facts div:last-child{border:0}
+.facts b{font-size:34px;font-weight:400;display:block}.facts span{font-size:14px;color:var(--mute)}
+.areas{display:grid;grid-template-columns:1.1fr .9fr;gap:80px;padding:120px 64px;align-items:start}
+h2{font-size:clamp(46px,4.8vw,74px);line-height:1.02;font-weight:400;letter-spacing:-.01em;margin-top:14px}
+.areas .tag{color:var(--gd)}
+.areas ol{margin-top:44px;border-top:1px solid var(--navy)}
+.areas li{display:grid;grid-template-columns:70px 1fr auto;gap:18px;align-items:baseline;padding:26px 0;border-bottom:1px solid var(--lp)}
+.areas li b{font-size:30px;color:var(--gd);font-weight:400}.areas li strong{font-size:28px;font-weight:400;display:block}.areas li span{color:var(--mp);font-size:16px;line-height:1.5}
+.areas .ph{aspect-ratio:4/5;overflow:hidden;position:sticky}.areas .ph img{width:100%;height:100%;object-fit:cover}
+.how{padding:110px 64px;background:var(--navy);color:var(--paper)}
+.how header{max-width:640px}.how .tag{color:var(--gold)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:60px;border-top:1px solid var(--gold)}
+.steps div{padding:30px 28px 0 0}.steps b{font-size:54px;font-weight:400;color:var(--gold);display:block;line-height:1}
+.steps h4{font-size:26px;font-weight:400;margin:16px 0 8px}.steps p{font-size:16px;line-height:1.6;color:var(--mute)}
+.team{display:grid;grid-template-columns:.8fr 1.2fr;gap:70px;padding:120px 64px;align-items:center}
+.team .pair{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.team .p .ph{aspect-ratio:3/4;overflow:hidden}.team .p img{width:100%;height:100%;object-fit:cover}
+.team h4{font-size:28px;font-weight:400;margin-top:14px}.team small{color:var(--mp);font-size:15px}
+.team .tag{color:var(--gd)}.team p.t{margin-top:22px;font-size:18px;line-height:1.7;color:var(--mp);max-width:440px}
+.cta2{background:var(--navy);color:var(--paper);text-align:center;padding:110px 64px}
+.cta2 h2{max-width:900px;margin:14px auto 0}.cta2 p{margin:22px auto 34px;max-width:560px;font-size:19px;line-height:1.6;color:var(--mute)}
+footer{background:var(--navy2);color:var(--mute);padding:40px 64px;display:flex;justify-content:space-between;font-size:14px}
+@media(max-width:760px){
+  nav{padding:18px 22px}nav ul,nav .btn{display:none}.mono{width:42px;height:42px;font-size:20px}.name{font-size:22px}
+  .hero{grid-template-columns:minmax(0,1fr)}.hero .l{padding:54px 22px 44px}h1{font-size:54px}.hero p.s{font-size:17px}
+  .hero .r{height:460px}.card{left:22px;right:22px;width:auto;bottom:22px}
+  .facts{grid-template-columns:1fr 1fr}.facts div,.facts div:first-child{padding:20px 22px;border-bottom:1px solid var(--line)}.facts b{font-size:26px}
+  .areas{grid-template-columns:1fr;padding:70px 22px;gap:40px}h2{font-size:44px}.areas li{grid-template-columns:48px 1fr}.areas li span{grid-column:2}.areas .ph{display:none}
+  .how{padding:70px 22px}.steps{grid-template-columns:1fr}.steps div{padding:24px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:70px 1fr;gap:0 10px}.steps b{grid-row:1/3;font-size:44px}.steps h4{margin:0}
+  .team{grid-template-columns:1fr;padding:70px 22px;gap:36px}
+  .cta2{padding:70px 22px}footer{flex-direction:column;gap:8px;padding:30px 22px}
 }
 </style>
-<nav>
-  <div class="brand"><div class="mono serif">F&amp;L</div><div class="name serif">Ferraz &amp; Lima<small>Advogados associados</small></div></div>
-  <ul><li>Escritório</li><li>Áreas de atuação</li><li>Equipe</li><li>Contato</li></ul>
-  <a class="btn" href="#">Agendar consulta</a>
-</nav>
+<div class="dark">
+<nav><div class="brand"><div class="mono serif">F&amp;L</div><div class="name serif">Ferraz &amp; Lima<small>Advogados associados</small></div></div><ul><li>Escritório</li><li>Áreas de atuação</li><li>Equipe</li><li>Contato</li></ul><a class="btn" href="#">Agendar consulta</a></nav>
 <section class="hero">
-  <div>
-    <p class="tag">Advocacia trabalhista, cível e empresarial</p>
-    <h1 class="serif">Defesa técnica, <i>sem rodeios.</i></h1>
-    <p class="lead">Explicamos o seu caso em linguagem clara, mostramos os caminhos possíveis e acompanhamos cada etapa do processo.</p>
-    <div class="cta"><a class="btn" href="#">Agendar consulta</a><span>Atendimento presencial e online</span></div>
-  </div>
-  <div class="card" aria-hidden="true">
-    <h2 class="serif">Como funciona o primeiro contato</h2>
-    <ul>
-      <li>1. Você conta o caso <span>15 min</span></li>
-      <li>2. Análise dos documentos <span>até 2 dias</span></li>
-      <li>3. Proposta de honorários <span>por escrito</span></li>
-    </ul>
-  </div>
+  <div class="l"><p class="tag">Advocacia trabalhista, cível e empresarial</p><h1 class="serif">Defesa técnica, <i>sem rodeios.</i></h1>
+    <p class="s">Explicamos o seu caso em linguagem clara, mostramos os caminhos possíveis e acompanhamos cada etapa do processo.</p>
+    <div class="cta"><a class="btn" href="#">Agendar consulta</a><a class="btn o" href="#">Conhecer o escritório</a></div></div>
+  <div class="r"><img src="../_photos/ferraz/4427629.webp" alt=""><div class="card serif"><b>Como é o primeiro contato</b><ul style="font-family:'DM Sans',Arial,sans-serif"><li>1. Você conta o caso <span>15 min</span></li><li>2. Análise dos documentos <span>até 2 dias</span></li><li>3. Proposta por escrito <span>sem custo</span></li></ul></div></div>
 </section>
+</div>
+<section class="facts serif"><div><b>4</b><span>áreas de atuação</span></div><div><b>1 dia útil</b><span>para o primeiro retorno</span></div><div><b>Online</b><span>ou presencial, você escolhe</span></div><div><b>Por escrito</b><span>honorários combinados antes</span></div></section>
 <section class="areas">
-  <div><b class="serif">Trabalhista</b><span>Rescisões, horas extras, vínculo</span></div>
-  <div><b class="serif">Cível</b><span>Contratos, cobranças, indenizações</span></div>
-  <div><b class="serif">Empresarial</b><span>Abertura, contratos, consultivo</span></div>
-  <div><b class="serif">Previdenciário</b><span>Aposentadoria e benefícios</span></div>
+  <div><p class="tag">Áreas de atuação</p><h2 class="serif">Cuidamos do seu direito em quatro frentes</h2>
+    <ol class="serif">
+      <li><b>01</b><div><strong>Trabalhista</strong><span style="font-family:'DM Sans',Arial,sans-serif">Rescisões, horas extras, vínculo de emprego e acidentes de trabalho.</span></div></li>
+      <li><b>02</b><div><strong>Cível</strong><span style="font-family:'DM Sans',Arial,sans-serif">Contratos, cobranças, indenizações e questões de consumo.</span></div></li>
+      <li><b>03</b><div><strong>Empresarial</strong><span style="font-family:'DM Sans',Arial,sans-serif">Abertura de empresas, contratos e consultoria preventiva.</span></div></li>
+      <li><b>04</b><div><strong>Previdenciário</strong><span style="font-family:'DM Sans',Arial,sans-serif">Aposentadorias, pensões e benefícios negados.</span></div></li>
+    </ol></div>
+  <div class="ph"><img src="../_photos/ferraz/8731036.webp" alt=""></div>
 </section>
+<section class="how">
+  <header><p class="tag">Como trabalhamos</p><h2 class="serif">Um caminho claro, do primeiro dia à decisão</h2></header>
+  <div class="steps serif">
+    <div><b>1</b><h4>Escuta</h4><p style="font-family:'DM Sans',Arial,sans-serif">Ouvimos o seu caso sem pressa e sem juridiquês.</p></div>
+    <div><b>2</b><h4>Estratégia</h4><p style="font-family:'DM Sans',Arial,sans-serif">Montamos o plano com os riscos e os prazos explicados.</p></div>
+    <div><b>3</b><h4>Acompanhamento</h4><p style="font-family:'DM Sans',Arial,sans-serif">Você recebe atualização a cada movimento do processo.</p></div>
+    <div><b>4</b><h4>Resultado</h4><p style="font-family:'DM Sans',Arial,sans-serif">Cumprimos o combinado e fechamos com você o próximo passo.</p></div>
+  </div>
+</section>
+<section class="team">
+  <div><p class="tag">Equipe</p><h2 class="serif">Sócios que atendem você pessoalmente</h2><p class="t">Cada cliente conversa direto com quem conduz o processo, sem intermediários.</p></div>
+  <div class="pair">
+    <div class="p"><div class="ph"><img src="../_photos/ferraz/8111892.webp" alt=""></div><h4 class="serif">Dra. Marina Lima</h4><small>Direito cível e empresarial</small></div>
+    <div class="p"><div class="ph"><img src="../_photos/ferraz/5668791.webp" alt=""></div><h4 class="serif">Dr. Ricardo Ferraz</h4><small>Direito trabalhista e previdenciário</small></div>
+  </div>
+</section>
+<section class="cta2"><p class="tag">Fale com a gente</p><h2 class="serif">Tem uma dúvida jurídica? Comece pela conversa.</h2><p>O primeiro contato é sem custo e sem compromisso. Atendemos presencialmente e por vídeo.</p><a class="btn" href="#">Agendar consulta</a></section>
+<footer><span class="serif" style="font-size:22px;color:var(--paper)">Ferraz &amp; Lima Advogados</span><span>Rua Exemplo, 100 · sala 4</span><span>Segunda a sexta, 9h às 18h</span></footer>

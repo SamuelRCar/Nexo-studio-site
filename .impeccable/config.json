@@ -29,6 +29,222 @@
         ],
         "createdAt": "2026-11-14T08:21:24.351Z",
         "reason": "agent: todos os pares medidos entre 5.8 e 14.5:1, falso positivo em var(); mockup não publicado"
+      },
+      {
+        "rule": "italic-serif-display",
+        "value": "*",
+        "files": [
+          "mockups/casa-vero/index.html"
+        ],
+        "createdAt": "2026-11-14T08:46:17.814Z",
+        "reason": "agent: mockup de site fictício de cliente, só renderizado em imagem (npm run mockups), nunca publicado; estilo do nicho"
+      },
+      {
+        "rule": "hero-eyebrow-chip",
+        "value": "*",
+        "files": [
+          "mockups/casa-vero/index.html"
+        ],
+        "createdAt": "2026-11-14T08:46:17.968Z",
+        "reason": "agent: mockup de site fictício de cliente, só renderizado em imagem (npm run mockups), nunca publicado; estilo do nicho"
+      },
+      {
+        "rule": "overused-font",
+        "value": "*",
+        "files": [
+          "mockups/casa-vero/index.html"
+        ],
+        "createdAt": "2026-11-14T08:46:18.121Z",
+        "reason": "agent: mockup de site fictício de cliente, só renderizado em imagem (npm run mockups), nunca publicado; estilo do nicho"
+      },
+      {
+        "rule": "skipped-heading",
+        "value": "*",
+        "files": [
+          "mockups/casa-vero/index.html"
+        ],
+        "createdAt": "2026-11-14T08:46:18.277Z",
+        "reason": "agent: mockup de site fictício de cliente, só renderizado em imagem (npm run mockups), nunca publicado; estilo do nicho"
+      },
+      {
+        "rule": "italic-serif-display",
+        "value": "*",
+        "files": [
+          "mockups/atelier-mare/index.html"
+        ],
+        "createdAt": "2026-11-14T08:46:18.433Z",
+        "reason": "agent: mockup de site fictício de cliente, só renderizado em imagem (npm run mockups), nunca publicado; estilo do nicho"
+      },
+      {
+        "rule": "hero-eyebrow-chip",
+        "value": "*",
+        "files": [
+          "mockups/atelier-mare/index.html"
+        ],
+        "createdAt": "2026-11-14T08:46:18.585Z",
+        "reason": "agent: mockup de site fictício de cliente, só renderizado em imagem (npm run mockups), nunca publicado; estilo do nicho"
+      },
+      {
+        "rule": "overused-font",
+        "value": "*",
+        "files": [
+          "mockups/atelier-mare/index.html"
+        ],
+        "createdAt": "2026-11-14T08:46:18.747Z",
+        "reason": "agent: mockup de site fictício de cliente, só renderizado em imagem (npm run mockups), nunca publicado; estilo do nicho"
+      },
+      {
+        "rule": "skipped-heading",
+        "value": "*",
+        "files": [
+          "mockups/atelier-mare/index.html"
+        ],
+        "createdAt": "2026-11-14T08:46:18.901Z",
+        "reason": "agent: mockup de site fictício de cliente, só renderizado em imagem (npm run mockups), nunca publicado; estilo do nicho"
+      },
+      {
+        "rule": "italic-serif-display",
+        "value": "*",
+        "files": [
+          "mockups/rua-sete/index.html"
+        ],
+        "createdAt": "2026-11-14T08:46:19.053Z",
+        "reason": "agent: mockup de site fictício de cliente, só renderizado em imagem (npm run mockups), nunca publicado; estilo do nicho"
+      },
+      {
+        "rule": "hero-eyebrow-chip",
+        "value": "*",
+        "files": [
+          "mockups/rua-sete/index.html"
+        ],
+        "createdAt": "2026-11-14T08:46:19.208Z",
+        "reason": "agent: mockup de site fictício de cliente, só renderizado em imagem (npm run mockups), nunca publicado; estilo do nicho"
+      },
+      {
+        "rule": "overused-font",
+        "value": "*",
+        "files": [
+          "mockups/rua-sete/index.html"
+        ],
+        "createdAt": "2026-11-14T08:46:19.361Z",
+        "reason": "agent: mockup de site fictício de cliente, só renderizado em imagem (npm run mockups), nunca publicado; estilo do nicho"
+      },
+      {
+        "rule": "skipped-heading",
+        "value": "*",
+        "files": [
+          "mockups/rua-sete/index.html"
+        ],
+        "createdAt": "2026-11-14T08:46:19.515Z",
+        "reason": "agent: mockup de site fictício de cliente, só renderizado em imagem (npm run mockups), nunca publicado; estilo do nicho"
+      },
+      {
+        "rule": "italic-serif-display",
+        "value": "*",
+        "files": [
+          "mockups/ferraz-e-lima/index.html"
+        ],
+        "createdAt": "2026-11-14T08:46:19.667Z",
+        "reason": "agent: mockup de site fictício de cliente, só renderizado em imagem (npm run mockups), nunca publicado; estilo do nicho"
+      },
+      {
+        "rule": "hero-eyebrow-chip",
+        "value": "*",
+        "files": [
+          "mockups/ferraz-e-lima/index.html"
+        ],
+        "createdAt": "2026-11-14T08:46:19.840Z",
+        "reason": "agent: mockup de site fictício de cliente, só renderizado em imagem (npm run mockups), nunca publicado; estilo do nicho"
+      },
+      {
+        "rule": "overused-font",
+        "value": "*",
+        "files": [
+          "mockups/ferraz-e-lima/index.html"
+        ],
+        "createdAt": "2026-11-14T08:46:20.003Z",
+        "reason": "agent: mockup de site fictício de cliente, só renderizado em imagem (npm run mockups), nunca publicado; estilo do nicho"
+      },
+      {
+        "rule": "skipped-heading",
+        "value": "*",
+        "files": [
+          "mockups/ferraz-e-lima/index.html"
+        ],
+        "createdAt": "2026-11-14T08:46:20.155Z",
+        "reason": "agent: mockup de site fictício de cliente, só renderizado em imagem (npm run mockups), nunca publicado; estilo do nicho"
+      },
+      {
+        "rule": "italic-serif-display",
+        "value": "*",
+        "files": [
+          "mockups/helena-assis/index.html"
+        ],
+        "createdAt": "2026-11-14T08:46:20.309Z",
+        "reason": "agent: mockup de site fictício de cliente, só renderizado em imagem (npm run mockups), nunca publicado; estilo do nicho"
+      },
+      {
+        "rule": "hero-eyebrow-chip",
+        "value": "*",
+        "files": [
+          "mockups/helena-assis/index.html"
+        ],
+        "createdAt": "2026-11-14T08:46:20.463Z",
+        "reason": "agent: mockup de site fictício de cliente, só renderizado em imagem (npm run mockups), nunca publicado; estilo do nicho"
+      },
+      {
+        "rule": "overused-font",
+        "value": "*",
+        "files": [
+          "mockups/helena-assis/index.html"
+        ],
+        "createdAt": "2026-11-14T08:46:20.614Z",
+        "reason": "agent: mockup de site fictício de cliente, só renderizado em imagem (npm run mockups), nunca publicado; estilo do nicho"
+      },
+      {
+        "rule": "skipped-heading",
+        "value": "*",
+        "files": [
+          "mockups/helena-assis/index.html"
+        ],
+        "createdAt": "2026-11-14T08:46:20.767Z",
+        "reason": "agent: mockup de site fictício de cliente, só renderizado em imagem (npm run mockups), nunca publicado; estilo do nicho"
+      },
+      {
+        "rule": "italic-serif-display",
+        "value": "*",
+        "files": [
+          "mockups/brasa-e-sal/index.html"
+        ],
+        "createdAt": "2026-11-14T08:46:20.926Z",
+        "reason": "agent: mockup de site fictício de cliente, só renderizado em imagem (npm run mockups), nunca publicado; estilo do nicho"
+      },
+      {
+        "rule": "hero-eyebrow-chip",
+        "value": "*",
+        "files": [
+          "mockups/brasa-e-sal/index.html"
+        ],
+        "createdAt": "2026-11-14T08:46:21.085Z",
+        "reason": "agent: mockup de site fictício de cliente, só renderizado em imagem (npm run mockups), nunca publicado; estilo do nicho"
+      },
+      {
+        "rule": "overused-font",
+        "value": "*",
+        "files": [
+          "mockups/brasa-e-sal/index.html"
+        ],
+        "createdAt": "2026-11-14T08:46:21.239Z",
+        "reason": "agent: mockup de site fictício de cliente, só renderizado em imagem (npm run mockups), nunca publicado; estilo do nicho"
+      },
+      {
+        "rule": "skipped-heading",
+        "value": "*",
+        "files": [
+          "mockups/brasa-e-sal/index.html"
+        ],
+        "createdAt": "2026-11-14T08:46:21.393Z",
+        "reason": "agent: mockup de site fictício de cliente, só renderizado em imagem (npm run mockups), nunca publicado; estilo do nicho"
       }
     ]
   }

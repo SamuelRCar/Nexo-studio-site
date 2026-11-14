@@ -1,7 +1,8 @@
-// Gera as imagens dos exemplos de sites: mockups/<slug>/index.html -> public/exemplos/<slug>-{desktop,mobile}.webp
-// Uso: npm run mockups        (usa Edge/Chrome instalado; ou defina CHROME_PATH)
-import { execFileSync } from "node:child_process";
-import { existsSync, mkdirSync, mkdtempSync, readdirSync, rmSync, statSync, writeFileSync } from "node:fs";
+// Gera as imagens dos exemplos: mockups/<slug>/index.html -> public/exemplos/<slug>-{desktop,mobile}.webp
+// Cada imagem é a PÁGINA INTEIRA (de cima até o rodapé), para a vitrine rolar por dentro dela.
+// Uso: npm run mockups [slug ...]       (usa Edge/Chrome instalado; ou defina CHROME_PATH)
+import { spawn } from "node:child_process";
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
@@ -24,60 +25,144 @@ const candidatos = [
 const navegador = candidatos.find((c) => c && existsSync(c));
 if (!navegador) throw new Error("Chrome ou Edge não encontrado. Defina CHROME_PATH.");
 
-const esperar = (ms) => new Promise((r) => setTimeout(r, ms));
+const formatos = [
+  { nome: "desktop", largura: 1440, altura: 900, escala: 1, mobile: false, saida: 1440, qualidade: 76 },
+  { nome: "mobile", largura: 390, altura: 844, escala: 2, mobile: true, saida: 585, qualidade: 72 },
+];
 
-async function aguardarArquivo(caminho, limiteMs = 20_000) {
-  const inicio = Date.now();
-  let tamanhoAnterior = -1;
-  while (Date.now() - inicio < limiteMs) {
-    if (existsSync(caminho)) {
-      const t = statSync(caminho).size;
-      if (t > 0 && t === tamanhoAnterior) return; // parou de crescer: gravação terminou
-      tamanhoAnterior = t;
+const esperar = (ms) => new Promise((r) => setTimeout(r, ms));
+const porta = 9300 + Math.floor(Math.random() * 500);
+const perfil = mkdtempSync(join(tmpdir(), "nexo-mock-"));
+
+const proc = spawn(
+  navegador,
+  ["--headless=new", "--hide-scrollbars", "--no-first-run", "--disable-renderer-backgrounding", "--disable-backgrounding-occluded-windows", "--disable-background-timer-throttling", `--remote-debugging-port=${porta}`, `--user-data-dir=${join(perfil, "p")}`, "about:blank"],
+  { stdio: "ignore" },
+);
+
+async function abrirAba() {
+  for (let i = 0; i < 60; i++) {
+    try {
+      const r = await fetch(`http://127.0.0.1:${porta}/json/list`);
+      if (r.ok) {
+        const paginas = (await r.json()).filter((t) => t.type === "page");
+        if (paginas.length) return paginas[0];
+      }
+    } catch {
+      /* ainda subindo */
     }
     await esperar(250);
   }
-  throw new Error(`Captura não foi gerada: ${caminho}`);
+  throw new Error("Não consegui conectar ao navegador.");
 }
 
-const tamanhos = [
-  { nome: "desktop", janela: 1440, w: 1440, h: 900, escala: 1, saida: 1440 },
-  // Chrome/Edge headless não abre janela com menos de 500px: o celular vai num iframe de 390px e é recortado.
-  { nome: "mobile", janela: 500, w: 390, h: 844, escala: 2, saida: 780 },
-];
+function conectar(url) {
+  return new Promise((resolver, rejeitar) => {
+    const ws = new WebSocket(url);
+    let seq = 0;
+    const pendentes = new Map();
+    const ouvintes = [];
+    ws.onmessage = (e) => {
+      const m = JSON.parse(e.data);
+      if (m.id && pendentes.has(m.id)) {
+        const { ok, ko } = pendentes.get(m.id);
+        pendentes.delete(m.id);
+        m.error ? ko(new Error(m.error.message)) : ok(m.result);
+      } else if (m.method) ouvintes.forEach((f) => f(m));
+    };
+    ws.onerror = rejeitar;
+    ws.onopen = () =>
+      resolver({
+        enviar: (method, params = {}) =>
+          new Promise((ok, ko) => {
+            const id = ++seq;
+            const t = setTimeout(() => {
+              pendentes.delete(id);
+              ko(new Error(`Tempo esgotado: ${method}`));
+            }, 90_000);
+            pendentes.set(id, {
+              ok: (v) => { clearTimeout(t); ok(v); },
+              ko: (e) => { clearTimeout(t); ko(e); },
+            });
+            ws.send(JSON.stringify({ id, method, params }));
+          }),
+        aoReceber: (f) => ouvintes.push(f),
+        fechar: () => ws.close(),
+      });
+  });
+}
 
-mkdirSync(destino, { recursive: true });
-const perfil = mkdtempSync(join(tmpdir(), "nexo-mock-"));
+const slugsPedidos = process.argv.slice(2);
 const slugs = readdirSync(origem, { withFileTypes: true })
-  .filter((d) => d.isDirectory() && !d.name.startsWith("_"))
+  .filter((d) => d.isDirectory() && !d.name.startsWith("_") && (slugsPedidos.length === 0 || slugsPedidos.includes(d.name)))
   .map((d) => d.name);
 
+mkdirSync(destino, { recursive: true });
+
+// Tamanhos reais das imagens geradas: a vitrine usa para calcular quanto a página rola por dentro.
+const arquivoTamanhos = join(raiz, "src", "content", "exemplos.generated.json");
+const tamanhos = existsSync(arquivoTamanhos) ? JSON.parse(readFileSync(arquivoTamanhos, "utf8")) : {};
+
 try {
+  const aba = await abrirAba();
+  const cdp = await conectar(aba.webSocketDebuggerUrl);
+  await cdp.enviar("Page.enable");
+  await cdp.enviar("Page.bringToFront");
+  await cdp.enviar("Runtime.enable");
+
   for (const slug of slugs) {
     const url = pathToFileURL(join(origem, slug, "index.html")).href;
-    for (const t of tamanhos) {
-      let alvo = url;
-      if (t.nome === "mobile") {
-        const wrapper = join(perfil, `${slug}-wrapper.html`);
-        writeFileSync(wrapper, `<!doctype html><body style="margin:0;background:#fff"><iframe src="${url}" style="width:${t.w}px;height:${t.h}px;border:0;display:block"></iframe>`);
-        alvo = pathToFileURL(wrapper).href;
+    for (const f of formatos) {
+      await cdp.enviar("Emulation.setDeviceMetricsOverride", { width: f.largura, height: f.altura, deviceScaleFactor: f.escala, mobile: f.mobile });
+      const carregou = new Promise((r) => cdp.aoReceber((m) => m.method === "Page.loadEventFired" && r()));
+      await cdp.enviar("Page.navigate", { url });
+      await carregou;
+      // fontes e imagens prontas antes de medir
+      await cdp.enviar("Runtime.evaluate", {
+        expression: "Promise.all([document.fonts.ready, ...[...document.images].map((i) => i.decode().catch(() => {}))]).then(() => true)",
+        awaitPromise: true,
+      });
+      await esperar(300);
+      const { result } = await cdp.enviar("Runtime.evaluate", { expression: "Math.ceil(document.documentElement.scrollHeight)", returnByValue: true });
+      const altura = result.value;
+      // captura em fatias do tamanho da janela, rolando a página, e costura tudo (capturas muito altas travam o navegador)
+      const fatias = [];
+      for (let y = 0; y < altura; y += f.altura) {
+        const yy = Math.min(y, Math.max(0, altura - f.altura));
+        await cdp.enviar("Runtime.evaluate", { expression: `window.scrollTo(0, ${yy})` });
+        await esperar(180);
+        const { data } = await cdp.enviar("Page.captureScreenshot", { format: "png" });
+        fatias.push({ input: Buffer.from(data, "base64"), left: 0, top: yy * f.escala });
       }
-      const png = join(perfil, `${slug}-${t.nome}.png`);
-      execFileSync(navegador, [
-        "--headless", "--disable-gpu", "--hide-scrollbars", "--no-first-run",
-        `--user-data-dir=${join(perfil, "p")}`,
-        `--window-size=${t.janela},${t.h}`, `--force-device-scale-factor=${t.escala}`,
-        "--virtual-time-budget=3000", `--screenshot=${png}`, alvo,
-      ], { stdio: "ignore", timeout: 60_000 });
-      await aguardarArquivo(png);
-      const out = join(destino, `${slug}-${t.nome}.webp`);
-      await sharp(png)
-        .extract({ left: 0, top: 0, width: t.w * t.escala, height: t.h * t.escala })
-        .resize({ width: t.saida })
-        .webp({ quality: 84 }).toFile(out);
-      console.log("ok", `${slug}-${t.nome}.webp`);
+      const data = await sharp({ create: { width: f.largura * f.escala, height: altura * f.escala, channels: 3, background: "#ffffff" } })
+        .composite(fatias)
+        .png()
+        .toBuffer();
+      const out = join(destino, `${slug}-${f.nome}.webp`);
+      const info = await sharp(data).resize({ width: f.saida }).webp({ quality: f.qualidade }).toFile(out);
+      (tamanhos[slug] ??= {})[f.nome] = { w: info.width, h: info.height };
+      console.log("ok", `${slug}-${f.nome}.webp`, `${info.width}x${info.height}`, `${Math.round(info.size / 1024)} KB`);
     }
   }
+  cdp.fechar();
+
+  // recorte leve da página mobile da churrascaria para o celular do hero (só o início, que é o que aparece ao rolar)
+  const origemHero = join(destino, "brasa-e-sal-mobile.webp");
+  if (existsSync(origemHero)) {
+    const meta = await sharp(origemHero).metadata();
+    const altura = Math.min(meta.height, (meta.width / 390) * 844 * 3.6);
+    const info = await sharp(origemHero).extract({ left: 0, top: 0, width: meta.width, height: Math.round(altura) }).webp({ quality: 74 }).toFile(join(destino, "hero-phone.webp"));
+    tamanhos["hero-phone"] = { mobile: { w: info.width, h: info.height } };
+    console.log("ok", "hero-phone.webp", `${info.width}x${info.height}`, `${Math.round(info.size / 1024)} KB`);
+  }
+
+  writeFileSync(arquivoTamanhos, JSON.stringify(tamanhos, null, 2) + "\n");
 } finally {
-  rmSync(perfil, { recursive: true, force: true });
+  proc.kill();
+  await esperar(300);
+  try {
+    rmSync(perfil, { recursive: true, force: true, maxRetries: 5, retryDelay: 400 });
+  } catch {
+    // o Windows ainda segura arquivos do navegador por um instante: a pasta temporária some depois
+  }
 }

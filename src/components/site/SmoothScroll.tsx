@@ -4,10 +4,11 @@ import { useEffect } from "react";
 import Lenis from "lenis";
 import { setLenis } from "@/lib/lenis";
 
-/** Rolagem suave (Lenis) só no site público. Desligada com movimento reduzido; em toque usa a rolagem nativa. */
+/** Rolagem suave (Lenis) só no site público e só com mouse. Desligada com movimento reduzido e em telas de toque. */
 export function SmoothScroll() {
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    // movimento reduzido ou tela de toque: rolagem nativa (suaviza sozinha, sem rodar um loop a cada quadro)
+    if (window.matchMedia("(prefers-reduced-motion: reduce), (pointer: coarse)").matches) return;
 
     const lenis = new Lenis({ lerp: 0.1, smoothWheel: true, anchors: false });
     setLenis(lenis);

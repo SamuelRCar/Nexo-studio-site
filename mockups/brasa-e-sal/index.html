@@ -5,62 +5,115 @@
 <title>Brasa &amp; Sal · Churrascaria</title>
 <link rel="stylesheet" href="../_base.css">
 <style>
-:root{--bg:#15100d;--ember:#ff5a1f;--cream:#f4e9d8;--mute:#b9a99a;--line:#2b211b}
-body{background:var(--bg);color:var(--cream);font-family:"Segoe UI",Arial,sans-serif;display:flex;flex-direction:column}
-.cond{font-family:"Bahnschrift SemiBold Condensed","Bahnschrift","Arial Narrow",sans-serif;font-weight:600;text-transform:uppercase}
-nav{display:flex;align-items:center;justify-content:space-between;padding:26px 64px;border-bottom:1px solid var(--line)}
-.logo{font-size:28px;letter-spacing:.04em;line-height:1}
-.logo b{color:var(--ember)}
-nav ul{display:flex;gap:38px;list-style:none;font-size:15px;color:var(--mute)}
-.btn{background:var(--ember);color:#1a0e08;padding:14px 24px;font-weight:700;font-size:15px;display:inline-block}
-.hero{flex:1;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;padding:36px 64px 28px;align-items:center;min-height:0}
-h1{font-size:clamp(70px,8.4vw,128px);line-height:.88;letter-spacing:-.01em}
+:root{--bg:#15100d;--bg2:#1d1511;--ember:#ff5a1f;--cream:#f4e9d8;--mute:#b9a99a;--line:#2e2219}
+body{background:var(--bg);color:var(--cream);font-family:"DM Sans","Segoe UI",Arial,sans-serif}
+.c{font-family:"Bahnschrift SemiBold Condensed","Bahnschrift","Arial Narrow",sans-serif;font-weight:600;text-transform:uppercase}
+.btn{display:inline-block;background:var(--ember);color:#1a0e08;padding:16px 28px;font-weight:700;font-size:15px;letter-spacing:.02em}
+.btn.o{background:none;color:var(--cream);border:1px solid #5a4636}
+/* nav */
+.top{position:absolute;inset:0 0 auto;z-index:5;display:flex;align-items:center;justify-content:space-between;padding:26px 64px}
+.logo{font-size:30px;letter-spacing:.04em;line-height:1}.logo b{color:var(--ember)}
+.top ul{display:flex;gap:38px;font-size:15px;color:var(--cream)}
+/* hero */
+.hero{position:relative;min-height:860px;display:flex;align-items:flex-end;overflow:hidden}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(21,16,13,.55) 0%,rgba(21,16,13,.15) 38%,rgba(21,16,13,.92) 100%)}
+.hero .in{position:relative;z-index:2;padding:0 64px 64px;width:100%;display:grid;grid-template-columns:1.4fr .6fr;gap:40px;align-items:end}
+h1{font-size:clamp(76px,10.4vw,168px);line-height:.86;letter-spacing:-.01em}
 h1 em{color:var(--ember);font-style:normal}
-.lead{margin-top:26px;max-width:470px;font:italic 22px/1.4 Georgia,serif;color:var(--mute)}
-.cta{margin-top:30px;display:flex;gap:22px;align-items:center;font-size:15px;color:var(--mute)}
-.art{justify-self:center;width:min(100%,520px)}
-.art svg{width:100%;height:auto;display:block}
-.strip{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line)}
-.strip div{padding:24px 64px;border-right:1px solid var(--line)}
-.strip div:last-child{border:0}
-.strip small{display:block;color:var(--mute);font-size:12px;letter-spacing:.14em;text-transform:uppercase}
-.strip strong{display:block;margin-top:6px;font-size:36px;line-height:1.05}
-@media(max-width:700px){
-  nav{padding:20px 22px}nav ul,nav .btn{display:none}
-  .logo{font-size:24px}
-  .hero{grid-template-columns:minmax(0,1fr);padding:30px 22px 0;gap:18px;align-content:start}
-  h1{font-size:68px}.lead{font-size:18px;margin-top:18px}
-  .cta{flex-direction:column;align-items:flex-start;gap:12px;margin-top:22px}
-  .art{width:78%;margin-top:6px}
-  .strip{display:none}
+.hero p{font-size:19px;line-height:1.55;color:#e6d9c6;max-width:380px}
+.hero .cta{margin-top:26px;display:flex;gap:14px;flex-wrap:wrap}
+/* faixa */
+.band{background:var(--ember);color:#1a0e08;overflow:hidden;white-space:nowrap;padding:16px 0;font-size:30px;letter-spacing:.03em}
+.band span{margin:0 22px}
+/* fogo */
+.fogo{display:grid;grid-template-columns:.9fr 1.1fr;gap:72px;padding:120px 64px;align-items:center}
+.fogo .ph{aspect-ratio:4/5;overflow:hidden}.fogo .ph img{width:100%;height:100%;object-fit:cover}
+.tag{font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--ember);font-weight:700}
+h2{font-size:clamp(52px,6vw,92px);line-height:.92;margin-top:16px}
+.fogo ol{margin-top:44px;border-top:1px solid var(--line)}
+.fogo li{display:grid;grid-template-columns:64px 1fr;gap:12px;padding:26px 0;border-bottom:1px solid var(--line)}
+.fogo li b{font-size:34px;color:var(--ember)}
+.fogo li strong{display:block;font-size:24px;font-weight:600;margin-bottom:6px}
+.fogo li span{color:var(--mute);line-height:1.6;font-size:16px}
+/* cardápio */
+.menu{background:var(--bg2);padding:110px 64px}
+.menu header{display:flex;justify-content:space-between;align-items:end;margin-bottom:48px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.card .ph{aspect-ratio:3/4;overflow:hidden}.card .ph img{width:100%;height:100%;object-fit:cover}
+.card h3{font-size:30px;margin-top:16px;line-height:1}
+.card p{color:var(--mute);font-size:15px;line-height:1.5;margin-top:8px}
+.card b{display:block;margin-top:12px;font-size:24px;color:var(--ember)}
+/* rodízio */
+.rod{display:grid;grid-template-columns:1fr 1fr;min-height:560px}
+.rod .ph img{width:100%;height:100%;object-fit:cover}
+.rod .tx{padding:90px 64px;background:var(--ember);color:#1a0e08;display:flex;flex-direction:column;justify-content:center}
+.rod h2{color:#1a0e08;margin-top:0}
+.rod .preco{font-size:96px;line-height:1;margin:22px 0 10px}
+.rod ul{margin:12px 0 30px;font-size:18px;line-height:1.9}
+.rod ul li:before{content:"■ ";font-size:12px}
+.rod .btn{background:#1a0e08;color:var(--cream);align-self:flex-start}
+/* reserva */
+.res{display:grid;grid-template-columns:1fr 1fr;gap:72px;padding:120px 64px}
+.res .box{border:1px solid var(--line);padding:36px;display:grid;gap:14px}
+.res label{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.res .f{height:52px;border:1px solid #4a3a2e;display:flex;align-items:center;padding:0 16px;color:var(--mute);margin-top:6px}
+.res dl{margin-top:34px;display:grid;grid-template-columns:auto 1fr;gap:12px 34px;font-size:17px}
+.res dt{color:var(--mute)}
+footer{padding:56px 64px;border-top:1px solid var(--line);display:flex;justify-content:space-between;color:var(--mute);font-size:14px}
+@media(max-width:760px){
+  .top{padding:20px 22px}.top ul,.top .btn{display:none}.logo{font-size:26px}
+  .hero{min-height:760px}.hero .in{grid-template-columns:1fr;padding:0 22px 40px;gap:20px}
+  h1{font-size:84px}.hero p{font-size:17px}
+  .band{font-size:22px}
+  .fogo{grid-template-columns:1fr;gap:36px;padding:70px 22px}
+  h2{font-size:58px}
+  .menu{padding:70px 22px}.menu header{display:block}.menu header .btn{display:none}.grid{grid-template-columns:1fr 1fr;gap:12px}
+  .card h3{font-size:24px}.card b{font-size:20px}.card p{display:none}
+  .rod{grid-template-columns:1fr}.rod .ph{height:300px;order:-1}.rod .tx{padding:56px 22px}.rod .preco{font-size:80px}
+  .res{grid-template-columns:1fr;gap:40px;padding:70px 22px}.res .box{padding:22px}
+  footer{flex-direction:column;gap:8px;padding:36px 22px}
 }
 </style>
-<nav>
-  <div class="logo cond">Brasa <b>&amp;</b> Sal</div>
-  <ul><li>Cardápio</li><li>Rodízio</li><li>Eventos</li><li>Como chegar</li></ul>
-  <a class="btn" href="#">Reservar mesa</a>
-</nav>
 <section class="hero">
+  <img src="../_photos/brasa/3997609.webp" alt="">
+  <div class="top"><div class="logo c">Brasa <b>&amp;</b> Sal</div><ul><li>Cardápio</li><li>Rodízio</li><li>Eventos</li><li>Como chegar</li></ul><a class="btn" href="#">Reservar mesa</a></div>
+  <div class="in">
+    <h1 class="c">Carne na<br><em>brasa,</em><br>mesa cheia.</h1>
+    <div><p>Cortes selecionados, fogo de chão e sobremesa por conta da casa. Almoço e jantar, de terça a domingo.</p>
+    <div class="cta"><a class="btn" href="#">Reservar mesa</a><a class="btn o" href="#">Ver cardápio</a></div></div>
+  </div>
+</section>
+<div class="band c"><span>Rodízio completo</span>■<span>Cortes na pedra</span>■<span>Chopp gelado</span>■<span>Sobremesa da casa</span>■<span>Rodízio completo</span></div>
+<section class="fogo">
+  <div class="ph"><img src="../_photos/brasa/18426526.webp" alt=""></div>
   <div>
-    <h1 class="cond">Carne na<br><em>brasa,</em><br>mesa cheia.</h1>
-    <p class="lead">Cortes selecionados, fogo de chão e sobremesa na casa. Almoço e jantar, de terça a domingo.</p>
-    <div class="cta"><a class="btn" href="#">Reservar mesa</a><span>ou chame no WhatsApp</span></div>
-  </div>
-  <div class="art" aria-hidden="true">
-    <svg viewBox="0 0 400 420">
-      <circle cx="200" cy="240" r="170" fill="#221812"/>
-      <g stroke="#352519" stroke-width="9" stroke-linecap="round">
-        <path d="M70 200h260M58 240h284M64 280h272M84 320h232"/>
-      </g>
-      <path d="M200 30c10 52 62 78 66 140 3 46-28 82-66 82s-69-36-66-82c4-60 50-70 58-116 4-20 4-24 8-24z" fill="#ff5a1f"/>
-      <path d="M202 112c6 34 38 52 40 92 2 28-18 48-42 48s-44-20-42-48c2-30 20-38 32-64 6-12 8-20 12-28z" fill="#ffa133"/>
-      <path d="M201 176c3 20 20 30 21 52 1 16-9 26-21 26s-22-10-21-26c1-18 12-22 18-36 3-7 3-12 3-16z" fill="#ffe08a"/>
-      <g fill="#ff7a3a"><circle cx="96" cy="150" r="5"/><circle cx="318" cy="120" r="4"/><circle cx="330" cy="188" r="6"/><circle cx="70" cy="96" r="3"/><circle cx="286" cy="60" r="3"/></g>
-    </svg>
+    <p class="tag">O nosso fogo</p>
+    <h2 class="c">Brasa de verdade, do espeto à mesa</h2>
+    <ol>
+      <li><b class="c">01</b><div><strong>Lenha e carvão selecionados</strong><span>O fogo é aceso às 10h e fica no ponto certo até o último prato do jantar.</span></div></li>
+      <li><b class="c">02</b><div><strong>Cortes escolhidos a dedo</strong><span>Picanha, fraldinha, costela e cordeiro, sempre no ponto que você pedir.</span></div></li>
+      <li><b class="c">03</b><div><strong>Servido na sua mesa</strong><span>O passador chega com o espeto fumegando, quantas vezes você quiser.</span></div></li>
+    </ol>
   </div>
 </section>
-<section class="strip">
-  <div><small>Rodízio completo</small><strong class="cond">R$ 89,90</strong></div>
-  <div><small>Cortes na pedra</small><strong class="cond">A partir de R$ 54</strong></div>
-  <div><small>Reservas</small><strong class="cond">Pelo WhatsApp</strong></div>
+<section class="menu">
+  <header><div><p class="tag">Cardápio</p><h2 class="c">Os mais pedidos</h2></div><a class="btn o" href="#">Cardápio completo</a></header>
+  <div class="grid">
+    <div class="card"><div class="ph"><img src="../_photos/brasa/236887.webp" alt=""></div><h3 class="c">Costela no espeto</h3><p>Assada por 8 horas, desmancha no garfo.</p><b class="c">R$ 74,90</b></div>
+    <div class="card"><div class="ph"><img src="../_photos/brasa/604659.webp" alt=""></div><h3 class="c">Espetinho misto</h3><p>Carne, linguiça e legumes na brasa.</p><b class="c">R$ 29,90</b></div>
+    <div class="card"><div class="ph"><img src="../_photos/brasa/16041746.webp" alt=""></div><h3 class="c">Picanha na chama</h3><p>400 g, com farofa e vinagrete.</p><b class="c">R$ 89,90</b></div>
+    <div class="card"><div class="ph"><img src="../_photos/brasa/2233730.webp" alt=""></div><h3 class="c">Cubos de alcatra</h3><p>Marinados no alho e sal grosso.</p><b class="c">R$ 54,90</b></div>
+  </div>
 </section>
+<section class="rod">
+  <div class="tx"><p class="tag" style="color:#1a0e08">Rodízio completo</p><div class="preco c">R$ 89,90</div><h2 class="c" style="font-size:44px">por pessoa, sem limite</h2>
+    <ul><li>Todos os cortes do espeto</li><li>Buffet de saladas e acompanhamentos</li><li>Sobremesa da casa</li></ul><a class="btn" href="#">Reservar para o rodízio</a></div>
+  <div class="ph"><img src="../_photos/brasa/3997609.webp" alt=""></div>
+</section>
+<section class="res">
+  <div><p class="tag">Reservas</p><h2 class="c">Garanta a sua mesa</h2>
+    <dl><dt>Almoço</dt><dd>11h às 15h</dd><dt>Jantar</dt><dd>18h às 23h</dd><dt>Fechamos</dt><dd>Segunda-feira</dd></dl></div>
+  <div class="box"><div><label>Nome</label><div class="f">Seu nome</div></div><div><label>Pessoas e horário</label><div class="f">4 pessoas · sábado, 20h</div></div><a class="btn" href="#" style="text-align:center">Reservar pelo WhatsApp</a></div>
+</section>
+<footer><span class="c" style="font-size:22px;color:var(--cream)">Brasa &amp; Sal</span><span>Rua Exemplo, 100 · Centro</span><span>Terça a domingo</span></footer>

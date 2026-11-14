@@ -26,10 +26,10 @@ export function Portfolio({ casos }: { casos: Caso[] }) {
                   <Image
                     src={c.imagem}
                     alt={`Site ${c.titulo}, ${c.tipo.toLowerCase()}`}
-                    width={1440}
-                    height={900}
+                    width={c.tamanho?.desktop?.w ?? 1440}
+                    height={c.tamanho?.desktop?.h ?? 900}
                     sizes="(min-width: 1024px) 380px, (min-width: 640px) 50vw, 100vw"
-                    unoptimized={c.imagem.startsWith("http")}
+                    unoptimized={c.imagem.startsWith("http") || c.imagem.startsWith("/exemplos")}
                     className="h-full w-full object-cover object-top"
                   />
                 </div>

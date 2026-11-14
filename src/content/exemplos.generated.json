@@ -1,0 +1,68 @@
+{
+  "atelier-mare": {
+    "desktop": {
+      "w": 1440,
+      "h": 4024
+    },
+    "mobile": {
+      "w": 585,
+      "h": 5685
+    }
+  },
+  "brasa-e-sal": {
+    "desktop": {
+      "w": 1440,
+      "h": 4055
+    },
+    "mobile": {
+      "w": 585,
+      "h": 7448
+    }
+  },
+  "casa-vero": {
+    "desktop": {
+      "w": 1440,
+      "h": 3998
+    },
+    "mobile": {
+      "w": 585,
+      "h": 7478
+    }
+  },
+  "ferraz-e-lima": {
+    "desktop": {
+      "w": 1440,
+      "h": 4079
+    },
+    "mobile": {
+      "w": 585,
+      "h": 6683
+    }
+  },
+  "helena-assis": {
+    "desktop": {
+      "w": 1440,
+      "h": 4561
+    },
+    "mobile": {
+      "w": 585,
+      "h": 7301
+    }
+  },
+  "rua-sete": {
+    "desktop": {
+      "w": 1440,
+      "h": 4022
+    },
+    "mobile": {
+      "w": 585,
+      "h": 6194
+    }
+  },
+  "hero-phone": {
+    "mobile": {
+      "w": 585,
+      "h": 4558
+    }
+  }
+}

@@ -5,58 +5,106 @@
 <title>Dra. Helena Assis · Direito de Família</title>
 <link rel="stylesheet" href="../_base.css">
 <style>
-:root{--sage:#e3eadf;--blush:#f1d9cf;--deep:#2f4a3f;--ink:#25302b;--mute:#4d5c55;--rose:#8f4430}
-body{background:var(--sage);color:var(--ink);font-family:"DM Sans",Arial,sans-serif;display:flex;flex-direction:column}
+:root{--sage:#e3eadf;--sage2:#d6e0d0;--blush:#f1d9cf;--deep:#2f4a3f;--ink:#25302b;--mute:#4d5c55;--rose:#8f4430;--card:#f3f6f1}
+body{background:var(--sage);color:var(--ink);font-family:"DM Sans",Arial,sans-serif}
 .serif{font-family:"Sitka Display","Palatino Linotype",Georgia,serif}
+.btn{display:inline-block;background:var(--deep);color:#fff;padding:16px 30px;font-size:15px;font-weight:500;border-radius:999px}
+.btn.o{background:none;color:var(--deep);border:1px solid var(--deep)}
 nav{display:flex;align-items:center;justify-content:space-between;padding:28px 64px}
-.logo{font-size:24px;color:var(--deep)}
+.logo{font-size:25px;color:var(--deep)}
 .logo small{display:block;font-family:"DM Sans",Arial,sans-serif;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--mute);margin-top:3px}
-nav ul{display:flex;gap:34px;list-style:none;font-size:15px;color:var(--mute)}
-.btn{background:var(--deep);color:#fff;padding:14px 26px;font-size:15px;font-weight:500;border-radius:999px;display:inline-block}
-.hero{flex:1;display:grid;grid-template-columns:1.15fr .85fr;gap:48px;padding:0 64px;align-items:center;min-height:0}
-.tag{display:inline-block;background:var(--blush);color:var(--rose);font-size:13px;font-weight:700;padding:8px 14px;border-radius:999px}
-h1{margin-top:22px;font-size:clamp(54px,6.2vw,92px);line-height:1.02;font-weight:600;letter-spacing:-.02em;color:var(--deep)}
+nav ul{display:flex;gap:34px;font-size:15px;color:var(--mute)}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;padding:50px 64px 110px;align-items:center}
+.pill{display:inline-block;background:var(--blush);color:var(--rose);font-size:13px;font-weight:700;padding:9px 16px;border-radius:999px}
+h1{margin-top:24px;font-size:clamp(54px,6vw,92px);line-height:1.03;font-weight:600;letter-spacing:-.02em;color:var(--deep)}
 h1 i{color:var(--rose)}
-.lead{margin-top:22px;max-width:480px;font-size:18px;line-height:1.6;color:var(--mute)}
-.cta{margin-top:28px;display:flex;gap:20px;align-items:center;font-size:15px;color:var(--mute)}
-.fig{justify-self:center;position:relative;width:min(100%,400px);aspect-ratio:1}
-.fig .a{position:absolute;inset:0;background:var(--blush);border-radius:50%}
-.fig .b{position:absolute;inset:14% 14% 0 14%;background:var(--deep);border-radius:999px 999px 0 0;display:flex;align-items:center;justify-content:center;color:#e3eadf;font-size:96px}
-.fig .c{position:absolute;right:-2%;bottom:10%;background:#fff;border-radius:18px;padding:14px 18px;box-shadow:0 14px 30px -12px rgba(47,74,63,.35);font-size:14px;line-height:1.4}
-.fig .c b{display:block;color:var(--deep);font-size:15px}
-.areas{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;padding:0 64px 34px}
-.areas div{background:#f3f6f1;border-radius:18px;padding:18px 20px;font-size:14px;color:var(--mute)}
-.areas b{display:block;font-size:19px;color:var(--deep);font-weight:600;margin-bottom:4px}
-@media(max-width:700px){
-  nav{padding:20px 22px}nav ul,nav .btn{display:none}.logo{font-size:21px}
-  .hero{grid-template-columns:minmax(0,1fr);padding:18px 22px 0;gap:20px;align-content:start}
-  h1{font-size:48px}.lead{font-size:16px;margin-top:16px}
-  .cta{margin-top:20px;flex-direction:column;align-items:flex-start;gap:10px}
-  .fig{width:66%;justify-self:start;margin-top:4px}.fig .b{font-size:64px}.fig .c{display:none}
-  .areas{display:none}
+.hero p.l{margin-top:24px;max-width:500px;font-size:19px;line-height:1.65;color:var(--mute)}
+.hero .cta{margin-top:32px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.col{position:relative;aspect-ratio:1/1.08}
+.col .a{position:absolute;right:0;top:0;width:78%;aspect-ratio:1;border-radius:50%;overflow:hidden;border:10px solid var(--sage)}
+.col .b{position:absolute;left:0;bottom:0;width:58%;aspect-ratio:4/5;border-radius:999px 999px 28px 28px;overflow:hidden;border:10px solid var(--sage)}
+.col img{width:100%;height:100%;object-fit:cover}
+.col .c{position:absolute;right:-6px;bottom:24px;background:#fff;border-radius:20px;padding:16px 20px;box-shadow:0 18px 34px -16px rgba(47,74,63,.4);font-size:14px;line-height:1.4}
+.col .c b{display:block;color:var(--deep);font-size:16px}
+.help{padding:100px 64px;background:var(--sage2)}
+.help header{max-width:680px}
+.tag{font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--rose);font-weight:700}
+h2{font-size:clamp(42px,4.6vw,70px);line-height:1.04;font-weight:600;letter-spacing:-.02em;color:var(--deep);margin-top:14px}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:50px}
+.cards div{background:var(--card);border-radius:26px;padding:28px 26px;min-height:240px;display:flex;flex-direction:column;justify-content:space-between}
+.cards b{font-size:15px;color:var(--rose)}.cards h3{font-size:30px;font-weight:600;color:var(--deep);margin-top:6px}
+.cards p{color:var(--mute);line-height:1.55;font-size:16px;margin-top:10px}
+.cards a{color:var(--deep);font-weight:700;font-size:15px;margin-top:18px;display:inline-block}
+.flow{display:grid;grid-template-columns:.95fr 1.05fr;gap:80px;padding:120px 64px;align-items:center}
+.flow .ph{border-radius:30px;overflow:hidden;aspect-ratio:5/4}.flow .ph img{width:100%;height:100%;object-fit:cover}
+.flow ol{margin-top:36px}
+.flow li{display:grid;grid-template-columns:56px 1fr;gap:16px;padding:22px 0;border-top:1px solid #c3d0bd}
+.flow li b{width:46px;height:46px;border-radius:50%;background:var(--deep);color:#fff;display:grid;place-items:center;font-size:18px}
+.flow li strong{font-size:22px;color:var(--deep);display:block;font-weight:600}.flow li span{color:var(--mute);line-height:1.6;font-size:16px}
+.stmt{background:var(--deep);color:#fff;text-align:center;padding:110px 64px}
+.stmt p{font-size:clamp(38px,4.2vw,64px);line-height:1.12;max-width:1000px;margin:0 auto;font-weight:500;letter-spacing:-.01em}
+.stmt i{color:#f1b9a4}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:80px;padding:120px 64px;align-items:center}
+.about .ph{border-radius:999px 999px 30px 30px;overflow:hidden;aspect-ratio:4/5;max-width:440px}.about .ph img{width:100%;height:100%;object-fit:cover}
+.about p.t{margin-top:22px;font-size:18px;line-height:1.7;color:var(--mute);max-width:520px}
+.faq{padding:0 64px 110px;max-width:1100px}
+.faq li{border-top:1px solid #c3d0bd;padding:24px 0;display:flex;justify-content:space-between;gap:30px;font-size:21px;color:var(--deep);font-weight:600}
+.faq li:last-child{border-bottom:1px solid #c3d0bd}.faq li span{color:var(--rose);font-size:26px;line-height:1}
+.end{margin:0 64px 70px;background:var(--blush);border-radius:36px;padding:80px;display:flex;justify-content:space-between;align-items:center;gap:40px}
+.end h2{margin:0;max-width:620px}
+footer{padding:0 64px 44px;display:flex;justify-content:space-between;color:var(--mute);font-size:14px}
+@media(max-width:760px){
+  nav{padding:20px 22px}nav ul,nav .btn{display:none}.logo{font-size:22px}
+  .hero{grid-template-columns:minmax(0,1fr);gap:30px;padding:20px 22px 70px}h1{font-size:46px}.hero p.l{font-size:17px}
+  .col{width:100%;aspect-ratio:1/1}.col .c{right:0;bottom:10px;padding:10px 14px}
+  .help{padding:70px 22px}h2{font-size:40px}.cards{grid-template-columns:1fr 1fr;gap:10px}.cards div{padding:18px;min-height:0}.cards h3{font-size:22px}.cards p{display:none}
+  .flow{grid-template-columns:1fr;gap:34px;padding:70px 22px}
+  .stmt{padding:70px 22px}.stmt p{font-size:34px}
+  .about{grid-template-columns:1fr;gap:34px;padding:70px 22px}.about .ph{max-width:none;aspect-ratio:1}
+  .faq{padding:0 22px 70px}.faq li{font-size:18px}
+  .end{margin:0 22px 50px;padding:36px 26px;flex-direction:column;align-items:flex-start;border-radius:28px}
+  footer{padding:0 22px 36px;flex-direction:column;gap:8px}
 }
 </style>
-<nav>
-  <div class="logo serif">Dra. Helena Assis<small>Direito de Família</small></div>
-  <ul><li>Divórcio</li><li>Guarda</li><li>Pensão</li><li>Inventário</li></ul>
-  <a class="btn" href="#">Primeira conversa</a>
-</nav>
+<nav><div class="logo serif">Dra. Helena Assis<small>Direito de Família</small></div><ul><li>Divórcio</li><li>Guarda</li><li>Pensão</li><li>Inventário</li></ul><a class="btn" href="#">Primeira conversa</a></nav>
 <section class="hero">
   <div>
-    <span class="tag">Atendimento humano e sigiloso</span>
+    <span class="pill">Atendimento humano e sigiloso</span>
     <h1 class="serif">Direito de família com <i>acolhimento</i> e estratégia.</h1>
-    <p class="lead">Divórcio, guarda, pensão e inventário conduzidos com cuidado, sem pressa e sem juridiquês. A primeira conversa é online.</p>
-    <div class="cta"><a class="btn" href="#">Marcar primeira conversa</a><span>Respondo em até 1 dia útil</span></div>
+    <p class="l">Divórcio, guarda, pensão e inventário conduzidos com cuidado, sem pressa e sem juridiquês. A primeira conversa é online.</p>
+    <div class="cta"><a class="btn" href="#">Marcar primeira conversa</a><span style="font-size:15px;color:var(--mute)">Respondo em até 1 dia útil</span></div>
   </div>
-  <div class="fig" aria-hidden="true">
-    <div class="a"></div>
-    <div class="b serif">HA</div>
-    <div class="c"><b>Primeira conversa</b>30 minutos por vídeo</div>
+  <div class="col"><div class="a"><img src="../_photos/helena/6338775.webp" alt=""></div><div class="b"><img src="../_photos/helena/7574078.webp" alt=""></div><div class="c"><b>Primeira conversa</b>30 minutos por vídeo</div></div>
+</section>
+<section class="help">
+  <header><p class="tag">Como posso ajudar</p><h2 class="serif">Cada família tem a sua história. Cada caso, o seu caminho.</h2></header>
+  <div class="cards">
+    <div><div><b>01</b><h3 class="serif">Divórcio</h3><p>Consensual ou litigioso, com foco em encerrar essa fase com o menor desgaste possível.</p></div><a href="#">Saiba mais →</a></div>
+    <div><div><b>02</b><h3 class="serif">Guarda</h3><p>Convivência, rotina e acordos que colocam o bem-estar das crianças em primeiro lugar.</p></div><a href="#">Saiba mais →</a></div>
+    <div><div><b>03</b><h3 class="serif">Pensão</h3><p>Fixação, revisão e cobrança de pensão alimentícia, com cálculo transparente.</p></div><a href="#">Saiba mais →</a></div>
+    <div><div><b>04</b><h3 class="serif">Inventário</h3><p>Partilha de bens em família, com orientação em cada documento e prazo.</p></div><a href="#">Saiba mais →</a></div>
   </div>
 </section>
-<section class="areas">
-  <div><b class="serif">Divórcio</b>Consensual e litigioso</div>
-  <div><b class="serif">Guarda</b>Convivência e acordos</div>
-  <div><b class="serif">Pensão</b>Fixação e revisão</div>
-  <div><b class="serif">Inventário</b>Partilha em família</div>
+<section class="flow">
+  <div class="ph"><img src="../_photos/helena/9159663.webp" alt=""></div>
+  <div><p class="tag">Como é o atendimento</p><h2 class="serif">Do primeiro contato à solução, passo a passo</h2>
+    <ol>
+      <li><b>1</b><div><strong>Conversa online de 30 minutos</strong><span>Você conta o que está acontecendo, no seu tempo, por vídeo e de onde estiver.</span></div></li>
+      <li><b>2</b><div><strong>Plano claro, por escrito</strong><span>Explico as opções, os prazos e os custos antes de qualquer decisão.</span></div></li>
+      <li><b>3</b><div><strong>Acompanhamento próximo</strong><span>Você recebe atualização a cada etapa e fala direto comigo quando precisar.</span></div></li>
+    </ol></div>
 </section>
+<section class="stmt"><p class="serif">Resolver com diálogo sempre que possível, e defender com firmeza <i>quando for preciso.</i></p></section>
+<section class="about">
+  <div class="ph"><img src="../_photos/helena/6297581.webp" alt=""></div>
+  <div><p class="tag">Sobre a Dra. Helena</p><h2 class="serif">Advogada de família, ouvinte antes de tudo</h2>
+    <p class="t">Atuo apenas com direito de família, para que cada caso receba atenção total. Acredito que uma boa solução começa com escuta e termina com um acordo que as pessoas consigam cumprir.</p>
+    <div style="margin-top:30px"><a class="btn" href="#">Marcar primeira conversa</a></div></div>
+</section>
+<section class="faq"><p class="tag" style="margin-bottom:20px">Perguntas frequentes</p><ul class="serif">
+  <li>Quanto tempo leva um divórcio consensual? <span>+</span></li>
+  <li>Como funciona a primeira conversa online? <span>+</span></li>
+  <li>Posso rever o valor da pensão? <span>+</span></li>
+</ul></section>
+<section class="end"><h2 class="serif">Se você precisa conversar, estou por aqui.</h2><a class="btn" href="#">Marcar primeira conversa</a></section>
+<footer><span class="serif" style="font-size:20px;color:var(--deep)">Dra. Helena Assis</span><span>Atendimento online para todo o Brasil</span><span>Segunda a sexta, 9h às 18h</span></footer>

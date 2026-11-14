@@ -25,10 +25,10 @@ export const servicos = [
 ] as const;
 
 export const passos = [
-  { n: "01", titulo: "Conversa", texto: "Uma conversa pelo WhatsApp para entender o negócio, o público e o objetivo." },
-  { n: "02", titulo: "Proposta", texto: "Escopo, prazo e valor por escrito antes de qualquer linha de código." },
+  { n: "01", titulo: "Conversa", texto: "Pelo WhatsApp, para entender o negócio e o objetivo." },
+  { n: "02", titulo: "Proposta", texto: "Escopo, prazo e valor por escrito, antes de começar." },
   { n: "03", titulo: "Construção", texto: "Você acompanha por um link de prévia e aprova cada etapa." },
-  { n: "04", titulo: "Entrega", texto: "Publicamos no seu domínio, conectamos ao Google e mostramos como usar." },
+  { n: "04", titulo: "Entrega", texto: "No ar no seu domínio, no Google e com treino de uso." },
 ] as const;
 
 export const faq = [
