@@ -1,0 +1,10 @@
+# Netlify: o Next.js 15 é detectado sozinho (sem plugin).
+# Este arquivo assume que a raiz do repositório é a pasta do app (o repositório só com `web`).
+[build]
+  command = "npm run build"
+
+[build.environment]
+  NODE_VERSION = "20"
+  # A URL e a chave "anon" do Supabase vão no código do navegador de propósito (são públicas).
+  # Sem isto, a varredura de segredos da Netlify derruba o build achando que vazaram.
+  SECRETS_SCAN_OMIT_KEYS = "NEXT_PUBLIC_SUPABASE_URL,NEXT_PUBLIC_SUPABASE_ANON_KEY,NEXT_PUBLIC_SITE_URL"
