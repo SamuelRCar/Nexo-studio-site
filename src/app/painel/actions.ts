@@ -15,10 +15,19 @@ import {
   conviteSchema,
   modeloSchema,
   tarefaSchema,
+  pagarSchema,
+  contaSchema,
+  centroSchema,
+  orcamentoSchema,
+  socioSchema,
+  movSocioSchema,
+  configSchema,
+  CONFIG_CHAVES,
   STATUS_LEAD,
   primeiroErro,
 } from "@/lib/painel/schemas";
-import { hojeISO, parseValor, vencimentoNoMes } from "@/lib/financeiro";
+import { hojeISO, parseValor, somaMes, vencimentoNoMes } from "@/lib/financeiro";
+import { datasMensais } from "@/lib/contabil";
 import { checklistDoTipo } from "@/lib/painel/checklists";
 
 export type FormState = { ok?: boolean; erro?: string; n?: number };
@@ -361,4 +370,148 @@ export async function excluirTarefa(f: FormData) {
   const { data: t } = await db.from("project_tasks").delete().eq("id", uuid.parse(f.get("id"))).select("project_id").single();
   if (t) revalidatePath(`/painel/projetos/${t.project_id}`);
   revalidatePath("/painel/projetos");
+}
+
+// Contabilidade ---------------------------------------------------------------------
+const CONTAB = "/painel/contabilidade";
+const feito = (...p: string[]) => done(CONTAB, ...p.map((x) => `${CONTAB}/${x}`));
+const mesDia1 = (ym: string) => `${ym}-01`;
+
+export async function salvarPagar(_: FormState, f: FormData): Promise<FormState> {
+  const { db } = await requireMembro();
+  const p = pagarSchema.safeParse(data(f));
+  if (!p.success) return { erro: primeiroErro(p.error) };
+  const { repetir, competencia, ...base } = p.data;
+  const comp = competencia ?? p.data.vencimento.slice(0, 7);
+  const vezes = repetir ?? 1;
+  const venc = datasMensais(p.data.vencimento, vezes);
+  const linhas = venc.map((vencimento, i) => ({
+    ...base,
+    vencimento,
+    competencia: mesDia1(somaMes(comp, i)),
+    descricao: vezes > 1 ? `${base.descricao ?? base.fornecedor} (${i + 1}/${vezes})` : base.descricao,
+  }));
+  const { error } = await db.from("payables").insert(linhas);
+  if (error) return falha();
+  return feito("pagar");
+}
+
+export async function marcarPagar(f: FormData) {
+  const { db } = await requireMembro();
+  const id = uuid.parse(f.get("id"));
+  const acao = z.enum(["pagar", "reabrir", "cancelar"]).parse(f.get("acao"));
+  const patch =
+    acao === "pagar" ? { status: "pago", pago_em: hojeISO() } : acao === "reabrir" ? { status: "pendente", pago_em: null } : { status: "cancelado", pago_em: null };
+  await db.from("payables").update(patch).eq("id", id);
+  revalidatePath(CONTAB, "layout");
+}
+
+export async function excluirPagar(f: FormData) {
+  const { db } = await requireMembro();
+  await db.from("payables").delete().eq("id", uuid.parse(f.get("id")));
+  revalidatePath(CONTAB, "layout");
+}
+
+export async function salvarConta(_: FormState, f: FormData): Promise<FormState> {
+  const { db } = await requireMembro();
+  const p = contaSchema.safeParse(data(f));
+  if (!p.success) return { erro: primeiroErro(p.error) };
+  const id = f.get("id");
+  const { error } = id && uuid.safeParse(id).success ? await db.from("accounts").update(p.data).eq("id", id) : await db.from("accounts").insert({ ...p.data, ordem: 2000 });
+  if (error) return { erro: error.code === "23505" ? "Já existe uma conta com esse código." : "Não foi possível salvar. Tente de novo." };
+  return feito("cadastros");
+}
+
+export async function excluirConta(f: FormData) {
+  const { db } = await requireMembro();
+  // contas já usadas em contas a pagar são protegidas pelo banco (restrict) e simplesmente não saem
+  await db.from("accounts").delete().eq("id", uuid.parse(f.get("id")));
+  revalidatePath(CONTAB, "layout");
+}
+
+export async function salvarCentro(_: FormState, f: FormData): Promise<FormState> {
+  const { db } = await requireMembro();
+  const p = centroSchema.safeParse(data(f));
+  if (!p.success) return { erro: primeiroErro(p.error) };
+  const id = f.get("id");
+  const { error } = id && uuid.safeParse(id).success ? await db.from("cost_centers").update(p.data).eq("id", id) : await db.from("cost_centers").insert(p.data);
+  if (error) return { erro: error.code === "23505" ? "Já existe um centro com esse código." : "Não foi possível salvar. Tente de novo." };
+  return feito("cadastros");
+}
+
+export async function excluirCentro(f: FormData) {
+  const { db } = await requireMembro();
+  await db.from("cost_centers").delete().eq("id", uuid.parse(f.get("id")));
+  revalidatePath(CONTAB, "layout");
+}
+
+export async function salvarOrcamento(_: FormState, f: FormData): Promise<FormState> {
+  const { db } = await requireMembro();
+  const p = orcamentoSchema.safeParse(data(f));
+  if (!p.success) return { erro: primeiroErro(p.error) };
+  const vezes = p.data.repetir ?? 1;
+  const linhas = Array.from({ length: vezes }, (_, i) => ({
+    mes: mesDia1(somaMes(p.data.mes, i)),
+    account_id: p.data.account_id,
+    cost_center_id: p.data.cost_center_id,
+    orcado: p.data.orcado,
+  }));
+  // meta já existente para o mesmo mês/conta/centro é substituída
+  for (const l of linhas) {
+    let q = db.from("budgets").delete().eq("mes", l.mes).eq("account_id", l.account_id);
+    q = l.cost_center_id ? q.eq("cost_center_id", l.cost_center_id) : q.is("cost_center_id", null);
+    await q;
+  }
+  const { error } = await db.from("budgets").insert(linhas);
+  if (error) return falha();
+  return feito("orcamento");
+}
+
+export async function excluirOrcamento(f: FormData) {
+  const { db } = await requireMembro();
+  await db.from("budgets").delete().eq("id", uuid.parse(f.get("id")));
+  revalidatePath(CONTAB, "layout");
+}
+
+export async function salvarSocio(_: FormState, f: FormData): Promise<FormState> {
+  const { db } = await requireMembro();
+  const p = socioSchema.safeParse(data(f));
+  if (!p.success) return { erro: primeiroErro(p.error) };
+  const id = f.get("id");
+  const { error } = id && uuid.safeParse(id).success ? await db.from("partners").update(p.data).eq("id", id) : await db.from("partners").insert(p.data);
+  if (error) return falha();
+  return feito("socios");
+}
+
+export async function excluirSocio(f: FormData) {
+  const { db } = await requireMembro();
+  // sócio com movimentações é protegido pelo banco (restrict)
+  await db.from("partners").delete().eq("id", uuid.parse(f.get("id")));
+  revalidatePath(CONTAB, "layout");
+}
+
+export async function salvarMovimento(_: FormState, f: FormData): Promise<FormState> {
+  const { db } = await requireMembro();
+  const p = movSocioSchema.safeParse(data(f));
+  if (!p.success) return { erro: primeiroErro(p.error) };
+  const { error } = await db.from("partner_moves").insert(p.data);
+  if (error) return falha();
+  return feito("socios");
+}
+
+export async function excluirMovimento(f: FormData) {
+  const { db } = await requireMembro();
+  await db.from("partner_moves").delete().eq("id", uuid.parse(f.get("id")));
+  revalidatePath(CONTAB, "layout");
+}
+
+export async function salvarConfig(_: FormState, f: FormData): Promise<FormState> {
+  const { db, membro } = await requireMembro();
+  if (membro.papel !== "admin") return { erro: "Só administradores alteram as configurações." };
+  const p = configSchema.safeParse(data(f));
+  if (!p.success) return { erro: primeiroErro(p.error) };
+  const linhas = CONFIG_CHAVES.map((chave) => ({ chave, valor: String(p.data[chave] ?? "") }));
+  const { error } = await db.from("app_settings").upsert(linhas);
+  if (error) return falha();
+  return feito("cadastros");
 }

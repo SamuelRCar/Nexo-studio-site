@@ -126,5 +126,50 @@ check("dia da mensalidade fora de 1–31 é recusado", !r.ok, r);
 r = await as("authenticated", MEMBRO, `update clients set link_site = 'https://exemplo.com.br', link_crm = 'https://crm.exemplo.com.br', mensalidade_valor = 80, mensalidade_dia = 10, mensalidade_ativa = true where id = '${cli}'`);
 check("membro salva site, CRM e mensalidade", r.ok && r.affected === 1, r);
 
+
+// Rodada 5: contabilidade ----------------------------------------------------------------
+for (const t of ["accounts", "cost_centers", "payables", "budgets", "partners", "partner_moves"]) {
+  r = await as("anon", null, `select * from ${t}`);
+  check(`anon não lê ${t}`, !r.ok, r);
+  r = await as("authenticated", ESTRANHO, `select * from ${t}`);
+  check(`fora da equipe vê 0 linhas em ${t}`, r.ok && r.rows.length === 0, r);
+}
+r = await as("authenticated", MEMBRO, "select * from accounts");
+check("membro vê o plano de contas (37 contas)", r.ok && r.rows.length === 37, r.ok ? r.rows.length : r);
+r = await as("authenticated", MEMBRO, "select * from cost_centers");
+check("membro vê os 5 centros de custo", r.ok && r.rows.length === 5, r.ok ? r.rows.length : r);
+r = await as("authenticated", ESTRANHO, "insert into partners (nome) values ('Invasor')");
+check("fora da equipe não cria sócio", !r.ok, r);
+
+await db.exec("reset role;");
+const conta = (await db.query("select id from accounts where codigo = '6.1.04'")).rows[0].id;
+const sociaId = (await db.query("insert into partners (nome, participacao) values ('Sócia Teste', 50) returning id")).rows[0].id;
+r = await as("authenticated", MEMBRO, `insert into payables (fornecedor, account_id, vencimento, competencia, valor) values ('Host', '${conta}', current_date, date_trunc('month', current_date)::date, 89.9)`);
+check("membro lança conta a pagar", r.ok, r);
+r = await as("authenticated", MEMBRO, `insert into payables (fornecedor, account_id, vencimento, competencia, valor) values ('Host', '${conta}', current_date, current_date, 0)`);
+check("conta a pagar com valor zero é recusada", !r.ok, r);
+r = await as("authenticated", MEMBRO, `update payables set status = 'pago' where fornecedor = 'Host'`);
+check("conta paga exige data de pagamento", !r.ok, r);
+r = await as("authenticated", MEMBRO, `update payables set status = 'pago', pago_em = current_date where fornecedor = 'Host'`);
+check("membro dá baixa na conta a pagar", r.ok && r.affected === 1, r);
+r = await as("authenticated", MEMBRO, `delete from accounts where id = '${conta}'`);
+check("conta do plano em uso não pode ser excluída", !r.ok, r);
+r = await as("authenticated", MEMBRO, `insert into budgets (mes, account_id, orcado) values ('2026-11-15', '${conta}', 100)`);
+check("orçamento exige o dia 1 do mês", !r.ok, r);
+r = await as("authenticated", MEMBRO, `insert into budgets (mes, account_id, orcado) values ('2026-11-01', '${conta}', 100)`);
+check("membro define meta do mês", r.ok, r);
+r = await as("authenticated", MEMBRO, `insert into budgets (mes, account_id, orcado) values ('2026-11-01', '${conta}', 200)`);
+check("meta duplicada (mesmo mês, conta e centro) é recusada", !r.ok, r);
+r = await as("authenticated", MEMBRO, `insert into partner_moves (partner_id, data, tipo, valor) values ('${sociaId}', current_date, 'aporte', 500)`);
+check("membro registra aporte de sócio", r.ok, r);
+r = await as("authenticated", MEMBRO, `insert into partner_moves (partner_id, data, tipo, valor) values ('${sociaId}', current_date, 'presente', 500)`);
+check("tipo de movimentação inválido é recusado", !r.ok, r);
+r = await as("authenticated", MEMBRO, `delete from partners where id = '${sociaId}'`);
+check("sócio com movimentações não pode ser excluído", !r.ok, r);
+r = await as("authenticated", MEMBRO, `update clients set situacao = 'vip' where id = '${cli}'`);
+check("situação do cliente só aceita ativo, prospect ou inativo", !r.ok, r);
+r = await as("authenticated", MEMBRO, `update clients set situacao = 'inativo', cpf_cnpj = '12.345.678/0001-90' where id = '${cli}'`);
+check("membro salva CPF/CNPJ e situação do cliente", r.ok && r.affected === 1, r);
+
 console.log(fails ? `\n${fails} FALHA(S)` : "\nTODOS OS TESTES DE RLS PASSARAM");
 process.exit(fails ? 1 : 0);

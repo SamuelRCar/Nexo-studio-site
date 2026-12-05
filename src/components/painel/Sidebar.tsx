@@ -10,6 +10,7 @@ const itens = [
   { href: "/painel/clientes", label: "Clientes" },
   { href: "/painel/projetos", label: "Projetos" },
   { href: "/painel/financeiro", label: "Financeiro" },
+  { href: "/painel/contabilidade", label: "Contabilidade" },
   { href: "/painel/agenda", label: "Agenda" },
   { href: "/painel/equipe", label: "Equipe" },
 ];

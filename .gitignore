@@ -42,5 +42,6 @@ next-env.d.ts
 
 .taste-skill
 shots
+graphify-out/
 
 !.env.example

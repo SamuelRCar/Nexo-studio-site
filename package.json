@@ -8,7 +8,7 @@
     "start": "next start",
     "lint": "eslint",
     "test": "vitest run",
-    "test:rls": "node supabase/tests/rls-check.mjs supabase/migrations/0001_crm.sql supabase/migrations/0002_painel.sql supabase/seed.sql",
+    "test:rls": "node supabase/tests/rls-check.mjs supabase/migrations/0001_crm.sql supabase/migrations/0002_painel.sql supabase/migrations/0003_contabilidade.sql supabase/seed.sql",
     "mockups": "node scripts/render-mockups.mjs",
     "doctor": "node scripts/doctor.mjs",
     "criar-admin": "node scripts/criar-admin.mjs"

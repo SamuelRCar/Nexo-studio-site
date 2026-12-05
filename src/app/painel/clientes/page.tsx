@@ -1,10 +1,11 @@
 import Link from "next/link";
 import { requireMembro } from "@/lib/painel/auth";
-import { PageHeader, Drawer, Empty, inputCls, zapLink } from "@/components/painel/ui";
+import { PageHeader, Drawer, Empty, Tag, inputCls, zapLink } from "@/components/painel/ui";
 import { ActionForm } from "@/components/painel/ActionForm";
 import { ClienteFields } from "@/components/painel/forms";
 import { salvarCliente } from "../actions";
 import { brl, dataBR, hojeISO, proximaMensalidade } from "@/lib/financeiro";
+import { SITUACAO_CLIENTE } from "@/lib/painel/schemas";
 
 export const metadata = { title: "Clientes" };
 
@@ -14,7 +15,7 @@ export default async function Clientes({ searchParams }: { searchParams: Promise
 
   let query = db
     .from("clients")
-    .select("id, empresa, contato_nome, whatsapp, cidade, link_site, link_crm, mensalidade_valor, mensalidade_dia, mensalidade_ativa, projects(id, valor, status)")
+    .select("id, empresa, contato_nome, whatsapp, cidade, situacao, link_site, link_crm, mensalidade_valor, mensalidade_dia, mensalidade_ativa, projects(id, valor, status)")
     .order("empresa");
   if (q) {
     const safe = q.replace(/[%,()]/g, " ");
@@ -45,12 +46,13 @@ export default async function Clientes({ searchParams }: { searchParams: Promise
         </Empty>
       ) : (
         <div className="overflow-x-auto">
-          <table className="w-full min-w-[820px] text-left">
+          <table className="w-full min-w-[900px] text-left">
             <thead className="border-b border-ink font-mono text-xs text-stone">
               <tr>
                 <th className="py-2 pr-4 font-normal">Empresa</th>
                 <th className="py-2 pr-4 font-normal">Contato</th>
                 <th className="py-2 pr-4 font-normal">Cidade</th>
+                <th className="py-2 pr-4 font-normal">Situação</th>
                 <th className="py-2 pr-4 font-normal">Links</th>
                 <th className="py-2 pr-4 font-normal">Próxima mensalidade</th>
                 <th className="py-2 pr-4 text-right font-normal">Projetos</th>
@@ -78,6 +80,7 @@ export default async function Clientes({ searchParams }: { searchParams: Promise
                       )}
                     </td>
                     <td className="py-3 pr-4 text-graphite">{c.cidade ?? "—"}</td>
+                    <td className="py-3 pr-4"><Tag tone={c.situacao === "ativo" ? "green" : c.situacao === "prospect" ? "blue" : "muted"}>{SITUACAO_CLIENTE[c.situacao as keyof typeof SITUACAO_CLIENTE]}</Tag></td>
                     <td className="py-3 pr-4 font-mono text-xs">
                       {c.link_site ? <a href={c.link_site} target="_blank" rel="noopener" className="mr-3 text-cobalt hover:underline">Site</a> : null}
                       {c.link_crm ? <a href={c.link_crm} target="_blank" rel="noopener" className="text-cobalt hover:underline">CRM</a> : null}

@@ -30,7 +30,7 @@ npm run build
 ## Configurar o Supabase (uma vez)
 
 1. Crie um projeto em supabase.com (região São Paulo).
-2. **SQL Editor:** cole e rode `supabase/migrations/0001_crm.sql` e depois `supabase/migrations/0002_painel.sql` (links e mensalidade do cliente, checklist de projeto, modelos de mensagem e chave Pix). Opcional: `supabase/seed.sql` (dados de demonstração marcados `demo`).
+2. **SQL Editor:** cole e rode `supabase/migrations/0001_crm.sql` depois `supabase/migrations/0002_painel.sql` (links e mensalidade do cliente, checklist de projeto, modelos de mensagem e chave Pix) e `supabase/migrations/0003_contabilidade.sql` (plano de contas, centros de custo, contas a pagar, orçamento e sócios). Opcional: `supabase/seed.sql` (dados de demonstração marcados `demo`).
 3. **Authentication → Sign In / Providers:** desligue **Allow new users to sign up** (cadastro só por convite).
 4. **Authentication → URL Configuration:** Site URL = o endereço do site; em Redirect URLs adicione `https://SEU-DOMINIO/auth/confirm` e `http://localhost:3000/auth/confirm`.
 5. **Authentication → Emails → Invite user** e **Reset password:** troque o link do botão para

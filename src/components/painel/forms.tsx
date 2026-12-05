@@ -1,8 +1,8 @@
 // Grupos de campos reaproveitados entre "novo" e "editar".
 import { Field, Select, TextArea } from "./ui";
-import { FORMAS, TIPOS, STATUS_PROJETO } from "@/lib/painel/schemas";
+import { FORMAS, TIPOS, STATUS_PROJETO, SITUACAO_CLIENTE } from "@/lib/painel/schemas";
 
-type Cliente = Partial<Record<"empresa" | "contato_nome" | "whatsapp" | "email" | "instagram" | "cidade" | "notas" | "link_site" | "link_crm", string | null>> & {
+type Cliente = Partial<Record<"empresa" | "contato_nome" | "whatsapp" | "email" | "instagram" | "cidade" | "notas" | "link_site" | "link_crm" | "cpf_cnpj" | "situacao", string | null>> & {
   mensalidade_valor?: string | number | null; mensalidade_dia?: number | null; mensalidade_ativa?: boolean;
 };
 
@@ -11,6 +11,8 @@ export function ClienteFields({ c = {} }: { c?: Cliente }) {
     <div className="grid gap-4 md:grid-cols-2">
       <Field label="Empresa" name="empresa" required defaultValue={c.empresa} />
       <Field label="Nome do contato" name="contato_nome" defaultValue={c.contato_nome} />
+      <Field label="CPF / CNPJ" name="cpf_cnpj" inputMode="numeric" defaultValue={c.cpf_cnpj} placeholder="Para emissão de nota e contabilidade" />
+      <Select label="Situação" name="situacao" required options={SITUACAO_CLIENTE} defaultValue={c.situacao ?? "ativo"} />
       <Field label="WhatsApp" name="whatsapp" type="tel" inputMode="tel" defaultValue={c.whatsapp} placeholder="(38) 99999-0000" />
       <Field label="E-mail" name="email" type="email" defaultValue={c.email} />
       <Field label="Instagram" name="instagram" defaultValue={c.instagram} placeholder="@empresa" />

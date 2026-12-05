@@ -6,7 +6,7 @@ import { ActionForm, QuickAction } from "@/components/painel/ActionForm";
 import { ClienteFields, ProjetoFields } from "@/components/painel/forms";
 import { salvarCliente, salvarProjeto, excluirCliente, lancarMensalidades } from "../../actions";
 import { brl, dataBR, hojeISO, proximaMensalidade } from "@/lib/financeiro";
-import { TIPOS, STATUS_PROJETO } from "@/lib/painel/schemas";
+import { TIPOS, STATUS_PROJETO, SITUACAO_CLIENTE } from "@/lib/painel/schemas";
 
 export const metadata = { title: "Cliente" };
 
@@ -53,6 +53,8 @@ export default async function Cliente({ params }: { params: Promise<{ id: string
 
       <dl className="grid gap-x-8 gap-y-3 text-[15px] sm:grid-cols-2 lg:grid-cols-4">
         {[
+          ["Situação", SITUACAO_CLIENTE[c.situacao as keyof typeof SITUACAO_CLIENTE]],
+          ["CPF / CNPJ", c.cpf_cnpj],
           ["WhatsApp", c.whatsapp],
           ["E-mail", c.email],
           ["Instagram", c.instagram],

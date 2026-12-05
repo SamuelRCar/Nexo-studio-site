@@ -23,6 +23,7 @@ export const STATUS_PROJETO = {
   cancelado: "Cancelado",
 } as const;
 export const TIPOS_EVENTO = { reuniao: "Reunião", entrega: "Entrega", cobranca: "Cobrança", outro: "Outro" } as const;
+export const SITUACAO_CLIENTE = { ativo: "Ativo", prospect: "Prospect", inativo: "Inativo" } as const;
 export const STATUS_LEAD = { novo: "Novo", em_conversa: "Em conversa", virou_cliente: "Virou cliente", perdido: "Perdido" } as const;
 
 const keys = <T extends Record<string, string>>(o: T) => Object.keys(o) as [keyof T & string, ...(keyof T & string)[]];
@@ -35,6 +36,8 @@ export const clienteSchema = z.object({
   instagram: txt(60),
   cidade: txt(80),
   notas: txt(4000),
+  cpf_cnpj: txt(20),
+  situacao: z.enum(["ativo", "prospect", "inativo"]).default("ativo"),
   link_site: url,
   link_crm: url,
   mensalidade_valor: dinheiro,
@@ -115,3 +118,91 @@ export const conviteSchema = z.object({
 export function primeiroErro(e: z.ZodError) {
   return e.issues[0]?.message ?? "Confira os campos.";
 }
+
+// Contabilidade ------------------------------------------------------------------------------
+const mesInput = z.string().regex(/^d{4}-d{2}$/, "Escolha o mês.");
+const idOpt = opt(z.string().uuid());
+
+export const DRE_LINHAS = {
+  receita: "Receita",
+  deducao: "Dedução / tributos",
+  custo: "Custo do serviço",
+  despesa: "Despesa operacional",
+  fin_receita: "Receita financeira",
+  fin_despesa: "Despesa financeira",
+} as const;
+
+export const pagarSchema = z.object({
+  fornecedor: z.string().trim().min(1, "Escreva o fornecedor.").max(120),
+  account_id: z.string().uuid("Escolha a conta."),
+  cost_center_id: idOpt,
+  descricao: txt(160),
+  emissao: data,
+  vencimento: z.string().regex(/^d{4}-d{2}-d{2}$/, "Escolha o vencimento."),
+  competencia: opt(mesInput),
+  valor: z.preprocess((v) => parseValor(v), z.number({ invalid_type_error: "Valor inválido." }).positive("Valor precisa ser maior que zero.").max(10_000_000)),
+  forma: opt(z.enum(keys(FORMAS))),
+  repetir: opt(z.coerce.number().int().min(1, "Use de 1 a 36 meses.").max(36, "Use de 1 a 36 meses.")),
+});
+
+export const contaSchema = z.object({
+  codigo: z.string().trim().min(1, "Escreva o código.").max(20),
+  nome: z.string().trim().min(1, "Escreva o nome da conta.").max(120),
+  grupo: z.string().trim().min(1, "Escreva o grupo.").max(60),
+  natureza: z.enum(["Devedora", "Credora"]),
+  dre_linha: opt(z.enum(keys(DRE_LINHAS))),
+  obs: txt(300),
+});
+
+export const centroSchema = z.object({
+  codigo: z.string().trim().min(1, "Escreva o código.").max(20),
+  nome: z.string().trim().min(1, "Escreva o nome.").max(80),
+  responsavel: txt(80),
+  orcamento_mensal: z.preprocess((v) => (v === "" || v == null ? 0 : parseValor(v)), z.number({ invalid_type_error: "Valor inválido." }).nonnegative().max(10_000_000)),
+  obs: txt(300),
+});
+
+export const orcamentoSchema = z.object({
+  mes: mesInput,
+  account_id: z.string().uuid("Escolha a conta."),
+  cost_center_id: idOpt,
+  orcado: z.preprocess((v) => parseValor(v), z.number({ invalid_type_error: "Valor inválido." }).nonnegative("Valor não pode ser negativo.").max(10_000_000)),
+  repetir: opt(z.coerce.number().int().min(1, "Use de 1 a 12 meses.").max(12, "Use de 1 a 12 meses.")),
+});
+
+export const socioSchema = z.object({
+  nome: z.string().trim().min(1, "Escreva o nome.").max(80),
+  participacao: z.preprocess((v) => (v === "" || v == null ? 0 : parseValor(v)), z.number({ invalid_type_error: "Percentual inválido." }).min(0).max(100, "O percentual vai até 100.")),
+});
+
+export const TIPOS_MOV_SOCIO = {
+  aporte: "Aporte de capital",
+  emprestimo: "Empréstimo à empresa",
+  devolucao: "Devolução de empréstimo",
+  prolabore: "Pró-labore",
+  distribuicao: "Distribuição de lucros",
+  reembolso: "Reembolso",
+} as const;
+
+export const movSocioSchema = z.object({
+  partner_id: z.string().uuid("Escolha o sócio."),
+  data,
+  tipo: z.enum(keys(TIPOS_MOV_SOCIO), { errorMap: () => ({ message: "Escolha o tipo." }) }),
+  descricao: txt(160),
+  valor: z.preprocess((v) => parseValor(v), z.number({ invalid_type_error: "Valor inválido." }).positive("Valor precisa ser maior que zero.").max(10_000_000)),
+  documento: txt(80),
+  aprovado_por: txt(80),
+}).refine((m) => m.data != null, { message: "Escolha a data.", path: ["data"] });
+
+export const CONFIG_CHAVES = ["nome_fantasia", "razao_social", "cnpj", "natureza_juridica", "regime", "exercicio", "saldo_inicial", "meta_mrr", "reserva_meses"] as const;
+export const configSchema = z.object({
+  nome_fantasia: txt(120),
+  razao_social: txt(160),
+  cnpj: txt(20),
+  natureza_juridica: txt(120),
+  regime: txt(120),
+  exercicio: opt(z.coerce.number().int().min(2020).max(2100)),
+  saldo_inicial: z.preprocess((v) => (v === "" || v == null ? 0 : parseValor(v)), z.number({ invalid_type_error: "Saldo inválido." }).min(-10_000_000).max(10_000_000)),
+  meta_mrr: z.preprocess((v) => (v === "" || v == null ? 0 : parseValor(v)), z.number({ invalid_type_error: "Meta inválida." }).nonnegative().max(10_000_000)),
+  reserva_meses: opt(z.coerce.number().int().min(0).max(36)),
+});

@@ -185,3 +185,74 @@ export function GraficoBarras({ dados }: { dados: { nome: string; recebido: numb
     </figure>
   );
 }
+
+type MesCol = { mes: string; receita: number; saidas: number; resultado: number };
+const ROT = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"];
+
+/** Colunas: receita líquida x saídas (custos + despesas) em cada mês do ano. */
+export function GraficoColunas({ dados, mesAtual }: { dados: MesCol[]; mesAtual: string }) {
+  const vazio = dados.every((d) => d.receita === 0 && d.saidas === 0);
+  return (
+    <figure>
+      <Legenda itens={[{ cor: "bg-cobalt", nome: "Receita líquida" }, { cor: "bg-stone-light", nome: "Custos e despesas" }]} />
+      <ColunasSvg dados={dados} mesAtual={mesAtual} W={340} H={230} passo={3} className="mt-3 h-auto w-full sm:hidden" />
+      <ColunasSvg dados={dados} mesAtual={mesAtual} W={820} H={280} passo={1} className="mt-3 hidden h-auto w-full sm:block" />
+      {vazio && <p className="text-sm text-graphite">Ainda não há receitas nem despesas neste ano.</p>}
+      <details className="mt-2 text-sm">
+        <summary className="cursor-pointer text-graphite">Ver os números</summary>
+        <table className="mt-2 w-full text-left font-mono text-xs tabular-nums">
+          <thead className="text-stone">
+            <tr><th className="py-1 font-normal">Mês</th><th className="py-1 text-right font-normal">Receita</th><th className="py-1 text-right font-normal">Saídas</th><th className="py-1 text-right font-normal">Resultado</th></tr>
+          </thead>
+          <tbody>
+            {dados.map((d) => (
+              <tr key={d.mes} className="border-t border-line">
+                <td className="py-1">{ROT[Number(d.mes.slice(5, 7)) - 1]}/{d.mes.slice(2, 4)}</td>
+                <td className="py-1 text-right">{brl(d.receita)}</td>
+                <td className="py-1 text-right">{brl(d.saidas)}</td>
+                <td className={`py-1 text-right ${d.resultado < 0 ? "text-alert" : ""}`}>{brl(d.resultado)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </details>
+    </figure>
+  );
+}
+
+function ColunasSvg({ dados, mesAtual, W, H, passo, className }: { dados: MesCol[]; mesAtual: string; W: number; H: number; passo: number; className: string }) {
+  const L = 52, R = 10, T = 14, B = 30;
+  const max = teto(Math.max(...dados.flatMap((d) => [d.receita, d.saidas])));
+  const gw = (W - L - R) / dados.length;
+  const bw = Math.min(gw * 0.34, 22);
+  const y = (v: number) => T + (1 - v / max) * (H - T - B);
+  const ticks = [0, 0.25, 0.5, 0.75, 1].map((f) => f * max);
+  return (
+    <svg viewBox={`0 0 ${W} ${H}`} className={className} role="img" aria-label="Gráfico de colunas: receita líquida e custos e despesas por mês">
+      {ticks.map((t) => (
+        <g key={t}>
+          <line x1={L} x2={W - R} y1={y(t)} y2={y(t)} className="stroke-line" strokeWidth="1" />
+          <text x={L - 8} y={y(t) + 4} textAnchor="end" className="fill-stone" fontSize="12">{brlCurto(t)}</text>
+        </g>
+      ))}
+      {dados.map((d, i) => {
+        const cx = L + gw * i + gw / 2;
+        const h = (v: number) => Math.max(v > 0 ? 2 : 0, (v / max) * (H - T - B));
+        return (
+          <g key={d.mes}>
+            <rect x={cx - bw - 1} y={H - B - h(d.receita)} width={bw} height={h(d.receita)} rx="2" className="fill-cobalt" />
+            <rect x={cx + 1} y={H - B - h(d.saidas)} width={bw} height={h(d.saidas)} rx="2" className="fill-stone-light" />
+            {(dados.length - 1 - i) % passo === 0 && (
+              <text x={cx} y={H - 8} textAnchor="middle" className={d.mes === mesAtual ? "fill-ink font-semibold" : "fill-stone"} fontSize="12">
+                {ROT[Number(d.mes.slice(5, 7)) - 1]}
+              </text>
+            )}
+            <rect x={cx - gw / 2} y={T} width={gw} height={H - T - B} fill="transparent">
+              <title>{`${ROT[Number(d.mes.slice(5, 7)) - 1]}/${d.mes.slice(2, 4)}: receita ${brl(d.receita)} · saídas ${brl(d.saidas)} · resultado ${brl(d.resultado)}`}</title>
+            </rect>
+          </g>
+        );
+      })}
+    </svg>
+  );
+}
