@@ -16,8 +16,8 @@ export type AbaContab = (typeof abas)[number]["id"];
 
 export function ContabAbas({ ativa }: { ativa: AbaContab }) {
   return (
-    <nav className="-mx-4 overflow-x-auto px-4 [scrollbar-width:none] md:mx-0 md:px-0" aria-label="Seções da contabilidade">
-      <ul className="flex w-max gap-1 border-b border-line">
+    <nav aria-label="Seções da contabilidade">
+      <ul className="flex flex-wrap gap-1 border-b border-line">
         {abas.map((a) => (
           <li key={a.id}>
             <Link

@@ -39,8 +39,10 @@ export default async function Resultado({ searchParams }: { searchParams: Promis
   const { db } = await requireMembro();
   const hoje = hojeISO();
   const ym = mesValido((await searchParams).mes, hoje);
-  const { cobr, pag, pagLinhas, movs, config } = await carregarContabilidade(db);
-  const { data: contas } = await db.from("accounts").select("codigo, nome");
+  const [{ cobr, pag, pagLinhas, movs, config }, { data: contas }] = await Promise.all([
+    carregarContabilidade(db),
+    db.from("accounts").select("codigo, nome"),
+  ]);
   const nomeConta = new Map((contas ?? []).map((c) => [c.codigo as string, c.nome as string]));
 
   const dre = dreMes(ym, cobr, pag, movs);

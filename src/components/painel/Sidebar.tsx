@@ -62,7 +62,7 @@ export function Sidebar({ nome, leadsNovos, sair }: { nome: string; leadsNovos: 
       </aside>
 
       {/* celular / tablet */}
-      <header className="sticky top-0 z-30 bg-ink text-paper lg:hidden">
+      <header className="z-30 bg-ink text-paper sm:sticky sm:top-0 lg:hidden">
         <div className="flex h-14 items-center justify-between px-4">
           <Link href="/painel" aria-label="Início do painel">
             <LogoSymbol size={28} inverted />
@@ -71,8 +71,9 @@ export function Sidebar({ nome, leadsNovos, sair }: { nome: string; leadsNovos: 
             <button className="min-h-11 font-mono text-xs text-[#a9b3c4]">Sair</button>
           </form>
         </div>
-        <nav className="overflow-x-auto border-t border-graphite [scrollbar-width:none]" aria-label="Painel">
-          <ul className="flex w-max px-2">
+        {/* todas as abas visíveis, em linhas: rolagem lateral escondida não funciona com mouse */}
+        <nav className="border-t border-graphite" aria-label="Painel">
+          <ul className="flex flex-wrap px-2">
             {itens.map((i) => (
               <li key={i.href}>
                 <Link

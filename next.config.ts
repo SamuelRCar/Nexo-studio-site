@@ -30,6 +30,8 @@ const securityHeaders = [
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   images: { formats: ["image/avif", "image/webp"] },
+  // Voltar a uma aba do painel vista há menos de 30s é instantâneo. Salvar algo limpa o cache.
+  experimental: { staleTimes: { dynamic: 30 } },
   async headers() {
     return [
       { source: "/(.*)", headers: securityHeaders },

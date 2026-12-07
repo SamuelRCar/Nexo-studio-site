@@ -18,17 +18,29 @@ export default async function Financeiro({ searchParams }: { searchParams: Promi
   const mes = hoje.slice(0, 7);
   const inicioJanela = `${somaMes(mes, -11)}-01`;
 
-  const { data } = await db
-    .from("charges")
-    .select(
-      "id, descricao, vencimento, valor, status, forma, pago_em, mensalidade_ref, clients(id, empresa, contato_nome, whatsapp, link_site), projects(id, titulo, tipo)",
-    )
-    .or(`status.eq.pendente,pago_em.gte.${inicioJanela}`)
-    .order("vencimento")
-    .limit(2000)
-    .returns<CobrancaLinha[]>();
+  const [{ data }, { data: contratados }] = await Promise.all([
+    db
+      .from("charges")
+      .select(
+        "id, descricao, vencimento, valor, status, forma, pago_em, mensalidade_ref, clients(id, empresa, contato_nome, whatsapp, link_site), projects(id, titulo, tipo)",
+      )
+      .or(`status.eq.pendente,pago_em.gte.${inicioJanela}`)
+      .order("vencimento")
+      .limit(2000)
+      .returns<CobrancaLinha[]>(),
+    db
+      .from("projects")
+      .select("id, titulo, valor, parcelas, clients(empresa), charges(id)")
+      .in("status", ["em_andamento", "entregue", "pausado"])
+      .gt("valor", 0)
+      .order("data_fechamento")
+      .returns<{ id: string; titulo: string; valor: number; parcelas: number | null; clients: { empresa: string } | null; charges: { id: string }[] }[]>(),
+  ]);
 
   const lista = data ?? [];
+  // Contrato fechado sem nenhuma cobrança gerada: dinheiro a receber que ainda não tem vencimento.
+  const semData = (contratados ?? []).filter((p) => p.charges.length === 0);
+  const totalSemData = semData.reduce((s, p) => s + Number(p.valor), 0);
   const r = resumoCobrancas(lista, hoje);
   const atrasadas = lista.filter((c) => c.status === "pendente" && c.vencimento < hoje);
   const doMes = lista.filter((c) => c.status === "pendente" && c.vencimento >= hoje && c.vencimento.startsWith(mes));
@@ -70,6 +82,37 @@ export default async function Financeiro({ searchParams }: { searchParams: Promi
           </div>
         ))}
       </dl>
+
+      {semData.length > 0 && (
+        <section>
+          <SectionTitle>
+            A receber, ainda sem data <span className="font-mono text-sm font-normal text-stone">· {brl(totalSemData)}</span>
+          </SectionTitle>
+          <p className="mb-2 text-sm text-graphite">
+            Contratos fechados sem cobrança gerada. Na entrega, abra o projeto e use “Gerar parcelas”: eles passam para as listas e totais com vencimento.
+          </p>
+          <ul>
+            {semData.map((p) => (
+              <li key={p.id} className="border-b border-line">
+                <Link href={`/painel/projetos/${p.id}`} className="flex min-h-14 flex-wrap items-center justify-between gap-x-4 py-2 hover:bg-white">
+                  <span className="min-w-0">
+                    <span className="block break-words font-semibold">{p.clients?.empresa}</span>
+                    <span className="block break-words text-sm text-graphite">{p.titulo}</span>
+                  </span>
+                  <span className="text-right font-mono tabular-nums">
+                    <span className="block">{brl(Number(p.valor))}</span>
+                    {(p.parcelas ?? 1) > 1 && (
+                      <span className="block text-xs text-stone">
+                        {p.parcelas}x de {brl(Number(p.valor) / Number(p.parcelas))}
+                      </span>
+                    )}
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
 
       <section aria-label="Gráficos" className="grid gap-4 lg:grid-cols-2 lg:gap-6">
         <div className={`${caixa} lg:col-span-2`}>
