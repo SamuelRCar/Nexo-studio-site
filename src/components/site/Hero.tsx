@@ -8,7 +8,7 @@ import { HeroPhone } from "./HeroPhone";
   - à direita, um celular gigante onde um site de exemplo vai rolando (HeroPhone).
 
   No desktop o hero fica fixo na tela (sticky) por mais 90svh enquanto o site rola dentro do celular;
-  em telas menores ele é uma seção normal e o site rola sozinho dentro do celular.
+  em telas menores ele é uma seção normal e a pessoa arrasta o site dentro do celular.
 
   Entrada (uma vez, CSS):
   rótulo      0ms        400ms  fade

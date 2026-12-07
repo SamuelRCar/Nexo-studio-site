@@ -282,17 +282,11 @@ html.pre-run #hero .enter-line > span {
 }
 
 /* ───────────── Celular do hero ───────────── */
-.phone-loop { will-change: transform; }
+/* no desktop o site anda com a rolagem da página; abaixo disso a pessoa arrasta com o dedo */
+.phone-tela { overflow: hidden; }
 @media (max-width: 1023px) {
-  /* sem hero fixo: o site rola sozinho dentro do celular, devagar, indo e voltando */
-  .phone-loop { animation: phone-scroll 30s cubic-bezier(0.45, 0, 0.55, 1) 2.4s infinite alternate both; }
-}
-@keyframes phone-scroll {
-  0%, 6% { transform: translateY(0); }
-  94%, 100% { transform: translateY(var(--travel, 0px)); }
-}
-@media (prefers-reduced-motion: reduce) {
-  .phone-loop { animation: none !important; }
+  .phone-tela { overflow-y: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .phone-tela::-webkit-scrollbar { display: none; }
 }
 .float { animation: float 6s ease-in-out infinite alternate; }
 .float-b { animation-duration: 7.5s; animation-delay: -2s; }
